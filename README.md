@@ -1,0 +1,197 @@
+# Ponkotsu
+
+**Little cartoon characters with a permanent headache who live along the top of your taskbar.**
+
+*Ponkotsu* (ポンコツ) is Japanese slang for a lovable klutz (literally "a clunker").
+
+<!--
+  📸 SCREENSHOT / GIF GOES HERE
+  Record a few seconds of a few characters walking, chatting, getting poked and
+  being thrown (a GIF about 800 px wide works well), save it as
+  docs/images/demo.gif and replace the placeholder line below with:
+  ![Ponkotsu characters waddling along the taskbar](docs/images/demo.gif)
+-->
+> 🎬 **Screenshot / GIF coming soon**
+
+[Install](#install) · [Using Ponkotsu](#using-ponkotsu) · [Skins](#skins) · [Build from source](#build-from-source) · [Contributing](#contributing) · [Roadmap](docs/ROADMAP.md)
+
+Ponkotsu is a free, open-source desktop pet for **Windows 10 and 11**. Its 17 characters nap, wander and get confused, and if you poke one too often, its headache gets worse. Have up to five out at once and they'll greet each other, chat and nap side by side.
+
+## Features
+
+- 🦆 **Lives on your taskbar.** Characters drop in from above, then waddle along the top of your taskbar and turn around at the edges. They blink, stop every minute or two to wonder (a "?" or a thought like "...huh?"), and nap every few minutes (Zzz).
+- 👯 **Up to five at once.** Mix and match characters from the tray, or let **Surprise me** pick, preferably someone who isn't out yet. Ponkotsu remembers your line-up.
+- 🎭 **Personalities.** Each character walks, naps, talks and bounces in its own way, and some are harder to give a headache than others. Capybara is slow and unbothered, Pixel is fast and jittery, Ice Pack gets headaches easily, Night Owl livens up after dark, Red Panda is a bit clumsy, and Corgi Pup loves leading parades.
+- 💬 **Their own voices.** Each character has about 200 lines of its own, plus banter for particular pairs. It's all in speech bubbles: there's no sound.
+- 🏘️ **Group life.** When a few are out, they:
+  - greet newcomers and chat in twos and threes
+  - comfort a friend with a headache (it helps!)
+  - catch each other's yawns and nap side by side
+  - jump when you poke a neighbour
+  - walk past each other, now and then bump right into someone, and tiptoe past sleepers
+  - cheer and watch when you throw one, and get bonked if it hits them
+  - start follow-the-leader parades that fall apart when the leader forgets where it was going
+  - get sleepier, and a bit grumbly, late at night
+- 👉 **Pokeable.** Click a character and it hops with a "!" or a "can I help you?". Keep poking and it gets grumpier; poke one that's napping and it wakes up startled.
+- 🤕 **Headache meter.** Pokes push it up fast, and a busy CPU (above ~75% for a while) adds to it slowly. Too much and it shakes, sweats and moans "my head...". Every character suffers in its own style, from a jiggling ice pack to dizzy spiral eyes. Leave it alone and it slowly recovers, a little dazed.
+- ✋ **Pick it up and throw it.** Drag a character and it dangles and swings from your cursor. Let go, or fling it, and it bounces off the screen edges and lands with a squash.
+- 🖥️ **All your screens.** Every screen gets its own floor along the bottom, on top of its taskbar if it has one. New characters drop in on your main screen. Drag or throw one to another screen and it lives there. Now and then they walk across to the next screen if its floor is at the same height, or hop down if it's lower. A higher one makes them turn back. Unplug a screen and its characters come back to the main one.
+- 🪟 **Sits on your windows.** Drop or throw a character onto the top of a window and it sits, naps, muses or strolls along up there. Most app windows work, as long as they aren't maximised or full-screen and have some room above them. Drag the window and the character rides along. It falls off if the window is closed, minimised, maximised or covered, and after a few minutes it hops down by itself. It keeps clear of the minimise, maximise and close buttons. Turn on **Climb onto windows by themselves** in [Settings](#settings) and now and then one hops up by itself, never onto the window you're using.
+- 👀 **Keeps an eye on you.** Eyes follow your cursor when you get close.
+- 💤 **Notices when you're away.** After about 5 minutes without keyboard or mouse input, the characters doze off one by one. When you're back, they wake up one by one, and one or two say hello (at most once every 10 minutes). After a long stretch at the computer without a break, one of them gently suggests taking one, at most once every 90 minutes (or every 30, 45 or 60 minutes, if you choose). Noticing when you're away and break reminders each have their own switch in [Settings](#settings).
+- 🔒 **Private.** To notice when you're away, Ponkotsu only asks the OS for the number of seconds since your last keyboard or mouse input. To let characters sit on your windows, it only looks at where they are: their position and size, plus a few facts such as whether one is maximised or the one you're using. It never sees which keys you press or what you type, never hooks the keyboard, never reads window titles or what's in your windows, and nothing leaves your computer.
+- 🎨 **17 characters, or your own.** Pick from [17 bundled characters](#bundled-skins), from the original Ice Pack duck to a penguin, a peacock and an axolotl, or make your own: every behaviour works even with a single idle image, and a skin can bring its own lines and personality.
+- 🧊 **Tray and right-click menus.** Add, remove, change and pause characters from the tray, or right-click one to change or remove just that one.
+- ⚙️ **Settings window.** Choose **Settings…** in the tray or a character's right-click menu. Make the characters bigger or smaller, quieter or chattier, and nap more or less. Turn busy-computer headaches, noticing when you're away, break reminders and climbing onto windows on or off. Save some CPU with low power mode, or have Ponkotsu start when you sign in. Under **Your lines**, give any character [new things to say](#your-own-lines). Everything applies right away and is remembered.
+
+**What's next:** see the [roadmap](docs/ROADMAP.md).
+
+## Install
+
+Grab the latest version from the **[Releases page](../../releases/latest)** and download the installer: the file ending in `_x64-setup.exe` (or `_x64_en-US.msi` if you prefer MSI). Ponkotsu runs on Windows 10 and 11 (64-bit).
+
+**macOS and Linux:** pending. See the [roadmap](docs/ROADMAP.md#macos-and-linux-pending).
+
+### First launch
+
+Ponkotsu isn't code-signed yet (signing certificates cost money), so Windows will be wary of it the first time you run the installer. You only have to do this once.
+
+Run the installer. If Microsoft Defender SmartScreen says *"Windows protected your PC"*, click **More info**, then **Run anyway**. Your browser may also warn about the download; choose **Keep**.
+
+## Using Ponkotsu
+
+When Ponkotsu starts, your characters drop onto the taskbar (a single Ice Pack duck the first time) and a duck icon appears in the system tray, at the right end of the taskbar (Windows may tuck it away under the **^** arrow). There's no main window.
+
+- **Poke** a character by clicking it. Gently: it already has a headache.
+- **Drag** it to pick it up. Let go to drop it, or give it a fling. You can drop it on another screen or on top of a window.
+- **Move your cursor** close and it will watch you.
+- **Right-click** it for its own menu: **Change to** turns it into another character, **Remove** sends it on its way, and **Settings…** opens the [settings window](#settings).
+
+Everything else lives in the tray icon's menu:
+
+| Menu item | What it does |
+| --- | --- |
+| **Add** | Adds the character you pick, or a random one with **Surprise me**. Up to five can be out at once. |
+| **Remove** | Removes the character you pick (same-named ones are numbered: "Ice Pack 1", "Ice Pack 2"). One always stays. |
+| **Change everyone to** | Turns everyone into the same character. **Reload skins**, at the bottom, picks up new or changed skins. |
+| **Pause** / **Resume** | Freezes everyone and lets clicks pass through them, handy for presentations and screen sharing |
+| **Settings…** | Opens the [settings window](#settings) |
+| **Open skins folder** | Opens the folder where custom skins live |
+| **Quit Ponkotsu** | Bye, everyone 👋 |
+
+### Settings
+
+Choose **Settings…** in the tray menu or a character's right-click menu. Every change applies right away and is remembered. Closing the window doesn't quit Ponkotsu.
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| **Size** | 100% | 70% to 150%. Pixel snaps to whole sizes, so it stays crisp. |
+| **Chattiness** | Normal | **Quiet**, **Normal** or **Chatty** |
+| **Naps** | Normal | **Fewer**, **Normal** or **More** |
+| **Get headaches when my computer is busy** | On | When it's off, only pokes give them headaches. |
+| **Notice when I'm away** | On | They nap while you're away and perk up when you're back. |
+| **Gentle break reminders** | On | After a long stretch at the computer, one of them suggests a break, as often as you choose. |
+| **Remind me every** | 90 min | **30 min**, **45 min**, **60 min** or **90 min** at the computer before each reminder. Stepping away for 5 minutes or more starts the count over. |
+| **Climb onto windows by themselves** | Off | Now and then one hops up onto a window. Never the one you're using. |
+| **Low power mode** | Off | Slightly less smooth, uses less CPU |
+| **Start Ponkotsu when I sign in** | Off | Starts Ponkotsu when you sign in to your computer |
+
+Under **Your lines**, you can give any character new things to say: see [Your own lines](#your-own-lines).
+
+At the bottom, **Reset settings to defaults…** asks first, then puts the settings in the table back to their defaults (so starting at sign-in turns off too). Your lines are kept.
+
+### Good to know
+
+- Poking or dragging a character never takes the keyboard focus, so it won't interrupt your typing.
+- **Screens:** characters can live on every screen. New ones, and everyone when Ponkotsu starts, drop in on your main screen. If your screens use different scaling (a laptop at 150% next to a monitor at 100%, say), characters can look bigger or smaller on some of them.
+
+## Skins
+
+### Bundled skins
+
+<p align="center">
+  <img src="docs/images/skins-lineup.png" width="1200" alt="The 17 bundled skins in two rows of characters, nine then eight, each row shown idle and then with a headache: Ice Pack, Fluff, Pixel, Mallard, Rubber Duck, Capybara, Tree Frog, Night Owl, Shy Hedgehog, Penguin, Peacock, Baby Elephant, Cat, Corgi Pup, Axolotl, Red Panda and Gel Blob">
+</p>
+
+Ponkotsu comes with 17 characters. Add any of them from the tray's **Add** menu, turn everyone into one with **Change everyone to**, or right-click a character and pick another under **Change to**.
+
+- **Ice Pack** (default): a round duck with a permanent ice pack.
+- **Fluff**: a fuzzy duckling whose eyes spin into dizzy spirals.
+- **Pixel**: a retro 32×32 pixel duck that stays pixel-crisp (it moves in whole pixels, with no squash or tilt) and gets an ice bag when the headache hits.
+- **Mallard**: a green-headed drake with a peeling sticking plaster.
+- **Rubber Duck**: a bath toy that rocks along with a washcloth compress, and lets out a silent squeak when you pick it up.
+- **Capybara**: an unbothered capybara with a wobbling yuzu.
+- **Tree Frog**: a daring little tree frog that loves climbing, with a cool wet leaf for a cap.
+- **Night Owl**: a fluffy owl in a polka-dot nightcap, dozy by day and chatty after dark.
+- **Shy Hedgehog**: a small, easily startled hedgehog with a tiny bandage on one spine, its "bravery badge".
+- **Penguin**: an always-cold penguin in a scarf and earmuffs that hugs its ice cube.
+- **Peacock**: a dramatic show-off with a jewelled sleep mask, whose tail fans out when you pick it up.
+- **Baby Elephant**: a gentle baby elephant that showers its aching head with its trunk and is first to comfort a friend.
+- **Cat**: an aloof cream calico with a folded cold towel on its head, which it insists is a fashion choice.
+- **Corgi Pup**: an excitable corgi pup that loves leading parades, with its aqua bandana as the flag to follow.
+- **Axolotl**: a calm, smiling axolotl that cuddles a water droplet and kindly reminds everyone to drink some water.
+- **Red Panda**: a curious, clumsy red panda cub that hugs a frosty green apple.
+- **Gel Blob**: a wobbly mint jelly that's its own cool pack and lends friends a cold squish, and whose snowflake core frosts over with brain freeze when its head aches.
+
+### Your own lines
+
+To give a character new things to say, choose **Settings…**, then under **Your lines** pick a character and a situation (such as "When poked") and add your lines. Only that character says them, and in that situation about 3 lines in 10 will be yours. Nothing it already says is removed. The **On windows** situations (climbing onto a window, landing on one, sitting up there, riding along, falling off and hopping down) come up while characters are on your windows, and climbing only when **Climb onto windows by themselves** is on. Your lines are saved in `custom-lines.json` in Ponkotsu's data folder, next to the `skins` folder. See [Customise what a character says](docs/skins.md#customise-what-a-character-says) for more.
+
+For more than new lines (a new look, chats or a personality), make a [custom skin](#custom-skins) with its own `skin.json`.
+
+### Custom skins
+
+Want a different duck, or not a duck at all? A skin is a folder with a `skin.json` file and some images (SVG, PNG, WebP or GIF). Only the idle pose is required: Ponkotsu adds the walking bob, sweat drops and "?" and "Zzz" bubbles itself, so even a one-image skin can do everything.
+
+1. Choose **Open skins folder** from the tray menu.
+2. Copy your skin's folder into it. Not sure where to start? Copy one of the bundled skins from [`skins/`](skins) and edit it.
+3. Choose **Change everyone to → Reload skins** in the tray menu. Then add your character with **Add**, or right-click a character and pick yours under **Change to**.
+
+Pixel-art skins can stay crisp with `pixelArt`, and `grab` sets where a picked-up character hangs from ([skin.json fields](docs/skins.md#skinjson)).
+
+A skin can also give its character a voice and a personality with `character`, `personality`, `lines` and `chats` in `skin.json`: see [Voice and personality](docs/skins.md#voice-and-personality). To change what a bundled character comes with, make your own copy of it: see [With your own copy of a skin](docs/skins.md#with-your-own-copy-of-a-skin).
+
+The full format is described in **[docs/skins.md](docs/skins.md)**.
+
+## Build from source
+
+1. Install the [Tauri v2 prerequisites](https://v2.tauri.app/start/prerequisites/) for Windows: the C++ build tools, WebView2 (already part of Windows 10 and 11), Rust and Node.js (LTS).
+2. Clone this repository (`git clone https://github.com/aniprasad/ponkotsu.git`), then from its folder run:
+
+```sh
+npm install          # frontend dependencies and the Tauri CLI
+npm run tauri dev    # run Ponkotsu in development mode with hot reload
+npm run tauri build  # build installers into src-tauri/target/release/bundle/
+```
+
+Only one copy of Ponkotsu runs at a time, so quit any installed Ponkotsu (tray menu → **Quit Ponkotsu**) before `npm run tauri dev`.
+
+## Contributing
+
+Bug reports, ideas, fixes and new skins are all welcome! Open an issue or a pull request. Start with **[docs/architecture.md](docs/architecture.md)** to see how Ponkotsu is put together, then:
+
+- **[docs/testing.md](docs/testing.md)**: the checks, the engine simulator, and testing in the running app.
+- **[docs/skins.md](docs/skins.md#adding-a-bundled-character)**: the skin format, and how the bundled characters are drawn and written.
+- **[docs/ROADMAP.md](docs/ROADMAP.md)**: what's next, known issues and ideas.
+
+CI checks every pull request on Windows. To run the same checks locally:
+
+```sh
+node tools/check-lockfile.mjs
+npm run build
+node design/voice.mjs
+cd src-tauri
+cargo fmt --all --check
+cargo clippy --locked --all-targets -- -D warnings
+cargo test --locked
+```
+
+### Making a release
+
+1. Bump `version` in `src-tauri/tauri.conf.json` and commit.
+2. Tag that commit with the same version and push the tag: `git tag v1.2.3 && git push origin v1.2.3`.
+3. The [Release workflow](.github/workflows/release.yml) builds the Windows installers (`.exe` and `.msi`) into a **draft** release. Try them out, then publish the draft.
+
+## License
+
+[MIT](LICENSE) © 2026 Ponkotsu contributors
