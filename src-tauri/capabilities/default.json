@@ -1,0 +1,11 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Permissions for the overlay window. App commands (overlay_*, set_cursor_focus, save_focus, restore_focus, windows_supported, windows_snapshot, set_window_tracking, qa_test_window, cpu_usage, user_idle, list_skins, open_skins_folder, read_custom_lines, write_custom_lines, open_settings, set_tray_state) are always allowed. The menu permission is for the right-click menu on a character; events (core:default) carry the settings window's changes.",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-set-ignore-cursor-events",
+    "core:menu:default"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "settings",
+  "description": "Permissions for the settings window: core:default, which covers the events it uses to talk to the overlay page and the app version. App commands (autostart_enabled, set_autostart, open_skins_folder...) are always allowed. The window never writes settings itself: the overlay page does.",
+  "windows": ["settings"],
+  "permissions": ["core:default"]
+}
