@@ -1,0 +1,19 @@
+/* The overlay page: fully transparent, no scrollbars, no text selection. */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* The engine draws everything inside #stage. */
+#stage {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
