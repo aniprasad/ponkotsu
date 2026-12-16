@@ -1,0 +1,277 @@
+/* Duck engine styles. Positions and per-frame transforms are set inline by view.ts. */
+
+.duck-layer,
+.duck-shadows,
+.duck-bodies,
+.duck-bubbles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Speech bubbles and marks above every character, including ones walking past each other or being carried. */
+.duck-bubbles {
+  z-index: 200;
+}
+
+/* --------------------------------------------------------------- ducks */
+
+.duck {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  will-change: transform;
+}
+
+.duck.held {
+  cursor: grabbing;
+  /*
+   * Above every other character, including ones walking past each other
+   * (z-index 1 and up, set inline by view.ts; !important wins over those
+   * inline values). Bubbles are above it (.duck-bubbles).
+   */
+  z-index: 100 !important;
+}
+
+.duck.leaving {
+  pointer-events: none;
+}
+
+.duck-body {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.duck-sprite {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Pixel-art skins (`pixelArt`): no smoothing when the images are scaled. */
+.duck.pixel-art .duck-sprite {
+  image-rendering: pixelated;
+}
+
+.duck-eyes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.duck-pupil {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+}
+
+.duck-shadow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  transform-origin: 50% 50%;
+  background: radial-gradient(closest-side, rgba(40, 25, 0, 0.3), rgba(40, 25, 0, 0));
+  will-change: transform;
+}
+
+/* ------------------------------------------------------------- effects */
+
+.duck-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.duck-sweat,
+.duck-throb,
+.duck-zzz {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: none;
+}
+
+.duck.sweating .duck-sweat,
+.duck.throbbing .duck-throb,
+.duck.sleeping .duck-zzz {
+  display: block;
+}
+
+/* Sweat: teardrops that slide down the side of the head (moved by view.ts). */
+.duck-drop {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border: 1.5px solid #2e7fc0;
+  border-radius: 0 50% 50% 50%;
+  background: linear-gradient(135deg, #e6f7ff, #78c8f2);
+  opacity: 0;
+}
+
+/* Throbbing: little pain lines at the top of the head (pulsed by view.ts). */
+.duck-throb-line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 7px;
+  height: 2.5px;
+  margin-top: -1.25px;
+  border-radius: 2px;
+  background: #e5533d;
+  transform-origin: 0 50%;
+}
+
+.duck-throb-line:nth-child(1) {
+  transform: rotate(-165deg) translateX(3px);
+}
+
+.duck-throb-line:nth-child(2) {
+  transform: rotate(-125deg) translateX(3px);
+}
+
+.duck-throb-line:nth-child(3) {
+  transform: rotate(-85deg) translateX(3px);
+}
+
+/* Zzz: moved by view.ts in a few cheap steps per second. */
+.duck-zzz span {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  font: 800 14px/1 "Segoe UI", system-ui, sans-serif;
+  color: #5b74b8;
+  text-shadow:
+    -1.5px -1.5px 0 #fff,
+    1.5px -1.5px 0 #fff,
+    -1.5px 1.5px 0 #fff,
+    1.5px 1.5px 0 #fff,
+    0 0 3px #fff;
+  opacity: 0;
+}
+
+/* ------------------------------------------------------------- bubbles */
+
+.duck-bubble {
+  position: absolute;
+  left: 0;
+  top: 0;
+  /* Hidden bubbles leave the compositor alone. */
+  display: none;
+  will-change: transform;
+}
+
+.duck-bubble.show {
+  display: block;
+}
+
+.duck-bubble-box {
+  position: relative;
+  width: max-content;
+  max-width: 170px;
+  padding: 4px 9px 5px;
+  border: 2px solid #33240f;
+  border-radius: 12px;
+  background: #fffdf5;
+  color: #33240f;
+  font: 600 12px/1.25 "Segoe UI", system-ui, sans-serif;
+  text-align: center;
+  white-space: normal;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+  transform-origin: var(--tail-x, 50%) 100%;
+}
+
+/* A quick fade and pop in, and gone at once: CSS animations make the compositor draw every frame. */
+.duck-bubble.show .duck-bubble-box {
+  animation: duck-pop 0.14s cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+
+@keyframes duck-pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Speech: a pointed tail toward the head. */
+.duck-bubble-box.say::after {
+  content: "";
+  position: absolute;
+  left: var(--tail-x, 50%);
+  top: calc(100% + 1px);
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid #33240f;
+  border-bottom: 2px solid #33240f;
+  background: #fffdf5;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* Thoughts: rounder, with a trail of little circles. */
+.duck-bubble-box.think {
+  border-radius: 16px;
+  font-style: italic;
+}
+
+.duck-bubble-box.think::before,
+.duck-bubble-box.think::after {
+  content: "";
+  position: absolute;
+  border: 2px solid #33240f;
+  border-radius: 50%;
+  background: #fffdf5;
+}
+
+.duck-bubble-box.think::before {
+  left: var(--tail-x, 50%);
+  top: calc(100% + 3px);
+  width: 7px;
+  height: 7px;
+  transform: translateX(-50%);
+}
+
+.duck-bubble-box.think::after {
+  left: calc(var(--tail-x, 50%) - 5px);
+  top: calc(100% + 13px);
+  width: 4px;
+  height: 4px;
+  transform: translateX(-50%);
+}
+
+/* Marks: a big "?" or "!" floating by the head. */
+.duck-bubble-box.mark {
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+  font: 900 24px/1 "Segoe UI", system-ui, sans-serif;
+  color: #33240f;
+  text-shadow:
+    -2px -2px 0 #fff,
+    2px -2px 0 #fff,
+    -2px 2px 0 #fff,
+    2px 2px 0 #fff,
+    0 0 4px #fff;
+}
+
+/* -------------------------------------------------------------- paused */
+
+.duck-layer.paused *,
+.duck-layer.paused *::before,
+.duck-layer.paused *::after {
+  animation-play-state: paused !important;
+}
