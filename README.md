@@ -4,14 +4,9 @@
 
 *Ponkotsu* (ポンコツ) is Japanese slang for a lovable klutz (literally "a clunker").
 
-<!--
-  📸 SCREENSHOT / GIF GOES HERE
-  Record a few seconds of a few characters walking, chatting, getting poked and
-  being thrown (a GIF about 800 px wide works well), save it as
-  docs/images/demo.gif and replace the placeholder line below with:
-  ![Ponkotsu characters waddling along the taskbar](docs/images/demo.gif)
--->
-> 🎬 **Screenshot / GIF coming soon**
+<p align="center">
+  <img src="docs/images/demo.gif" width="960" alt="Four characters on a taskbar and a window: Ice Pack asks Capybara where its ice pack is (it's on its head), Night Owl yawns and naps on top of the window, Tree Frog climbs up beside it and later hops back down, and the cursor pokes Ice Pack three times until it gets a headache, then it recovers">
+</p>
 
 [Install](#install) · [Using Ponkotsu](#using-ponkotsu) · [Skins](#skins) · [Build from source](#build-from-source) · [Contributing](#contributing) · [Roadmap](docs/ROADMAP.md)
 

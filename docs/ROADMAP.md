@@ -10,7 +10,6 @@ works, see [architecture.md](architecture.md); for how it's tested,
   [README](../README.md#making-a-release)), try both installers from the draft
   release on a real Windows 10 and 11 machine (the checklist in
   [testing.md](testing.md#before-a-release)), then publish it.
-- **A demo GIF** at the top of the README, in place of the placeholder.
 - **Code signing.** Until the installers are signed, SmartScreen warns on first
   run (the README explains the workaround). Signing needs a code-signing
   certificate or a signing service, plus a signing step in the Release
