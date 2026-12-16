@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <!-- Ponkotsu - Cat skin - walk-1: left paws stepping, tail up, pupils drawn by the engine -->
+  <!-- tail (up, swaying) -->
+  <g fill="#8A6A55" stroke="#8A6A55" stroke-width="6" stroke-linejoin="round">
+    <path d="M150.7 203.97L156.24 203.25L161.51 202.24L166.5 200.95L171.22 199.4L175.65 197.58L179.81 195.52L183.68 193.22L187.26 190.69L190.54 187.96L193.52 185.02L196.2 181.91L198.57 178.64L200.63 175.23L202.39 171.7L203.84 168.07L204.99 164.35L205.85 160.57L206.42 156.74L206.72 152.88L206.74 149L206.49 145.11L205.98 141.23L205.22 137.36L204.21 133.52A6.05 6.05 0 0 0 192.54 136.72L193.22 139.86L193.68 142.98L193.94 146.07L193.99 149.11L193.83 152.1L193.46 155.01L192.9 157.85L192.12 160.61L191.15 163.27L189.98 165.83L188.6 168.29L187.01 170.64L185.22 172.88L183.22 175L180.99 177L178.52 178.87L175.82 180.61L172.86 182.2L169.64 183.64L166.15 184.91L162.38 186L158.32 186.89L153.96 187.57L149.3 188.03A8 8 0 0 0 150.7 203.97Z"/>
+  </g>
+  <g fill="#FFF8EE">
+    <path d="M150.7 203.97L156.24 203.25L161.51 202.24L166.5 200.95L171.22 199.4L175.65 197.58L179.81 195.52L183.68 193.22L187.26 190.69L190.54 187.96L193.52 185.02L196.2 181.91L198.57 178.64L200.63 175.23L202.39 171.7L203.84 168.07L204.99 164.35L205.85 160.57L206.42 156.74L206.72 152.88L206.74 149L206.49 145.11L205.98 141.23L205.22 137.36L204.21 133.52A6.05 6.05 0 0 0 192.54 136.72L193.22 139.86L193.68 142.98L193.94 146.07L193.99 149.11L193.83 152.1L193.46 155.01L192.9 157.85L192.12 160.61L191.15 163.27L189.98 165.83L188.6 168.29L187.01 170.64L185.22 172.88L183.22 175L180.99 177L178.52 178.87L175.82 180.61L172.86 182.2L169.64 183.64L166.15 184.91L162.38 186L158.32 186.89L153.96 187.57L149.3 188.03A8 8 0 0 0 150.7 203.97Z"/>
+  </g>
+  <!-- tail (up, swaying): charcoal tip -->
+  <g fill="#35313A" stroke="#35313A" stroke-width="6" stroke-linejoin="round">
+    <path d="M204.21 133.52L203.88 132.44L203.53 131.37L203.17 130.3L202.78 129.23L202.37 128.17L201.95 127.11L201.51 126.06L201.04 125.01L200.56 123.97L200.07 122.93L199.55 121.9L199.01 120.87L198.46 119.85L197.89 118.83L197.3 117.83L196.69 116.83L196.07 115.83L195.42 114.85L194.76 113.87L194.09 112.89L193.39 111.93L192.68 110.98L191.95 110.03L191.2 109.09A5.5 5.5 0 0 0 182.52 115.85L183.12 116.68L183.71 117.51L184.29 118.35L184.84 119.19L185.38 120.04L185.91 120.89L186.41 121.75L186.91 122.61L187.38 123.47L187.84 124.34L188.28 125.21L188.71 126.09L189.12 126.97L189.51 127.85L189.89 128.73L190.25 129.61L190.6 130.5L190.92 131.39L191.23 132.27L191.53 133.16L191.81 134.05L192.07 134.94L192.31 135.83L192.54 136.72A6.05 6.05 0 0 0 204.21 133.52Z"/>
+  </g>
+  <g fill="#57525C">
+    <path d="M204.21 133.52L203.88 132.44L203.53 131.37L203.17 130.3L202.78 129.23L202.37 128.17L201.95 127.11L201.51 126.06L201.04 125.01L200.56 123.97L200.07 122.93L199.55 121.9L199.01 120.87L198.46 119.85L197.89 118.83L197.3 117.83L196.69 116.83L196.07 115.83L195.42 114.85L194.76 113.87L194.09 112.89L193.39 111.93L192.68 110.98L191.95 110.03L191.2 109.09A5.5 5.5 0 0 0 182.52 115.85L183.12 116.68L183.71 117.51L184.29 118.35L184.84 119.19L185.38 120.04L185.91 120.89L186.41 121.75L186.91 122.61L187.38 123.47L187.84 124.34L188.28 125.21L188.71 126.09L189.12 126.97L189.51 127.85L189.89 128.73L190.25 129.61L190.6 130.5L190.92 131.39L191.23 132.27L191.53 133.16L191.81 134.05L192.07 134.94L192.31 135.83L192.54 136.72A6.05 6.05 0 0 0 204.21 133.52Z"/>
+  </g>
+  <!-- ears, head and body (one outline) -->
+  <g fill="#8A6A55" stroke="#8A6A55" stroke-width="7" stroke-linejoin="round">
+    <path d="M62 86Q62 50 74 32Q79 26 85 31Q100 44 112 58Z"/>
+    <path d="M178 86Q178 50 166 32Q161 26 155 31Q140 44 128 58Z"/>
+    <ellipse cx="120" cy="104" rx="62" ry="54"/>
+    <ellipse cx="120" cy="172" rx="52" ry="46" transform="rotate(3 120 172)"/>
+  </g>
+  <g fill="#FFF8EE">
+    <path d="M62 86Q62 50 74 32Q79 26 85 31Q100 44 112 58Z"/>
+    <path d="M178 86Q178 50 166 32Q161 26 155 31Q140 44 128 58Z"/>
+    <ellipse cx="120" cy="104" rx="62" ry="54"/>
+    <ellipse cx="120" cy="172" rx="52" ry="46" transform="rotate(3 120 172)"/>
+  </g>
+  <clipPath id="calico"><path d="M62 86Q62 50 74 32Q79 26 85 31Q100 44 112 58Z"/><path d="M178 86Q178 50 166 32Q161 26 155 31Q140 44 128 58Z"/><ellipse cx="120" cy="104" rx="62" ry="54"/><ellipse cx="120" cy="172" rx="52" ry="46" transform="rotate(3 120 172)"/></clipPath>
+  <!-- calico patches, clipped to the cat -->
+  <g clip-path="url(#calico)">
+    <ellipse rx="40" ry="32" fill="#F3A35C" transform="translate(70 58) rotate(25)"/>
+    <ellipse rx="30" ry="26" fill="#57525C" transform="translate(174 52) rotate(-20)"/>
+    <ellipse rx="22" ry="18" fill="#F3A35C" transform="rotate(3 120 172) translate(158 190)"/>
+    <ellipse rx="12" ry="10" fill="#57525C" transform="rotate(3 120 172) translate(82 198)"/>
+  </g>
+  <!-- inside the ears -->
+  <g fill="#F6B9B5">
+    <path d="M72 76Q72 52 79 40Q92 50 102 60Z"/>
+    <path d="M168 76Q168 52 161 40Q148 50 138 60Z"/>
+  </g>
+  <!-- hind paws (one stepping) -->
+  <g fill="#8A6A55" stroke="#8A6A55" stroke-width="6" stroke-linejoin="round">
+    <ellipse cx="84" cy="216" rx="12" ry="5"/>
+    <ellipse cx="156" cy="220" rx="12" ry="5"/>
+  </g>
+  <g fill="#FFF8EE">
+    <ellipse cx="84" cy="216" rx="12" ry="5"/>
+    <ellipse cx="156" cy="220" rx="12" ry="5"/>
+  </g>
+  <!-- white muzzle -->
+  <g fill="#FFFFFF">
+    <ellipse cx="111" cy="124" rx="12" ry="9"/>
+    <ellipse cx="129" cy="124" rx="12" ry="9"/>
+  </g>
+  <!-- blush -->
+  <g fill="#F6A6A0" opacity=".5">
+    <ellipse cx="86" cy="114" rx="8" ry="5"/>
+    <ellipse cx="154" cy="114" rx="8" ry="5"/>
+  </g>
+  <!-- nose -->
+  <g fill="#B8606C" stroke="#B8606C" stroke-width="2" stroke-linejoin="round">
+    <path d="M114 116Q120 113 126 116Q123 122 120 123Q117 122 114 116Z"/>
+  </g>
+  <g fill="#F08B98">
+    <path d="M114 116Q120 113 126 116Q123 122 120 123Q117 122 114 116Z"/>
+  </g>
+  <!-- pale green eyes (the engine draws the pupils) -->
+  <g fill="#8A6A55" stroke="#8A6A55" stroke-width="1.4" stroke-linejoin="round">
+    <path d="M112 94.1L90 93.7Q85.5 93.7 83 98.2C83 108.7 91 114.2 99 114.2C107 114.2 112 105.7 112 94.1Z"/>
+    <path d="M128 94.1L150 93.7Q154.5 93.7 157 98.2C157 108.7 149 114.2 141 114.2C133 114.2 128 105.7 128 94.1Z"/>
+  </g>
+  <g fill="#DCEBB9">
+    <path d="M112 94.1L90 93.7Q85.5 93.7 83 98.2C83 108.7 91 114.2 99 114.2C107 114.2 112 105.7 112 94.1Z"/>
+    <path d="M128 94.1L150 93.7Q154.5 93.7 157 98.2C157 108.7 149 114.2 141 114.2C133 114.2 128 105.7 128 94.1Z"/>
+  </g>
+  <!-- lids: thin and flat, drooping at the outer corners -->
+  <path d="M112 94.1L90 93.7Q85.5 93.7 83 98.2M128 94.1L150 93.7Q154.5 93.7 157 98.2" fill="none" stroke="#3A2E28" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- mouth -->
+  <path d="M120 123L120 127M112 128Q116 132 120 127Q124 132 128 128" fill="none" stroke="#6E5040" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- whiskers -->
+  <path d="M84 124L64 120M84 130L66 133M156 124L176 120M156 130L174 133" fill="none" stroke="#B59A86" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- front legs (one stepping) -->
+  <g fill="#8A6A55" stroke="#8A6A55" stroke-width="6" stroke-linejoin="round">
+    <rect x="100" y="181" width="18" height="37" rx="9" transform="rotate(4 109 181)"/>
+    <rect x="122" y="188" width="18" height="37" rx="9"/>
+  </g>
+  <g fill="#FFF8EE">
+    <rect x="100" y="181" width="18" height="37" rx="9" transform="rotate(4 109 181)"/>
+    <rect x="122" y="188" width="18" height="37" rx="9"/>
+  </g>
+  <!-- front legs (one stepping): toes -->
+  <path d="M106 212.5L106 216.5M112 212.5L112 216.5" fill="none" stroke="#8A6A55" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" transform="rotate(4 109 181)" opacity=".55"/>
+  <path d="M128 219.5L128 223.5M134 219.5L134 223.5" fill="none" stroke="#8A6A55" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+  <!-- folded cold towel -->
+  <g transform="translate(120 50) rotate(-6)">
+    <!-- towel -->
+    <g fill="#4E8EAD" stroke="#4E8EAD" stroke-width="4" stroke-linejoin="round">
+      <rect x="-28" y="-9" width="56" height="18" rx="5"/>
+    </g>
+    <g fill="#BFE3F2">
+      <rect x="-28" y="-9" width="56" height="18" rx="5"/>
+    </g>
+    <rect x="-27" y="-8" width="54" height="7" rx="4" fill="#D9EFF8"/>
+    <path d="M-27 -1L27 -1" fill="none" stroke="#4E8EAD" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/>
+    <path d="M17 -7L17 7M22 -7L22 7" fill="none" stroke="#7FBCD8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

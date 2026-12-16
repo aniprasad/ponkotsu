@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <!-- Ponkotsu - Cat skin - sleep: asleep as a loaf, tail round the front -->
+  <!-- ears, head and body (one outline) -->
+  <g fill="#8A6A55" stroke="#8A6A55" stroke-width="7" stroke-linejoin="round">
+    <path d="M62 86Q62 50 74 32Q79 26 85 31Q100 44 112 58Z" transform="translate(0 44) rotate(5 120 200) rotate(-8 87 70)"/>
+    <path d="M178 86Q178 50 166 32Q161 26 155 31Q140 44 128 58Z" transform="translate(0 44) rotate(5 120 200) rotate(8 153 70)"/>
+    <ellipse cx="120" cy="104" rx="62" ry="54" transform="translate(0 44) rotate(5 120 200)"/>
+    <ellipse cx="120" cy="196" rx="70" ry="28.5"/>
+  </g>
+  <g fill="#FFF8EE">
+    <path d="M62 86Q62 50 74 32Q79 26 85 31Q100 44 112 58Z" transform="translate(0 44) rotate(5 120 200) rotate(-8 87 70)"/>
+    <path d="M178 86Q178 50 166 32Q161 26 155 31Q140 44 128 58Z" transform="translate(0 44) rotate(5 120 200) rotate(8 153 70)"/>
+    <ellipse cx="120" cy="104" rx="62" ry="54" transform="translate(0 44) rotate(5 120 200)"/>
+    <ellipse cx="120" cy="196" rx="70" ry="28.5"/>
+  </g>
+  <clipPath id="calico"><path d="M62 86Q62 50 74 32Q79 26 85 31Q100 44 112 58Z" transform="translate(0 44) rotate(5 120 200) rotate(-8 87 70)"/><path d="M178 86Q178 50 166 32Q161 26 155 31Q140 44 128 58Z" transform="translate(0 44) rotate(5 120 200) rotate(8 153 70)"/><ellipse cx="120" cy="104" rx="62" ry="54" transform="translate(0 44) rotate(5 120 200)"/><ellipse cx="120" cy="196" rx="70" ry="28.5"/></clipPath>
+  <!-- calico patches, clipped to the cat -->
+  <g clip-path="url(#calico)">
+    <ellipse rx="40" ry="32" fill="#F3A35C" transform="translate(0 44) rotate(5 120 200) translate(70 58) rotate(25)"/>
+    <ellipse rx="30" ry="26" fill="#57525C" transform="translate(0 44) rotate(5 120 200) translate(174 52) rotate(-20)"/>
+    <ellipse rx="24" ry="16" fill="#F3A35C" transform="translate(170 196)"/>
+    <ellipse rx="13" ry="10" fill="#57525C" transform="translate(70 206)"/>
+  </g>
+  <!-- inside the ears -->
+  <g fill="#F6B9B5">
+    <path d="M72 76Q72 52 79 40Q92 50 102 60Z" transform="translate(0 44) rotate(5 120 200) rotate(-8 87 70)"/>
+    <path d="M168 76Q168 52 161 40Q148 50 138 60Z" transform="translate(0 44) rotate(5 120 200) rotate(8 153 70)"/>
+  </g>
+  <g transform="translate(0 44) rotate(5 120 200)">
+    <!-- white muzzle -->
+    <g fill="#FFFFFF">
+      <ellipse cx="111" cy="124" rx="12" ry="9"/>
+      <ellipse cx="129" cy="124" rx="12" ry="9"/>
+    </g>
+    <!-- blush -->
+    <g fill="#F6A6A0" opacity=".5">
+      <ellipse cx="86" cy="114" rx="8" ry="5"/>
+      <ellipse cx="154" cy="114" rx="8" ry="5"/>
+    </g>
+    <!-- nose -->
+    <g fill="#B8606C" stroke="#B8606C" stroke-width="2" stroke-linejoin="round">
+      <path d="M114 116Q120 113 126 116Q123 122 120 123Q117 122 114 116Z"/>
+    </g>
+    <g fill="#F08B98">
+      <path d="M114 116Q120 113 126 116Q123 122 120 123Q117 122 114 116Z"/>
+    </g>
+    <!-- eyes closed -->
+    <path d="M111 101.7Q98 107.7 84 103.7M129 101.7Q142 107.7 156 103.7" fill="none" stroke="#3A2E28" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- mouth -->
+    <path d="M120 123L120 127M112 128Q116 132 120 127Q124 132 128 128" fill="none" stroke="#6E5040" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- whiskers -->
+    <path d="M84 124L64 120M84 130L66 133M156 124L176 120M156 130L174 133" fill="none" stroke="#B59A86" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- tail (wrapped round the front) -->
+  <g fill="#8A6A55" stroke="#8A6A55" stroke-width="6" stroke-linejoin="round">
+    <path d="M173.96 207.74L177.2 208.57L179.99 209.4L182.31 210.21L184.15 210.97L185.44 211.61L186.16 212.02L186.26 211.99L185.91 211.19L185.66 209.48L186.11 207.66L186.77 206.74L186.92 206.69L186.34 207.12L185.08 207.74L183.19 208.44L180.73 209.14L177.72 209.81L174.19 210.42L170.14 210.96L165.59 211.41L160.54 211.76L154.99 212.01L148.94 212.15L142.38 212.17A6.05 6.05 0 0 0 142.15 224.27L148.93 224.41L155.23 224.44L161.07 224.34L166.45 224.13L171.38 223.81L175.88 223.39L179.95 222.86L183.62 222.23L186.92 221.48L189.88 220.6L192.57 219.53L195.05 218.15L197.37 216.21L199.32 213.31L200.2 209.45L199.52 205.65L197.88 202.72L195.86 200.55L193.61 198.8L191.12 197.29L188.34 195.92L185.25 194.63L181.82 193.42L178.04 192.26A8 8 0 0 0 173.96 207.74Z"/>
+  </g>
+  <g fill="#FFF8EE">
+    <path d="M173.96 207.74L177.2 208.57L179.99 209.4L182.31 210.21L184.15 210.97L185.44 211.61L186.16 212.02L186.26 211.99L185.91 211.19L185.66 209.48L186.11 207.66L186.77 206.74L186.92 206.69L186.34 207.12L185.08 207.74L183.19 208.44L180.73 209.14L177.72 209.81L174.19 210.42L170.14 210.96L165.59 211.41L160.54 211.76L154.99 212.01L148.94 212.15L142.38 212.17A6.05 6.05 0 0 0 142.15 224.27L148.93 224.41L155.23 224.44L161.07 224.34L166.45 224.13L171.38 223.81L175.88 223.39L179.95 222.86L183.62 222.23L186.92 221.48L189.88 220.6L192.57 219.53L195.05 218.15L197.37 216.21L199.32 213.31L200.2 209.45L199.52 205.65L197.88 202.72L195.86 200.55L193.61 198.8L191.12 197.29L188.34 195.92L185.25 194.63L181.82 193.42L178.04 192.26A8 8 0 0 0 173.96 207.74Z"/>
+  </g>
+  <!-- tail (wrapped round the front): charcoal tip -->
+  <g fill="#35313A" stroke="#35313A" stroke-width="6" stroke-linejoin="round">
+    <path d="M142.38 212.17L140.44 212.15L138.46 212.12L136.44 212.08L134.38 212.03L132.28 211.97L130.14 211.9L127.95 211.82L125.73 211.72L123.47 211.62L121.17 211.5L118.82 211.37L116.44 211.23L114.01 211.07L111.55 210.91L109.04 210.73L106.49 210.54L103.9 210.34L101.27 210.12L98.6 209.89L95.89 209.64L93.13 209.39L90.34 209.12L87.5 208.83L84.62 208.53A5.5 5.5 0 0 0 83.38 219.47L86.29 219.81L89.16 220.15L91.99 220.47L94.77 220.77L97.52 221.07L100.23 221.34L102.89 221.61L105.52 221.86L108.1 222.1L110.65 222.33L113.16 222.55L115.62 222.75L118.05 222.94L120.43 223.12L122.78 223.28L125.09 223.44L127.36 223.58L129.59 223.71L131.78 223.83L133.93 223.94L136.04 224.04L138.12 224.12L140.16 224.2L142.15 224.27A6.05 6.05 0 0 0 142.38 212.17Z"/>
+  </g>
+  <g fill="#57525C">
+    <path d="M142.38 212.17L140.44 212.15L138.46 212.12L136.44 212.08L134.38 212.03L132.28 211.97L130.14 211.9L127.95 211.82L125.73 211.72L123.47 211.62L121.17 211.5L118.82 211.37L116.44 211.23L114.01 211.07L111.55 210.91L109.04 210.73L106.49 210.54L103.9 210.34L101.27 210.12L98.6 209.89L95.89 209.64L93.13 209.39L90.34 209.12L87.5 208.83L84.62 208.53A5.5 5.5 0 0 0 83.38 219.47L86.29 219.81L89.16 220.15L91.99 220.47L94.77 220.77L97.52 221.07L100.23 221.34L102.89 221.61L105.52 221.86L108.1 222.1L110.65 222.33L113.16 222.55L115.62 222.75L118.05 222.94L120.43 223.12L122.78 223.28L125.09 223.44L127.36 223.58L129.59 223.71L131.78 223.83L133.93 223.94L136.04 224.04L138.12 224.12L140.16 224.2L142.15 224.27A6.05 6.05 0 0 0 142.38 212.17Z"/>
+  </g>
+  <!-- front paws (tucked under its chin) -->
+  <g fill="#8A6A55" stroke="#8A6A55" stroke-width="6" stroke-linejoin="round">
+    <ellipse cx="106" cy="210" rx="11" ry="6.5"/>
+    <ellipse cx="136" cy="210" rx="11" ry="6.5"/>
+  </g>
+  <g fill="#FFF8EE">
+    <ellipse cx="106" cy="210" rx="11" ry="6.5"/>
+    <ellipse cx="136" cy="210" rx="11" ry="6.5"/>
+  </g>
+  <g transform="translate(0 44) rotate(5 120 200)">
+    <!-- folded cold towel (slipped to one side) -->
+    <g transform="translate(100 52) rotate(-18)">
+      <!-- towel -->
+      <g fill="#4E8EAD" stroke="#4E8EAD" stroke-width="4" stroke-linejoin="round">
+        <rect x="-28" y="-9" width="56" height="18" rx="5"/>
+      </g>
+      <g fill="#BFE3F2">
+        <rect x="-28" y="-9" width="56" height="18" rx="5"/>
+      </g>
+      <rect x="-27" y="-8" width="54" height="7" rx="4" fill="#D9EFF8"/>
+      <path d="M-27 -1L27 -1" fill="none" stroke="#4E8EAD" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/>
+      <path d="M17 -7L17 7M22 -7L22 7" fill="none" stroke="#7FBCD8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

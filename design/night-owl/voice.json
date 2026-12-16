@@ -1,0 +1,306 @@
+{
+  "about": "A round, fluffy night owl in a rose polka-dot nightcap. Dozy and slow by day (half-lidded, yawning, 'is it sunset yet?'), then bright, chatty and full of stories after dark: late nights are its favourite time and its lateNight lines are cheerful. Loves the moon, stars, cosy perches and a good chat. Owl puns allowed, owl noises never. Its nightcap is its comfort and its headache cure; the pompom gets in the way. Warm and a bit dreamy: soft lowercase with trailing dots by day, exclamation marks at night.",
+  "character": { "kind": "owl", "prop": "nightcap" },
+  "personality": { "pace": 0.9, "sleepiness": 1.1, "sensitivity": 1, "chattiness": 1.3, "bounciness": 0.8, "nightOwl": true },
+  "lines": {
+    "confused": [
+      "is it night? it feels like night.",
+      "wait. which way is the moon?",
+      "did I doze off standing up?",
+      "hm. what night is it?",
+      "my cap slipped. so did my thought.",
+      "hm? I was dreaming. or thinking."
+    ],
+    "poke": [
+      "mm? is it sunset already?",
+      "oh! hi! I'm awake. mostly.",
+      "careful, the pompom!",
+      "hm? I was only half asleep.",
+      "a poke? is it night yet?",
+      "hello! fancy a chat?"
+    ],
+    "annoyed": [
+      "I'm trying to doze here...",
+      "poke me after sunset, please.",
+      "my cap! you'll knock it off!",
+      "my pompom's all lopsided now...",
+      "even owls get grumpy by day."
+    ],
+    "headache": [
+      "so much daylight... owls need dusk...",
+      "pull my cap over my eyes...",
+      "is it dark yet? please?",
+      "my head needs a long, dark night.",
+      "the {prop} isn't helping today.",
+      "even owl eyes ache sometimes."
+    ],
+    "headachePoke": [
+      "not now... not in daylight...",
+      "ow. my feathers are ruffled.",
+      "please... my cap, my head...",
+      "shh... dim the world a bit...",
+      "ow. I'll be wise about this later."
+    ],
+    "recovered": [
+      "ahh. clear skies in my head.",
+      "better! fluffed and ready.",
+      "the fog's lifted. hello again!",
+      "better! I feel a story coming on!",
+      "all better. cap straight, eyes open."
+    ],
+    "wakeStartled": [
+      "it's daytime! why am I up?!",
+      "huh?! who turned the sun on?",
+      "awake! ...is the moon out?",
+      "whoa! my cap's all crooked!",
+      "what? morning? already? no."
+    ],
+    "wakeUp": [
+      "*stretch* ...is it evening yet?",
+      "mm. dreamt I could fly all night.",
+      "good evening! ...oh. it's day.",
+      "*yawn* the cap stayed on. good.",
+      "well rested! where's the moon?",
+      "*ruffles feathers* ...okay. up."
+    ],
+    "pickup": [
+      "oh! careful, my cap!",
+      "my cap! hold on, cap!",
+      "ooh, a bird's-eye view!",
+      "is this flying? I like it.",
+      "gently! I'm half asleep.",
+      "up! ...I usually fly myself."
+    ],
+    "thrown": [
+      "flying! at last!",
+      "silent flight! ...not so silent.",
+      "flapping! flapping!",
+      "I meant to fly! I think!",
+      "spread the wings! ...too late.",
+      "hold on, nightcap!"
+    ],
+    "oof": [
+      "oof. graceful as ever.",
+      "landed. cap's still on.",
+      "oof! I usually glide.",
+      "that was more fall than flight.",
+      "ow. my feathers took that.",
+      "hm. wings, next time."
+    ],
+    "tiptoe": [
+      "nap well, {other}.",
+      "shh... a day-napper. my kind.",
+      "I'll whisper. owls are good at that.",
+      "quiet as a feather...",
+      "dream of the moon, {other}."
+    ],
+    "partnerLeft": [
+      "oh. and I had so much to say.",
+      "{other} flew off? fair.",
+      "...I'll finish the story later.",
+      "hm. was I chatting too much?",
+      "come back tonight! I'm better then."
+    ],
+    "greet": [
+      "welcome! it's cosier after dark.",
+      "hello, {other}! love a new face.",
+      "a visitor! do you like stars?",
+      "oh hello! I've got stories!",
+      "owl show you around!",
+      "you're new! are you a night person?"
+    ],
+    "greetReply": [
+      "hello! ...is it night here?",
+      "thanks! sorry, I'm a bit sleepy.",
+      "hello! I'm chattier at night.",
+      "hi, {other}! mind the pompom.",
+      "oh, hi! cosy spot you've got."
+    ],
+    "comfort": [
+      "want to borrow my nightcap?",
+      "dim the lights, {other}. rest.",
+      "close your eyes. it helps.",
+      "shh. think of a quiet night.",
+      "headaches pass, like clouds.",
+      "lean on my feathers, {other}."
+    ],
+    "comforted": [
+      "thanks, {other}. you're a star.",
+      "mm. your company is cosy.",
+      "that's better than a long nap.",
+      "thank you. I'll be bright by night.",
+      "...feathers less ruffled now."
+    ],
+    "bump": [
+      "oops! eyes half shut, sorry.",
+      "sorry! too bright to see a thing.",
+      "oh! hello there, {other}.",
+      "pardon my sleepy waddle.",
+      "whoops! my cap was in my eyes."
+    ],
+    "bonked": [
+      "a meteor! ...oh, it's {other}.",
+      "oof! I didn't see that coming.",
+      "hey! I was dozing!",
+      "{other}?! you can fly too?",
+      "ow! my cap! ...still on. good."
+    ],
+    "cheer": [
+      "look at that flight!",
+      "beautiful flight, {other}!",
+      "higher! touch the moon!",
+      "ten points for style!",
+      "a fellow flyer!",
+      "nearly owl-level flying!"
+    ],
+    "yawn": [
+      "*yawn* ...nap until sunset?",
+      "*yawn* you started it, {other}.",
+      "mm. yawns are catching by day.",
+      "*big yawn* cap down, eyes shut.",
+      "a yawn? at this hour? fair."
+    ],
+    "lead": [
+      "follow me! I know it by moonlight.",
+      "this way, {other}! stay close.",
+      "a night walk! everyone, come!",
+      "single file, sleepyheads!",
+      "come on! the stars won't wait.",
+      "follow the pompom!"
+    ],
+    "follow": [
+      "coming! ...slowly. it's daytime.",
+      "lead the way! I'll chat.",
+      "ooh, a stroll! count me in.",
+      "after you, {other}!",
+      "is it a night walk? I'm in!",
+      "wait up! short legs, big eyes."
+    ],
+    "lost": [
+      "hm. it all looks different by day.",
+      "I'd know the way in the dark.",
+      "we're lost. but the moon will rise.",
+      "let's ask the stars. ...later.",
+      "hm. owls are wise. not this owl."
+    ],
+    "lateNight": [
+      "now THIS is my time of day!",
+      "good evening! the night is young!",
+      "the moon's out! hello, moon!",
+      "midnight is my noon.",
+      "stars, snacks and chats. perfect.",
+      "I'm wide awake! are you? oh.",
+      "night owls unite! ...quietly.",
+      "this is when the best ideas fly.",
+      "the quiet hours are my favourite.",
+      "I'll keep the night company. rest!"
+    ],
+    "muse": [
+      "a nightcap is a hat for dreams.",
+      "I can almost see behind me.",
+      "the screen glows like a moon.",
+      "owls are wise. at night, anyway.",
+      "the pompom keeps me balanced.",
+      "counting stars. lost count. again.",
+      "day is just night with the lights on.",
+      "my tufts never lie flat. ever.",
+      "I'd tell you a story, but it's day.",
+      "mm. the best naps are cap-on naps.",
+      "feathers, fluff and a nightcap.",
+      "is it sunset yet? ...no.",
+      "I wonder if the moon gets sleepy."
+    ],
+    "bye": [
+      "goodnight! ...or good day!",
+      "see you after dark, {other}!",
+      "off to find a cosy branch."
+    ],
+    "welcomeBack": [
+      "hello! I saved you a story.",
+      "hello again! I missed our chats.",
+      "you're back! I only dozed a bit.",
+      "my favourite human's back!",
+      "hello hello! the moon asked about you.",
+      "back already? lovely!",
+      "oh good, someone to chat with!"
+    ],
+    "breakNudge": [
+      "rest your eyes. owls know eyes.",
+      "a little nap, maybe? owls approve.",
+      "a little stretch? wings up!",
+      "look out at the sky for a bit?",
+      "a sip of something warm?",
+      "shoulders back. ruffle those feathers.",
+      "a short walk? owl wait here.",
+      "dim the screen and rest a minute?",
+      "fresh air? even a little helps.",
+      "stand up and stretch tall. like me!"
+    ],
+    "windowLand": [
+      "a perch! owls love a perch.",
+      "ooh, a high branch!",
+      "this'll make a fine roost.",
+      "landed! soft as a feather.",
+      "a lookout post! perfect.",
+      "landed! now, who's up for a chat?"
+    ],
+    "windowMuse": [
+      "a good perch for stargazing.",
+      "owls belong up high. it's true.",
+      "from up here, everything's calm.",
+      "a perfect perch for a nap.",
+      "my cap and I like the height.",
+      "the moon would love this spot.",
+      "perched. comfy. wise. mostly.",
+      "if I squint, the taskbar's a river."
+    ],
+    "windowRide": [
+      "is the branch swaying?",
+      "a moving perch! how modern.",
+      "steady... I'm not flying this.",
+      "steady, cap! steady!",
+      "whee! like a windy night!",
+      "a tree in a gale! hold on!"
+    ],
+    "windowFall": [
+      "my perch! it vanished!",
+      "the branch is gone! flap!",
+      "wings! wings! ...right, wings.",
+      "falling! good thing I'm a bird.",
+      "whoa! where did my roost go?",
+      "I'll glide. ...I'll try to glide."
+    ],
+    "windowHop": [
+      "enough perching. down I glide.",
+      "a little flutter down.",
+      "time to roost somewhere lower.",
+      "down for a snack and a chat!",
+      "I'll be back up by moonlight.",
+      "gliding down! ...gently."
+    ],
+    "windowClimb": [
+      "a high perch! that's for me.",
+      "the roost is calling. up!",
+      "time to find a good roost.",
+      "flutter, flutter... up!",
+      "the best perches are high ones.",
+      "up there, it feels like night."
+    ]
+  },
+  "chats": [
+    ["is it night yet?", "it's daytime.", "...wake me at sunset."],
+    ["do you like my nightcap?", "it's very pink.", "it's ROSE. thank you."],
+    ["what's your favourite star?", "...the sun?", "that's cheating."],
+    ["can you turn your head all the way?", "uh... no?", "me neither. almost."],
+    ["I've got a story.", "is it long?", "only till sunrise."],
+    ["shh. eyes closed, ears open.", "are you asleep?", "...no comment."],
+    ["want to stay up late?", "how late?", "owl late."],
+    { "with": "duck", "lines": ["ducks sleep at night, right?", "mostly.", "so... who do I chat with?"] },
+    { "with": "capybara", "lines": ["you nap a lot too!", "hm. yes.", "nap buddies?", "...nap buddies."] },
+    { "with": "fluff", "lines": ["want to nap together?", "...mm... nap...", "I'll wake you at sunset.", "...mm... sunset..."] },
+    { "with": "frog", "lines": ["you're up high a lot.", "best views!", "best perches, you mean."] },
+    { "with": "pixel", "lines": ["do you sleep at all?", "SLEEP MODE ONLY!", "...same thing, really."] },
+    { "people": 3, "lines": ["who's up for a midnight snack?", "it's noon.", "snack anyway?", "...snack it is."] },
+    { "people": 3, "lines": ["once upon a moonlit night...", "...", "...", "...everyone's asleep. rude."] }
+  ]
+}

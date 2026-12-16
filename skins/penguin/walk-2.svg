@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <!-- Ponkotsu - Penguin skin - walk-2: waddling, right foot up, pupils drawn by the engine -->
+  <g transform="rotate(-3 120 165)">
+    <!-- scarf tail (flapping down) -->
+    <g fill="#A8742A" stroke="#A8742A" stroke-width="5" stroke-linejoin="round">
+      <path d="M164 136Q190 134 210 144L208 160Q188 156 168 152Z"/>
+    </g>
+    <g fill="#F2C14E">
+      <path d="M164 136Q190 134 210 144L208 160Q188 156 168 152Z"/>
+    </g>
+    <!-- tail stripes and fringe -->
+    <path d="M186.19 136.63L186 155.6M199.63 139.75L198 158" fill="none" stroke="#E06B57" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M213.15 146.97L219.08 147.93M212.3 153.16L217.97 155.14M211.35 159.31L216.59 162.25" fill="none" stroke="#A8742A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- feet (one stepping) -->
+  <g fill="#C2651F" stroke="#C2651F" stroke-width="5" stroke-linejoin="round">
+    <ellipse rx="17" ry="6.5" transform="translate(146 213) rotate(-14)"/>
+    <ellipse rx="17" ry="6.5" transform="translate(98 219)"/>
+  </g>
+  <g fill="#FFA95E">
+    <ellipse rx="17" ry="6.5" transform="translate(146 213) rotate(-14)"/>
+    <ellipse rx="17" ry="6.5" transform="translate(98 219)"/>
+  </g>
+  <!-- head and body -->
+  <g fill="#2C2738" stroke="#2C2738" stroke-width="8" stroke-linejoin="round">
+    <g transform="rotate(-3 120 165)"><ellipse cx="120" cy="160" rx="62" ry="58"/></g>
+    <circle cx="120" cy="96" r="54"/>
+  </g>
+  <g fill="#57506B">
+    <g transform="rotate(-3 120 165)"><ellipse cx="120" cy="160" rx="62" ry="58"/></g>
+    <circle cx="120" cy="96" r="54"/>
+  </g>
+  <!-- tummy -->
+  <ellipse cx="120" cy="176" rx="44" ry="38" fill="#FFF6E6" transform="rotate(-3 120 165)"/>
+  <!-- face -->
+  <ellipse cx="120" cy="104" rx="40" ry="32" fill="#FFF6E6"/>
+  <!-- rosy cold cheeks -->
+  <g fill="#FF8A8A" opacity=".75">
+    <ellipse cx="95" cy="116" rx="8" ry="5"/>
+    <ellipse cx="145" cy="116" rx="8" ry="5"/>
+  </g>
+  <!-- earmuff band over the crown -->
+  <path d="M68 92Q66 36 120 36Q174 36 172 92" fill="none" stroke="#B85A78" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M68 92Q66 36 120 36Q174 36 172 92" fill="none" stroke="#E58BA6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- fluffy earmuffs -->
+  <g fill="#B85A78" stroke="#B85A78" stroke-width="5" stroke-linejoin="round">
+    <path d="M81 96Q82.55 101.74 78.14 105.4Q76.23 111.02 70.64 111.22Q66 114.56 61.36 111.22Q55.77 111.02 53.86 105.4Q49.45 101.74 51 96Q49.45 90.26 53.86 86.6Q55.77 80.98 61.36 80.78Q66 77.44 70.64 80.78Q76.23 80.98 78.14 86.6Q82.55 90.26 81 96Z"/>
+    <path d="M189 96Q190.55 101.74 186.14 105.4Q184.23 111.02 178.64 111.22Q174 114.56 169.36 111.22Q163.77 111.02 161.86 105.4Q157.45 101.74 159 96Q157.45 90.26 161.86 86.6Q163.77 80.98 169.36 80.78Q174 77.44 178.64 80.78Q184.23 80.98 186.14 86.6Q190.55 90.26 189 96Z"/>
+  </g>
+  <g fill="#F7A6BF">
+    <path d="M81 96Q82.55 101.74 78.14 105.4Q76.23 111.02 70.64 111.22Q66 114.56 61.36 111.22Q55.77 111.02 53.86 105.4Q49.45 101.74 51 96Q49.45 90.26 53.86 86.6Q55.77 80.98 61.36 80.78Q66 77.44 70.64 80.78Q76.23 80.98 78.14 86.6Q82.55 90.26 81 96Z"/>
+    <path d="M189 96Q190.55 101.74 186.14 105.4Q184.23 111.02 178.64 111.22Q174 114.56 169.36 111.22Q163.77 111.02 161.86 105.4Q157.45 101.74 159 96Q157.45 90.26 161.86 86.6Q163.77 80.98 169.36 80.78Q174 77.44 178.64 80.78Q184.23 80.98 186.14 86.6Q190.55 90.26 189 96Z"/>
+  </g>
+  <!-- brows -->
+  <path d="M95 84Q102 86 109 88M131 88Q138 86 145 84" fill="none" stroke="#2C2738" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- beak -->
+  <g fill="#C2651F" stroke="#C2651F" stroke-width="4" stroke-linejoin="round">
+    <path d="M110 112Q120 106 130 112Q126 121 120 124Q114 121 110 112Z"/>
+  </g>
+  <g fill="#FFA95E">
+    <path d="M110 112Q120 106 130 112Q126 121 120 124Q114 121 110 112Z"/>
+  </g>
+  <g transform="rotate(-3 120 165)">
+    <!-- knitted scarf, wrapped round its neck -->
+    <g fill="#A8742A" stroke="#A8742A" stroke-width="5" stroke-linejoin="round">
+      <path d="M62 132Q120 156 178 132L180 148Q120 174 60 148Z"/>
+    </g>
+    <g fill="#F2C14E">
+      <path d="M62 132Q120 156 178 132L180 148Q120 174 60 148Z"/>
+    </g>
+    <!-- scarf stripes -->
+    <path d="M84 142L84 154M100 145L100 157M120 147L120 158M140 145L140 157M156 142L156 154" fill="none" stroke="#E06B57" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- ice cube -->
+    <g transform="translate(120 195) rotate(-6)">
+      <!-- cube -->
+      <g fill="#5A9FCC" stroke="#5A9FCC" stroke-width="4" stroke-linejoin="round">
+        <rect x="-16" y="-15" width="32" height="30" rx="6"/>
+      </g>
+      <g fill="#D3F0FF">
+        <rect x="-16" y="-15" width="32" height="30" rx="6"/>
+      </g>
+      <!-- shade and glint -->
+      <path d="M6 -13L10 -13Q14 -13 14 -9L14 9Q14 13 10 13L6 13Z" fill="#A9DCF5"/>
+      <path d="M-10 -8L-4 -8" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="-10" cy="-2" r="1.6" fill="#FFFFFF"/>
+    </g>
+    <!-- a little heart: it loves that cube -->
+    <path d="M120 175.04C111.6 169.44 116.08 163.28 120 168.04C123.92 163.28 128.4 169.44 120 175.04Z" fill="#FF7A93"/>
+    <!-- flippers (hugging the ice cube) -->
+    <g fill="#2C2738" stroke="#2C2738" stroke-width="6" stroke-linejoin="round">
+      <ellipse rx="11" ry="28.5" transform="translate(87 173) rotate(-36.5)"/>
+      <ellipse rx="11" ry="28.5" transform="translate(153 173) rotate(36.5)"/>
+    </g>
+    <g fill="#57506B">
+      <ellipse rx="11" ry="28.5" transform="translate(87 173) rotate(-36.5)"/>
+      <ellipse rx="11" ry="28.5" transform="translate(153 173) rotate(36.5)"/>
+    </g>
+  </g>
+</svg>

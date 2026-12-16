@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <!-- Ponkotsu - Penguin skin - headache-3: eyes squeezed shut, pressing its earmuffs, ice cube on its head tipped right -->
+  <!-- scarf tail (streaming in the wind) -->
+  <g fill="#A8742A" stroke="#A8742A" stroke-width="5" stroke-linejoin="round">
+    <path d="M164 136Q188 124 210 130L212 146Q190 144 168 152Z"/>
+  </g>
+  <g fill="#F2C14E">
+    <path d="M164 136Q188 124 210 130L212 146Q190 144 168 152Z"/>
+  </g>
+  <!-- tail stripes and fringe -->
+  <path d="M185.2 128.85L187.8 146.83M198.88 128.13L201 145.63" fill="none" stroke="#E06B57" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M213.8 132.42L219.8 132.45M214.44 138.63L220.35 139.7M214.98 144.81L220.61 146.9" fill="none" stroke="#A8742A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- feet -->
+  <g fill="#C2651F" stroke="#C2651F" stroke-width="5" stroke-linejoin="round">
+    <ellipse rx="17" ry="6.5" transform="translate(98 219)"/>
+    <ellipse rx="17" ry="6.5" transform="translate(142 219)"/>
+  </g>
+  <g fill="#FFA95E">
+    <ellipse rx="17" ry="6.5" transform="translate(98 219)"/>
+    <ellipse rx="17" ry="6.5" transform="translate(142 219)"/>
+  </g>
+  <!-- head and body -->
+  <g fill="#2C2738" stroke="#2C2738" stroke-width="8" stroke-linejoin="round">
+    <ellipse cx="120" cy="160" rx="62" ry="58"/>
+    <circle cx="120" cy="96" r="54"/>
+  </g>
+  <g fill="#57506B">
+    <ellipse cx="120" cy="160" rx="62" ry="58"/>
+    <circle cx="120" cy="96" r="54"/>
+  </g>
+  <!-- tummy -->
+  <ellipse cx="120" cy="176" rx="44" ry="38" fill="#FFF6E6"/>
+  <!-- face -->
+  <ellipse cx="120" cy="104" rx="40" ry="32" fill="#FFF6E6"/>
+  <!-- rosy cold cheeks -->
+  <g fill="#FF8A8A" opacity=".75">
+    <ellipse cx="95" cy="116" rx="8" ry="5"/>
+    <ellipse cx="145" cy="116" rx="8" ry="5"/>
+  </g>
+  <!-- earmuff band over the crown -->
+  <path d="M68 92Q66 36 120 36Q174 36 172 92" fill="none" stroke="#B85A78" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M68 92Q66 36 120 36Q174 36 172 92" fill="none" stroke="#E58BA6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- fluffy earmuffs -->
+  <g fill="#B85A78" stroke="#B85A78" stroke-width="5" stroke-linejoin="round">
+    <path d="M81 96Q82.55 101.74 78.14 105.4Q76.23 111.02 70.64 111.22Q66 114.56 61.36 111.22Q55.77 111.02 53.86 105.4Q49.45 101.74 51 96Q49.45 90.26 53.86 86.6Q55.77 80.98 61.36 80.78Q66 77.44 70.64 80.78Q76.23 80.98 78.14 86.6Q82.55 90.26 81 96Z"/>
+    <path d="M189 96Q190.55 101.74 186.14 105.4Q184.23 111.02 178.64 111.22Q174 114.56 169.36 111.22Q163.77 111.02 161.86 105.4Q157.45 101.74 159 96Q157.45 90.26 161.86 86.6Q163.77 80.98 169.36 80.78Q174 77.44 178.64 80.78Q184.23 80.98 186.14 86.6Q190.55 90.26 189 96Z"/>
+  </g>
+  <g fill="#F7A6BF">
+    <path d="M81 96Q82.55 101.74 78.14 105.4Q76.23 111.02 70.64 111.22Q66 114.56 61.36 111.22Q55.77 111.02 53.86 105.4Q49.45 101.74 51 96Q49.45 90.26 53.86 86.6Q55.77 80.98 61.36 80.78Q66 77.44 70.64 80.78Q76.23 80.98 78.14 86.6Q82.55 90.26 81 96Z"/>
+    <path d="M189 96Q190.55 101.74 186.14 105.4Q184.23 111.02 178.64 111.22Q174 114.56 169.36 111.22Q163.77 111.02 161.86 105.4Q157.45 101.74 159 96Q157.45 90.26 161.86 86.6Q163.77 80.98 169.36 80.78Q174 77.44 178.64 80.78Q184.23 80.98 186.14 86.6Q190.55 90.26 189 96Z"/>
+  </g>
+  <!-- eyes squeezed shut -->
+  <path d="M97.5 93L110.5 100L97.5 107M142.5 93L129.5 100L142.5 107" fill="none" stroke="#2C2738" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- brows -->
+  <path d="M94 86Q101 88.5 108 91M132 91Q139 88.5 146 86" fill="none" stroke="#2C2738" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- wincing mouth -->
+  <g fill="#C2651F" stroke="#C2651F" stroke-width="3" stroke-linejoin="round">
+    <ellipse cx="120" cy="125" rx="8" ry="6"/>
+  </g>
+  <g fill="#7A2E35">
+    <ellipse cx="120" cy="125" rx="8" ry="6"/>
+  </g>
+  <!-- beak -->
+  <g fill="#C2651F" stroke="#C2651F" stroke-width="4" stroke-linejoin="round">
+    <path d="M110 112Q120 106 130 112Q126 121 120 124Q114 121 110 112Z"/>
+  </g>
+  <g fill="#FFA95E">
+    <path d="M110 112Q120 106 130 112Q126 121 120 124Q114 121 110 112Z"/>
+  </g>
+  <!-- knitted scarf, wrapped round its neck -->
+  <g fill="#A8742A" stroke="#A8742A" stroke-width="5" stroke-linejoin="round">
+    <path d="M62 132Q120 156 178 132L180 148Q120 174 60 148Z"/>
+  </g>
+  <g fill="#F2C14E">
+    <path d="M62 132Q120 156 178 132L180 148Q120 174 60 148Z"/>
+  </g>
+  <!-- scarf stripes -->
+  <path d="M84 142L84 154M100 145L100 157M120 147L120 158M140 145L140 157M156 142L156 154" fill="none" stroke="#E06B57" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- ice cube on its head (tipped right) -->
+  <g transform="translate(127 31) rotate(12)">
+    <!-- cube -->
+    <g fill="#5A9FCC" stroke="#5A9FCC" stroke-width="4" stroke-linejoin="round">
+      <rect x="-16" y="-15" width="32" height="30" rx="6"/>
+    </g>
+    <g fill="#D3F0FF">
+      <rect x="-16" y="-15" width="32" height="30" rx="6"/>
+    </g>
+    <!-- shade and glint -->
+    <path d="M6 -13L10 -13Q14 -13 14 -9L14 9Q14 13 10 13L6 13Z" fill="#A9DCF5"/>
+    <path d="M-10 -8L-4 -8" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-10" cy="-2" r="1.6" fill="#FFFFFF"/>
+  </g>
+  <!-- flippers pressing its earmuffs -->
+  <g fill="#2C2738" stroke="#2C2738" stroke-width="6" stroke-linejoin="round">
+    <path d="M78.81 139.53L76.5 139.38L74.39 139.08L72.47 138.63L70.73 138.06L69.14 137.37L67.69 136.57L66.38 135.66L65.17 134.64L64.08 133.51L63.09 132.26L62.21 130.89L61.45 129.39L60.8 127.77L60.28 126.03L59.91 124.17L59.68 122.21L59.62 120.15L59.73 118L60.01 115.79L60.48 113.51L61.14 111.18L61.99 108.81L63.06 106.42L64.33 104.03A7.5 7.5 0 0 0 51.67 95.97L49.67 99.11L47.92 102.32L46.41 105.59L45.15 108.9L44.15 112.25L43.4 115.62L42.91 119L42.69 122.38L42.73 125.75L43.05 129.09L43.66 132.38L44.55 135.61L45.75 138.76L47.24 141.79L49.03 144.69L51.12 147.43L53.51 149.98L56.18 152.31L59.12 154.39L62.31 156.2L65.73 157.73L69.37 158.95L73.19 159.87L77.19 160.47A10.5 10.5 0 0 0 78.81 139.53Z"/>
+    <path d="M162.81 160.47L166.81 159.87L170.63 158.95L174.27 157.73L177.69 156.2L180.88 154.39L183.82 152.31L186.49 149.98L188.88 147.43L190.97 144.69L192.76 141.79L194.25 138.76L195.45 135.61L196.34 132.38L196.95 129.09L197.27 125.75L197.31 122.38L197.09 119L196.6 115.62L195.85 112.25L194.85 108.9L193.59 105.59L192.08 102.32L190.33 99.11L188.33 95.97A7.5 7.5 0 0 0 175.67 104.03L176.94 106.42L178.01 108.81L178.86 111.18L179.52 113.51L179.99 115.79L180.27 118L180.38 120.15L180.32 122.21L180.09 124.17L179.72 126.03L179.2 127.77L178.55 129.39L177.79 130.89L176.91 132.26L175.92 133.51L174.83 134.64L173.62 135.66L172.31 136.57L170.86 137.37L169.27 138.06L167.53 138.63L165.61 139.08L163.5 139.38L161.19 139.53A10.5 10.5 0 0 0 162.81 160.47Z"/>
+  </g>
+  <g fill="#57506B">
+    <path d="M78.81 139.53L76.5 139.38L74.39 139.08L72.47 138.63L70.73 138.06L69.14 137.37L67.69 136.57L66.38 135.66L65.17 134.64L64.08 133.51L63.09 132.26L62.21 130.89L61.45 129.39L60.8 127.77L60.28 126.03L59.91 124.17L59.68 122.21L59.62 120.15L59.73 118L60.01 115.79L60.48 113.51L61.14 111.18L61.99 108.81L63.06 106.42L64.33 104.03A7.5 7.5 0 0 0 51.67 95.97L49.67 99.11L47.92 102.32L46.41 105.59L45.15 108.9L44.15 112.25L43.4 115.62L42.91 119L42.69 122.38L42.73 125.75L43.05 129.09L43.66 132.38L44.55 135.61L45.75 138.76L47.24 141.79L49.03 144.69L51.12 147.43L53.51 149.98L56.18 152.31L59.12 154.39L62.31 156.2L65.73 157.73L69.37 158.95L73.19 159.87L77.19 160.47A10.5 10.5 0 0 0 78.81 139.53Z"/>
+    <path d="M162.81 160.47L166.81 159.87L170.63 158.95L174.27 157.73L177.69 156.2L180.88 154.39L183.82 152.31L186.49 149.98L188.88 147.43L190.97 144.69L192.76 141.79L194.25 138.76L195.45 135.61L196.34 132.38L196.95 129.09L197.27 125.75L197.31 122.38L197.09 119L196.6 115.62L195.85 112.25L194.85 108.9L193.59 105.59L192.08 102.32L190.33 99.11L188.33 95.97A7.5 7.5 0 0 0 175.67 104.03L176.94 106.42L178.01 108.81L178.86 111.18L179.52 113.51L179.99 115.79L180.27 118L180.38 120.15L180.32 122.21L180.09 124.17L179.72 126.03L179.2 127.77L178.55 129.39L177.79 130.89L176.91 132.26L175.92 133.51L174.83 134.64L173.62 135.66L172.31 136.57L170.86 137.37L169.27 138.06L167.53 138.63L165.61 139.08L163.5 139.38L161.19 139.53A10.5 10.5 0 0 0 162.81 160.47Z"/>
+  </g>
+</svg>

@@ -1,0 +1,304 @@
+{
+  "about": "An excitable corgi pup, ginger and white, with big upright ears, a fluffy white bib, white socks and its tongue out. It greets everyone first, counts its friends, and loves nothing more than leading a parade: its aqua bandana is the flag to follow. When its head aches, the bandana gets a cold soak and moves up to its forehead. Short legs, big plans; it has no tail to wag, so it wiggles instead. Bright, quick lines with lots of exclamation marks, 'oh boy!' and 'hooray!'. Never barks or makes any dog noise.",
+  "character": { "kind": "dog", "prop": "bandana" },
+  "personality": { "pace": 1.3, "sleepiness": 0.85, "sensitivity": 1.1, "chattiness": 1.6, "bounciness": 1.6, "heights": 0.8, "comforting": 1.4, "leading": 2.5, "clumsiness": 0.5 },
+  "lines": {
+    "confused": [
+      "wait, which way was the walk?",
+      "I forgot what I was excited about!",
+      "*head tilt* ...huh?",
+      "did someone say treat? no? oh.",
+      "I chased a thought. it got away.",
+      "my ears heard something. what?"
+    ],
+    "poke": [
+      "oh boy! someone wants to play!",
+      "is this a game? I love games!",
+      "*wiggle wiggle*",
+      "tag! you're it! ...right?",
+      "ears up! I'm ready for anything!",
+      "a poke! does that mean walkies?"
+    ],
+    "annoyed": [
+      "whoa, whoa! slow down, buddy!",
+      "my ears need a little break.",
+      "too much fun. my head's fizzing.",
+      "paws off for a sec, please?",
+      "gentle! I'm only a little {kind}!"
+    ],
+    "headache": [
+      "{prop} up, headache down. please?",
+      "too much excitement. ow.",
+      "even my ears have a headache.",
+      "cold {prop}, do your thing.",
+      "no parades today. ow.",
+      "ow. even wiggling hurts."
+    ],
+    "headachePoke": [
+      "ow! gentle! sore head!",
+      "that's my sore side!",
+      "please, my {prop} just got cold.",
+      "ears down means no pokes.",
+      "ow! poke my paw instead!"
+    ],
+    "recovered": [
+      "I'm back! did I miss a parade?",
+      "headache gone! let's GO!",
+      "{prop} back on my neck. ahh.",
+      "ears up! feeling great!",
+      "all better! who wants to play?"
+    ],
+    "wakeStartled": [
+      "huh?! is it time for walkies?",
+      "huh?! is somebody new here?",
+      "was I asleep? I'm awake! hi!",
+      "I was dreaming of a parade!",
+      "whoa! ears up! what'd I miss?"
+    ],
+    "wakeUp": [
+      "good nap! now: everything!",
+      "*big stretch* paws ready!",
+      "I'm awake! did anyone miss me?",
+      "nap's over! what's next? anything!",
+      "*shakes out ears* ready!",
+      "I dreamt I led the biggest parade."
+    ],
+    "pickup": [
+      "up up up! ooh, it's tall here!",
+      "carry me everywhere!",
+      "hi from up here, everybody!",
+      "are we going somewhere fun?",
+      "short legs. this helps a lot!",
+      "is this a hug? I love hugs!"
+    ],
+    "thrown": [
+      "flying {kind}! flying {kind}!",
+      "fetch me! wait, that's backwards!",
+      "ears make bad wings!",
+      "I'll fetch myself!",
+      "whoa! that was fast!",
+      "I'm the parade flag now!"
+    ],
+    "oof": [
+      "I'm okay! still a good pup!",
+      "short legs, long fall.",
+      "paws everywhere! I'm fine!",
+      "ta-da! ...landing needs work.",
+      "my ears broke my fall. sort of.",
+      "nose first! that's how pups land!"
+    ],
+    "tiptoe": [
+      "shh... quiet paws, quiet paws.",
+      "dream of parades, {other}.",
+      "*tiny steps* ...must not wiggle...",
+      "so hard to be quiet... so hard...",
+      "shh. I'll say hi later, {other}."
+    ],
+    "partnerLeft": [
+      "aw, {other}! come back!",
+      "wait, I wasn't done saying hi!",
+      "okay! I'll tell someone else!",
+      "bye, {other}! ...was it me?",
+      "oh. I talk a lot, huh?"
+    ],
+    "greet": [
+      "hi, {other}! I'm {name}! hi!",
+      "{other}! hi! I saw you first!",
+      "a new friend! hi, {other}!",
+      "{other}'s here! everybody, look!",
+      "hello hello, {other}!",
+      "oh boy, {other}! you came!",
+      "welcome to the parade, {other}!"
+    ],
+    "greetReply": [
+      "hi, {other}! hooray! a friend!",
+      "it's me, {name}! hi, {other}!",
+      "I made it! hello, {other}!",
+      "{other}! did I miss a parade?",
+      "oh boy! hi, {other}!"
+    ],
+    "comfort": [
+      "{other}, want my cold {prop}?",
+      "I'll sit right here, {other}.",
+      "no parades till you feel better.",
+      "poor {other}. I'll be quiet.",
+      "gentle wiggles for you, {other}.",
+      "I'll guard you, {other}."
+    ],
+    "comforted": [
+      "{other}... thanks for coming.",
+      "you came! my head's happier already.",
+      "stay close, {other}?",
+      "a friend! my head feels better.",
+      "my ears perked up a little."
+    ],
+    "bump": [
+      "oops! hi, {other}! by accident!",
+      "sorry, {other}! too excited!",
+      "whoops! I was busy being happy.",
+      "{other}! hi! sorry! hi!",
+      "bumped you! that counts as a hug!"
+    ],
+    "bonked": [
+      "ow! hi, {other}! that was me!",
+      "I'll catch you next time!",
+      "{other}! nice landing! ...on me!",
+      "ears flat! incoming {other}!",
+      "you okay, {other}? I'm okay! ow."
+    ],
+    "cheer": [
+      "soar, {other}! soar!",
+      "{other} is flying! wow!",
+      "{other} can fly! I knew it!",
+      "hooray for {other}!",
+      "whoa! can I go next?",
+      "nice air, {other}!"
+    ],
+    "yawn": [
+      "*yaaawn* ...thanks, {other}.",
+      "{other}, now I'm sleepy too!",
+      "no! no yawns! ...*yawn*",
+      "you made my ears droop, {other}.",
+      "*yawn* ...parade after a nap?"
+    ],
+    "lead": [
+      "parade time! follow me, {other}!",
+      "follow the {prop}, everyone!",
+      "everybody line up! I'm in front!",
+      "left paw, right paw! keep up!",
+      "parade! {other}, you're second!",
+      "this way! the parade starts here!",
+      "who's ready to march? me first!"
+    ],
+    "follow": [
+      "save me a spot, {other}!",
+      "I'm in! I'm in!",
+      "a parade without me? never!",
+      "on your tail, {other}!",
+      "following {other}! this is fun!",
+      "can I be near the front?"
+    ],
+    "lost": [
+      "where was the parade going?",
+      "uh... this is the route. I think.",
+      "I lead! I don't navigate.",
+      "we're... exploring! yes!",
+      "hold on, sniffing out the way."
+    ],
+    "lateNight": [
+      "late already? even parades sleep.",
+      "shh. everybody's dreaming.",
+      "night walk? ...no. night nap.",
+      "is it bedtime? my paws say yes.",
+      "too excited to sleep. *yawn*",
+      "late night. quiet paws."
+    ],
+    "muse": [
+      "I wonder who I'll meet today.",
+      "no tail? I'll just wiggle more.",
+      "my ears are bigger than my plans.",
+      "short legs mean more steps. more fun!",
+      "every day is a parade day.",
+      "my {prop} matches the sky.",
+      "I counted my friends. it's lots!",
+      "maybe today we march twice!",
+      "is it walkies o'clock yet?",
+      "somewhere, someone needs a hello.",
+      "I bet I can greet everyone today.",
+      "my fluffy bib is my finest feature.",
+      "ears: up. tongue: out. ready!"
+    ],
+    "bye": [
+      "bye, {other}! keep my spot!",
+      "bye! lead the parade for me!",
+      "aw, bye-bye, everybody!"
+    ],
+    "welcomeBack": [
+      "you're back! you're back!",
+      "yay! now everybody's here!",
+      "welcome back! I missed you!",
+      "you're here! parade time!",
+      "oh boy, oh boy! hi again!",
+      "I knew you'd come back!",
+      "hello again! did you bring snacks?"
+    ],
+    "breakNudge": [
+      "walkies? you could use a walk!",
+      "stretch break! paws up!",
+      "let's take five! I'll lead!",
+      "go sniff some fresh air!",
+      "a walk around the room? I'm in!",
+      "break time! wiggle it out!",
+      "stand up! shake it off like a pup!",
+      "even parades take breaks.",
+      "snack break? asking for a friend.",
+      "a break! then back to the parade!"
+    ],
+    "windowLand": [
+      "up high! hi, down there!",
+      "whoa! tall {kind}! tall {kind}!",
+      "made it! everybody, look up!",
+      "a new stage for the parade!",
+      "short legs, high spot!",
+      "ta-da! the lookout has arrived!"
+    ],
+    "windowMuse": [
+      "one, two, three... counting friends!",
+      "a perfect spot for waving.",
+      "the whole parade route, from up here!",
+      "I'm the lookout today.",
+      "everyone looks tiny! hi, tiny!",
+      "I could lead a parade up here.",
+      "is that a squirrel? no. an icon.",
+      "good view. better with friends."
+    ],
+    "windowRide": [
+      "my spot is going for a walk!",
+      "a ride! is this the parade route?",
+      "hold on tight, ears!",
+      "faster! ...okay, not that fast!",
+      "look! a walk without walking!",
+      "ears flapping! wheee!"
+    ],
+    "windowFall": [
+      "whoa! where'd my spot go?",
+      "falling! catch me!",
+      "the floor's coming! hi, floor!",
+      "my ledge ran away!",
+      "nooo, my lookout!",
+      "short trip! ...going down!"
+    ],
+    "windowHop": [
+      "coming down! make way!",
+      "back to the parade!",
+      "I missed everyone! hop!",
+      "down I go! ears first!",
+      "too quiet up there. coming!",
+      "and... jump!"
+    ],
+    "windowClimb": [
+      "up! I want to see everybody!",
+      "short legs, big jump! hup!",
+      "lookout duty! going up!",
+      "climbing for a better view!",
+      "I bet I can make it up there!",
+      "hup! ...hup! one more... hup!"
+    ]
+  },
+  "chats": [
+    ["hi! I'm {name}! who are you?", "...you know who I am.", "I know! I just like asking!"],
+    ["want to be in my parade?", "what's it for?", "parades don't need a reason!"],
+    ["guess what?", "...okay, what?", "you're my favourite!", "...oh. thanks!", "that's all! carry on!"],
+    ["my {prop} cools my head when it hurts.", "does it work?", "it's cold and it's aqua! so yes."],
+    ["let's count friends!", "one?", "two! we're two! hooray!"],
+    ["do you like walks?", "...depends on the walk?", "I like ALL the walks!"],
+    ["are my ears too big?", "they're... very tall.", "good! more ears to hear you with!"],
+    { "with": "duck", "lines": ["you waddle so well!", "...it's just walking?", "teach me? for the parade?"] },
+    { "with": "capybara", "lines": ["you're so calm. how?", "hm. I just sit.", "I'll try! ...is it working?", "...no. but it's nice."] },
+    { "with": "mallard", "lines": ["hi! hi! hello!", "one hello is plenty.", "hiya!", "...hmph. fine. hiya."] },
+    { "with": "cat", "lines": ["want to join my parade?", "pass.", "...want to watch it?", "...from up high. maybe."] },
+    { "with": "penguin", "lines": ["are you cold? I'm toasty! hug?", "...you're a little furnace.", "a happy little furnace!"] },
+    { "people": 3, "lines": ["parade! everybody in a line!", "who's in front?", "you are, obviously.", "hooray!"] },
+    { "people": 3, "lines": ["everyone say hello on three!", "one...", "two...", "HELLO! ...oops, too early."] }
+  ]
+}

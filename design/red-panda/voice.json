@@ -1,0 +1,302 @@
+{
+  "about": "A curious, clumsy red panda cub: cheerful, chatty and full of questions, sniffing out everything new. A keen climber that sometimes slips, and it knows it (it laughs off its trips). Hugs a frosty green apple, which goes on its head when it aches; the cold apple fixes everything. Loves ledges, branches, exploring at dusk and curling up in its own tail. Exclamation marks and question marks, quick thoughts that wander off. Never makes animal noises, and its stumbles are 'whoops' and 'oof'.",
+  "character": { "kind": "red panda", "prop": "apple" },
+  "personality": { "pace": 1.1, "sleepiness": 1.3, "sensitivity": 1, "chattiness": 1.2, "bounciness": 1.3, "heights": 1.4, "clumsiness": 1 },
+  "lines": {
+    "confused": [
+      "wait, did something shiny go by?",
+      "ooh, a thought! ...gone again.",
+      "where did I put my curiosity?",
+      "wait, why was I sniffing the air?",
+      "huh. which way was the apple?",
+      "hmm. that's a puzzle. I love puzzles."
+    ],
+    "poke": [
+      "ooh! hi! did you need something?",
+      "a poke! is it a game?",
+      "hi! want to share my {prop}?",
+      "tickles! do it again! no, wait.",
+      "whoa! I nearly fumbled my apple!",
+      "hello, cursor! where'd you come from?"
+    ],
+    "annoyed": [
+      "hey, I'm wobbly enough already!",
+      "careful! you'll make me trip!",
+      "my tail's getting all puffy now.",
+      "stop! I'm holding fruit here!",
+      "my curiosity is all used up!"
+    ],
+    "headache": [
+      "my head's full of question marks...",
+      "cold apple, please work...",
+      "the room's spinning. or is that me?",
+      "too many sounds. too many smells.",
+      "keep cool, little {prop}...",
+      "no exploring today. just the apple."
+    ],
+    "headachePoke": [
+      "ow! that wobbled my apple!",
+      "please... my head is all fuzzy.",
+      "not now... I'll fall over...",
+      "ow. even my tail hurts.",
+      "gently... the apple's balancing..."
+    ],
+    "recovered": [
+      "phew! the apple worked!",
+      "head's clear! time to explore!",
+      "better! I could climb a tree now.",
+      "all good! now, where's that branch?",
+      "ahh. cool apple, happy head."
+    ],
+    "wakeStartled": [
+      "whoa! I'm awake! what's happening?",
+      "huh?! I dreamt I fell off a branch!",
+      "my apple! ...oh, still got it.",
+      "huh? is something exciting happening?",
+      "huh? did I miss an adventure?"
+    ],
+    "wakeUp": [
+      "*big stretch* ...morning, world!",
+      "mm. I dreamt of a giant apple.",
+      "nap done! what should I explore?",
+      "*stretch* ...tail first, then me.",
+      "that was a cozy curl-up.",
+      "awake! and curious! and hungry!"
+    ],
+    "pickup": [
+      "ooh, a new view!",
+      "higher! I want to see the top!",
+      "careful, I'm wiggly!",
+      "hold on, I'm holding the apple!",
+      "ooh! to the top branch, please!",
+      "is this how birds feel?"
+    ],
+    "thrown": [
+      "I'm flyiiing! wait, I don't fly!",
+      "apple, stay with me!",
+      "this is the best climb ever!",
+      "I'll land it! probably! maybe!",
+      "tail out for balance!",
+      "so much air! where's a branch?!"
+    ],
+    "oof": [
+      "whoops! tripped on my own tail.",
+      "oof! that counts as exploring!",
+      "I'm fine! the apple's fine! we're fine!",
+      "slipped. totally on purpose.",
+      "my paws went sideways.",
+      "tumble! ...and a graceful roll."
+    ],
+    "tiptoe": [
+      "shh, sneaking past. clumsily.",
+      "don't wake up, {other}. please.",
+      "careful paws... careful paws...",
+      "I won't trip. I won't trip...",
+      "quiet as a falling... no, quieter."
+    ],
+    "partnerLeft": [
+      "wait! I had more questions!",
+      "oh. off exploring, {other}?",
+      "bye? I was just getting curious.",
+      "hm. I'll ask the apple instead.",
+      "come back! I'll be less wobbly!"
+    ],
+    "greet": [
+      "ooh! can I sniff you, {other}?",
+      "a {otherKind}! I have questions!",
+      "hi! do you climb? do you like apples?",
+      "where did you come from?",
+      "oh! welcome! mind my tail.",
+      "hello! want to explore together?"
+    ],
+    "greetReply": [
+      "hi! what's there to explore here?",
+      "hello, {other}! is that a tree?",
+      "thanks! sorry if I trip on you.",
+      "ooh, hello! nice place!",
+      "hi! my {prop} and I say hello!"
+    ],
+    "comfort": [
+      "want to hold my cold apple?",
+      "aw, {other}. heads are tricky.",
+      "here, my tail makes a good pillow.",
+      "shh. I'll keep my wobbles quiet.",
+      "I'll guard you. carefully. clumsily.",
+      "rest. I'll tell you a quiet story."
+    ],
+    "comforted": [
+      "you came! that's so nice.",
+      "thanks. you're better than apples.",
+      "stay? you can share my tail.",
+      "aw, {other}. I feel less wobbly.",
+      "mm. company makes it smaller."
+    ],
+    "bump": [
+      "oops! sorry, {other}! clumsy me.",
+      "whoops! I was sniffing the air.",
+      "sorry! my tail steers badly.",
+      "bump! hi! that wasn't a hug.",
+      "oh! you came out of nowhere!"
+    ],
+    "bonked": [
+      "ow! a {otherKind} fell on me!",
+      "whoa! I didn't trip that time!",
+      "hey! nearly squashed my apple!",
+      "{other}?! are you okay? am I?",
+      "ow! that's usually MY job!"
+    ],
+    "cheer": [
+      "go, {other}! grab a branch!",
+      "whoa! better than climbing!",
+      "stick the landing! I never do!",
+      "so high! what can you see?!",
+      "fly, {other}! don't trip like me!",
+      "my turn! no, wait, I'd fall."
+    ],
+    "yawn": [
+      "*yawn* ...thanks a lot, {other}.",
+      "*curls up in my tail*",
+      "a nap in a tree sounds nice.",
+      "*yawn* ...exploring can wait.",
+      "mm. sleepy is catching."
+    ],
+    "lead": [
+      "follow me! I've never been there!",
+      "this way! probably!",
+      "let's explore, {other}! come on!",
+      "watch your step! I won't!",
+      "to the tallest thing around!",
+      "everyone, single file! wobbly file!"
+    ],
+    "follow": [
+      "ooh, an outing? I'm coming!",
+      "coming! wait, my tail's caught!",
+      "I'll follow! I'll try not to trip!",
+      "close behind, {other}! curious!",
+      "is it somewhere with apples?",
+      "an exploration? yes please!"
+    ],
+    "lost": [
+      "I got curious. now I'm lost.",
+      "I followed my nose. my nose is lost.",
+      "maybe the apple knows the way?",
+      "every way is a new way!",
+      "uh-oh. I climbed the wrong way."
+    ],
+    "lateNight": [
+      "nighttime smells so interesting!",
+      "late again! but I'm so curious...",
+      "dusk is the best time to explore.",
+      "you should sleep. I'll explore.",
+      "stars! I want to climb up there.",
+      "what's that shadow? ...oh, my tail."
+    ],
+    "muse": [
+      "I wonder what's behind that icon.",
+      "my tail is a blanket AND a scarf.",
+      "the clock looks very climbable.",
+      "is that a tree? no. a lamp. hm.",
+      "how many rings does my tail have?",
+      "an apple a day keeps the ache away.",
+      "I tripped earlier. nobody saw. good.",
+      "curiosity is my favourite snack.",
+      "bamboo is nice. apples are nicer.",
+      "what does the cursor do all day?",
+      "I could explore all day. and nap.",
+      "my paws are made for climbing.",
+      "*sniff* ...something smells new."
+    ],
+    "bye": [
+      "off to explore! bye!",
+      "bye, {other}! don't trip!",
+      "time to wander! careful paws!"
+    ],
+    "welcomeBack": [
+      "you're back! I explored everything!",
+      "hi! I only tripped twice!",
+      "welcome back! want to see my apple?",
+      "yay, hello! what did you discover?",
+      "yay! the explorer returns!",
+      "the apple and I waited for you!",
+      "you're back! I barely fell at all!"
+    ],
+    "breakNudge": [
+      "stretch time! reach for a branch!",
+      "go explore a bit? I'd come along.",
+      "a little walk? mind the furniture!",
+      "snack break? I'd pick an apple.",
+      "go find something new to look at!",
+      "tail curl break! ...you have no tail?",
+      "even curious minds need a rest.",
+      "a quick break keeps you un-wobbly.",
+      "stand up and wiggle a bit!",
+      "fresh air break? smell everything!"
+    ],
+    "windowLand": [
+      "ooh! a new perch!",
+      "landed! I didn't even slip!",
+      "whoa, look how high I am!",
+      "a ledge! red pandas love ledges.",
+      "made it! mostly by luck.",
+      "up here! this is my kind of place."
+    ],
+    "windowMuse": [
+      "ledges are just flat branches.",
+      "the taskbar is so far down!",
+      "my tail hangs down like a vine.",
+      "what's up even higher, I wonder?",
+      "careful... don't slip... don't slip.",
+      "the air up here smells different.",
+      "I'd climb higher if I could.",
+      "a view and an apple. perfect."
+    ],
+    "windowRide": [
+      "whoa! the ledge is going places!",
+      "grip, paws! grip!",
+      "a moving ledge! so exciting!",
+      "slow down! I'm a bit wobbly!",
+      "can I steer this thing?",
+      "this is like a bumpy branch!"
+    ],
+    "windowFall": [
+      "whoops! there goes my ledge!",
+      "I slipped! no, the ledge left!",
+      "falling! apple first!",
+      "not again! ...well, again.",
+      "is this a shortcut? it's fast!",
+      "I'll land on my paws! maybe!"
+    ],
+    "windowHop": [
+      "down I climb! carefully...",
+      "time to explore down there!",
+      "one hop... two hops... down!",
+      "the floor's calling me!",
+      "down we go, apple.",
+      "okay, enough height. for now!"
+    ],
+    "windowClimb": [
+      "I can climb that! watch me!",
+      "a ledge! must. climb. ledge.",
+      "paws, don't slip this time...",
+      "up, up! I'm a great climber!",
+      "ooh, what's up there? let's see!",
+      "climbing is my favourite thing!"
+    ]
+  },
+  "chats": [
+    ["what's that?", "what's what?", "...I forgot. but it was cool."],
+    ["want a bite of my apple?", "isn't it frosty?", "the frost is the best bit!"],
+    ["do you ever trip?", "hardly ever.", "lucky! I trip twice a day."],
+    ["I'm going to climb that!", "that's a clock.", "even better!"],
+    ["what's your favourite thing?", "napping?", "mine's exploring! and apples!"],
+    ["I have a question.", "ask away.", "...I forgot it. I have another!"],
+    { "with": "frog", "lines": ["race you up the next window?", "you're on!", "...catch me if I slip?"] },
+    { "with": "cat", "lines": ["can I sit on the ledge too?", "...if you don't wobble.", "I make no promises."] },
+    { "with": "elephant", "lines": ["can I climb on you?", "...if you're careful.", "you're the best tree ever!"] },
+    { "with": "penguin", "lines": ["want to hold my frosty apple?", "...it's cold, isn't it?", "so cold! you'll love it!"] },
+    { "with": "duck", "lines": ["do ducks climb trees?", "...we fly to them.", "no fair! I'd have to climb!"] },
+    { "people": 3, "lines": ["let's go exploring!", "exploring where?", "is there a snack?", "everywhere! because!"] },
+    { "people": 3, "lines": ["who wants a frosty apple?", "ooh, me!", "...how frosty?", "the coldest! line up!"] },
+    { "people": 3, "lines": ["I tripped over nothing again.", "on purpose?", "is that possible?", "I'm very talented."] }
+  ]
+}

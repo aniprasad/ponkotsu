@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <!-- Ponkotsu - Corgi Pup skin - confused: head tilt, one brow up, a paw up, pupils drawn by the engine -->
+  <!-- hind feet -->
+  <g fill="#8E5226" stroke="#8E5226" stroke-width="7" stroke-linejoin="round">
+    <rect x="-13" y="-28" width="26" height="28" rx="12" transform="translate(69 224.5)"/>
+    <rect x="-13" y="-28" width="26" height="28" rx="12" transform="translate(171 224.5)"/>
+  </g>
+  <g fill="#E9A15E">
+    <rect x="-13" y="-28" width="26" height="28" rx="12" transform="translate(69 224.5)"/>
+    <rect x="-13" y="-28" width="26" height="28" rx="12" transform="translate(171 224.5)"/>
+  </g>
+  <!-- hind feet: toes -->
+  <path d="M-3.7 -0.6L-3.7 -6.6M3.7 -0.6L3.7 -6.6" fill="none" stroke="#8E5226" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(69 224.5)"/>
+  <path d="M-3.7 -0.6L-3.7 -6.6M3.7 -0.6L3.7 -6.6" fill="none" stroke="#8E5226" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(171 224.5)"/>
+  <!-- body -->
+  <g fill="#8E5226" stroke="#8E5226" stroke-width="8" stroke-linejoin="round">
+    <ellipse cx="120" cy="168" rx="70" ry="44"/>
+  </g>
+  <g fill="#E9A15E">
+    <ellipse cx="120" cy="168" rx="70" ry="44"/>
+  </g>
+  <!-- fluffy white bib -->
+  <path d="M160 178Q163.27 186.7 154.64 193Q151.68 201.76 140 203.98Q131.6 210.46 120 208Q108.4 210.46 100 203.98Q88.32 201.76 85.36 193Q76.73 186.7 80 178Q76.73 169.3 85.36 163Q88.32 154.24 100 152.02Q108.4 145.54 120 148Q131.6 145.54 140 152.02Q151.68 154.24 154.64 163Q163.27 169.3 160 178Z" fill="#FFF7EC"/>
+  <!-- front legs (left on the floor, right paw up) -->
+  <g fill="#8E5226" stroke="#8E5226" stroke-width="6" stroke-linejoin="round">
+    <rect x="-11" y="-32" width="22" height="32" rx="11" transform="translate(105 225)"/>
+    <rect x="-11" y="-26.83" width="22" height="26.83" rx="11" transform="translate(127 200) rotate(26.57)"/>
+  </g>
+  <g fill="#E9A15E">
+    <rect x="-11" y="-32" width="22" height="32" rx="11" transform="translate(105 225)"/>
+    <rect x="-11" y="-26.83" width="22" height="26.83" rx="11" transform="translate(127 200) rotate(26.57)"/>
+  </g>
+  <!-- front legs (left on the floor, right paw up): white socks -->
+  <g fill="#FFF7EC">
+    <rect x="-11" y="-32" width="22" height="32" rx="11" transform="translate(105 225)"/>
+    <rect x="-11" y="-26.83" width="22" height="26.83" rx="11" transform="translate(127 200) rotate(26.57)"/>
+  </g>
+  <!-- front legs (left on the floor, right paw up): toes -->
+  <path d="M-3.7 -0.6L-3.7 -6.6M3.7 -0.6L3.7 -6.6" fill="none" stroke="#8E5226" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(105 225)"/>
+  <path d="M-3.7 -0.6L-3.7 -6.6M3.7 -0.6L3.7 -6.6" fill="none" stroke="#8E5226" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(127 200) rotate(26.57)"/>
+  <!-- head tilted round the neck; everything on it turns with it -->
+  <g transform="rotate(-12 120 150)">
+    <!-- head and ears -->
+    <g fill="#8E5226" stroke="#8E5226" stroke-width="8" stroke-linejoin="round">
+      <path d="M66 84Q56 42 64 22Q70 14 79 20Q100 38 110 60Z"/>
+      <path d="M174 84Q184 42 176 22Q170 14 161 20Q140 38 130 60Z"/>
+      <ellipse cx="120" cy="100" rx="60" ry="52"/>
+    </g>
+    <g fill="#E9A15E">
+      <path d="M66 84Q56 42 64 22Q70 14 79 20Q100 38 110 60Z"/>
+      <path d="M174 84Q184 42 176 22Q170 14 161 20Q140 38 130 60Z"/>
+      <ellipse cx="120" cy="100" rx="60" ry="52"/>
+    </g>
+    <!-- inner ears -->
+    <g fill="#F7B9A8">
+      <path d="M74 74Q68 46 72 30Q90 42 100 60Z"/>
+      <path d="M166 74Q172 46 168 30Q150 42 140 60Z"/>
+    </g>
+    <!-- white blaze and muzzle -->
+    <g fill="#FFF7EC">
+      <path d="M113 50Q120 46 127 50L131 100Q120 104 109 100Z"/>
+      <ellipse cx="120" cy="124" rx="30" ry="22"/>
+    </g>
+    <!-- blush -->
+    <g fill="#F79A8A" opacity=".55">
+      <ellipse cx="82" cy="118" rx="9" ry="5.5"/>
+      <ellipse cx="158" cy="118" rx="9" ry="5.5"/>
+    </g>
+    <!-- nose -->
+    <ellipse cx="120" cy="112" rx="8" ry="6" fill="#3A2A22"/>
+    <circle cx="117" cy="110" r="2" fill="#FFFFFF" opacity=".85"/>
+    <!-- brows -->
+    <path d="M88 85Q96 82 104 85M136 79Q144 73 152 79" fill="none" stroke="#8E5226" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>
+    <!-- mouth (puzzled) -->
+    <path d="M108 124Q114 128.5 120 123.5Q125 126.5 131 121.5" fill="none" stroke="#4A2E1E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- bandana (round its neck) -->
+  <g fill="#3F8EA3" stroke="#3F8EA3" stroke-width="5" stroke-linejoin="round">
+    <path d="M66 140Q120 160 174 140L172 150Q120 170 68 150Z"/><path d="M92 152Q120 164 148 152Q134 172 122 186Q120 188 118 186Q106 172 92 152Z"/>
+  </g>
+  <g fill="#7CCFE0">
+    <path d="M66 140Q120 160 174 140L172 150Q120 170 68 150Z"/><path d="M92 152Q120 164 148 152Q134 172 122 186Q120 188 118 186Q106 172 92 152Z"/>
+  </g>
+  <!-- bandana dots -->
+  <g fill="#FFFFFF">
+    <circle cx="84" cy="149" r="2"/>
+    <circle cx="156" cy="149" r="2"/>
+    <circle cx="108" cy="164" r="2"/>
+    <circle cx="132" cy="164" r="2"/>
+    <circle cx="120" cy="176" r="2"/>
+  </g>
+</svg>

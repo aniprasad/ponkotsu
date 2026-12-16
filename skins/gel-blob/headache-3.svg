@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <!-- Ponkotsu - Gel Blob skin - headache-3: brain freeze: frosted all through -->
+  <defs><clipPath id="jelly"><path d="M43.84 224C25.92 224 24.8 206.8 34.88 193.04C39.36 131.12 72.96 67.48 120 67.48C167.04 67.48 200.64 131.12 205.12 193.04C215.2 206.8 214.08 224 196.16 224C145.39 224 94.61 224 43.84 224Z"/></clipPath></defs>
+  <!-- the jelly (squashed, frost 3 of 3) -->
+  <g fill="#2F8F82" stroke="#2F8F82" stroke-width="8" stroke-linejoin="round">
+    <path d="M43.84 224C25.92 224 24.8 206.8 34.88 193.04C39.36 131.12 72.96 67.48 120 67.48C167.04 67.48 200.64 131.12 205.12 193.04C215.2 206.8 214.08 224 196.16 224C145.39 224 94.61 224 43.84 224Z"/>
+  </g>
+  <g fill="#8FE3D0">
+    <path d="M43.84 224C25.92 224 24.8 206.8 34.88 193.04C39.36 131.12 72.96 67.48 120 67.48C167.04 67.48 200.64 131.12 205.12 193.04C215.2 206.8 214.08 224 196.16 224C145.39 224 94.61 224 43.84 224Z"/>
+  </g>
+  <g clip-path="url(#jelly)">
+    <g transform="matrix(1.12 0 0 0.86 -14.4 31.36)">
+      <!-- its thicker base -->
+      <ellipse cx="120" cy="258" rx="104" ry="46" fill="#6FD3BD" opacity="0.5"/>
+      <!-- light shining through the jelly -->
+      <path d="M62 206C58 150 84 86 120 80C156 86 182 150 178 206C150 213 90 213 62 206Z" fill="#B9F0E3" opacity="0.55"/>
+      <!-- bubbles -->
+      <g fill="#FFFFFF" opacity=".55">
+        <circle cx="82" cy="176" r="4"/>
+        <circle cx="160" cy="160" r="3"/>
+        <circle cx="150" cy="196" r="5"/>
+        <circle cx="96" cy="200" r="2.5"/>
+        <circle cx="172" cy="186" r="2.2"/>
+      </g>
+    </g>
+    <!-- frosting over: icy all through -->
+    <rect width="240" height="240" fill="#CDEFFF" opacity="0.46"/>
+    <g transform="matrix(1.12 0 0 0.86 -14.4 31.36)">
+      <!-- the snowflake core -->
+      <circle cx="120" cy="182" r="26" fill="#E9FBFF" opacity="0.8"/>
+      <path d="M120 182L120 164M120 171.2L115.59 167.5M120 171.2L124.41 167.5M120 182L135.59 173M129.35 176.6L130.35 170.93M129.35 176.6L134.77 178.57M120 182L135.59 191M129.35 187.4L134.77 185.43M129.35 187.4L130.35 193.07M120 182L120 200M120 192.8L124.41 196.5M120 192.8L115.59 196.5M120 182L104.41 191M110.65 187.4L109.65 193.07M110.65 187.4L105.23 185.43M120 182L104.41 173M110.65 176.6L105.23 178.57M110.65 176.6L109.65 170.93" fill="none" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+      <!-- frost crystals forming round the core -->
+      <path d="M96 170L96 166M96 170L99.46 168M96 170L99.46 172M96 170L96 174M96 170L92.54 172M96 170L92.54 168M146 168L146 164.5M146 168L149.03 166.25M146 168L149.03 169.75M146 168L146 171.5M146 168L142.97 169.75M146 168L142.97 166.25M132 208L132 205M132 208L134.6 206.5M132 208L134.6 209.5M132 208L132 211M132 208L129.4 209.5M132 208L129.4 206.5M76 160L76 156.5M76 160L79.03 158.25M76 160L79.03 161.75M76 160L76 163.5M76 160L72.97 161.75M76 160L72.97 158.25M166 150L166 146M166 150L169.46 148M166 150L169.46 152M166 150L166 154M166 150L162.54 152M166 150L162.54 148M102 212L102 209M102 212L104.6 210.5M102 212L104.6 213.5M102 212L102 215M102 212L99.4 213.5M102 212L99.4 210.5M70 192L70 188.5M70 192L73.03 190.25M70 192L73.03 193.75M70 192L70 195.5M70 192L66.97 193.75M70 192L66.97 190.25M178 194L178 191M178 194L180.6 192.5M178 194L180.6 195.5M178 194L178 197M178 194L175.4 195.5M178 194L175.4 192.5M120 152L120 149M120 152L122.6 150.5M120 152L122.6 153.5M120 152L120 155M120 152L117.4 153.5M120 152L117.4 150.5M60 130L60 127M60 130L62.6 128.5M60 130L62.6 131.5M60 130L60 133M60 130L57.4 131.5M60 130L57.4 128.5" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+      <!-- gloss -->
+      <g fill="#FFFFFF" opacity=".8">
+        <ellipse rx="9" ry="20" transform="translate(82 96) rotate(30)"/>
+        <ellipse rx="4" ry="4" transform="translate(98 74)"/>
+      </g>
+    </g>
+    <!-- rim light -->
+    <path d="M188.22 144.3L189.5 148.23L190.71 152.2L191.83 156.22L192.87 160.28L193.83 164.37L194.71 168.5L195.5 172.64L196.2 176.81L196.82 180.98L197.35 185.17L197.79 189.36L198.14 193.55L199.47 197.18L200.17 198.17L200.82 199.17L201.42 200.18L201.96 201.18L202.46 202.18L202.89 203.17L203.28 204.14L203.61 205.1L203.88 206.04L204.1 206.94L204.27 207.82L204.39 208.66" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+    <!-- frosted rim -->
+    <path d="M43.84 224C25.92 224 24.8 206.8 34.88 193.04C39.36 131.12 72.96 67.48 120 67.48C167.04 67.48 200.64 131.12 205.12 193.04C215.2 206.8 214.08 224 196.16 224C145.39 224 94.61 224 43.84 224Z" fill="none" stroke="#FFFFFF" stroke-width="10" opacity="0.6"/>
+  </g>
+  <!-- blush -->
+  <g fill="#FF9FB0" opacity=".55">
+    <ellipse cx="86" cy="140" rx="8" ry="5"/>
+    <ellipse cx="154" cy="140" rx="8" ry="5"/>
+  </g>
+  <!-- eyes squeezed shut -->
+  <path d="M92.5 118L107.5 126L92.5 134M147.5 118L132.5 126L147.5 134" fill="none" stroke="#1F5E56" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- mouth (wavy) -->
+  <path d="M105 146Q110 141 115 146Q120 151 125 146Q130 141 135 146" fill="none" stroke="#1F5E56" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- nubs pressed to its head -->
+  <g fill="#2F8F82" stroke="#2F8F82" stroke-width="6" stroke-linejoin="round">
+    <ellipse rx="10" ry="15" transform="translate(62 98) rotate(30)"/>
+    <ellipse rx="10" ry="15" transform="translate(178 98) rotate(-30)"/>
+  </g>
+  <g fill="#8FE3D0">
+    <ellipse rx="10" ry="15" transform="translate(62 98) rotate(30)"/>
+    <ellipse rx="10" ry="15" transform="translate(178 98) rotate(-30)"/>
+  </g>
+</svg>

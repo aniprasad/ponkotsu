@@ -1,0 +1,337 @@
+{
+  "name": "Baby Elephant",
+  "author": "Ponkotsu",
+  "height": 96,
+  "anchor": [120, 228],
+  "facing": "front",
+  "shadow": true,
+  "states": {
+    "idle": "idle.svg",
+    "blink": "blink.svg",
+    "walk": ["walk-1.svg", "walk-2.svg"],
+    "talk": "talk.svg",
+    "confused": "confused.svg",
+    "headache": ["headache-1.svg", "headache-2.svg", "headache-3.svg", "headache-2.svg"],
+    "held": "held.svg",
+    "sleep": "sleep.svg"
+  },
+  "fps": { "walk": 5, "headache": 6 },
+  "eyes": {
+    "color": "#2A2320",
+    "radius": 6,
+    "range": 5,
+    "positions": {
+      "idle": [[94, 96], [146, 96]],
+      "walk": [[94, 96], [146, 96]],
+      "talk": [[94, 96], [146, 96]],
+      "confused": [[86.7, 100.1], [138.2, 92.9]],
+      "held": [[94, 92], [146, 92]]
+    }
+  },
+  "character": { "kind": "elephant", "prop": null },
+  "personality": { "pace": 0.7, "sleepiness": 1.15, "sensitivity": 0.85, "chattiness": 0.9, "bounciness": 0.6, "heights": 0.6, "comforting": 2.5 },
+  "lines": {
+    "confused": [
+      "I forgot... no. I never forget. hm.",
+      "what was I... it'll come back to me.",
+      "my trunk wandered off with my thought.",
+      "hm. I remember everything but this.",
+      "slowly now... where was I headed?",
+      "was it left? I'm sure I'll recall."
+    ],
+    "poke": [
+      "oh. hello, little friend.",
+      "poke noted. I never forget.",
+      "I'll remember that one. kindly.",
+      "hm? oh, it's you again.",
+      "a poke! hello to you too.",
+      "gently, please. I'm only small."
+    ],
+    "annoyed": [
+      "that's the fifth poke. I keep count.",
+      "I'll remember this, you know.",
+      "my patience is big, but not endless.",
+      "softly, please. I'm a calf.",
+      "even elephants have limits."
+    ],
+    "headache": [
+      "a little shower for my poor head...",
+      "cool water, slow breaths...",
+      "my trunk knows what to do...",
+      "splash... splash... better soon.",
+      "my head feels too big today.",
+      "I'll hose it down. gently."
+    ],
+    "headachePoke": [
+      "not now... I'm busy sprinkling.",
+      "ow. I'll remember that one.",
+      "please... my head is so heavy.",
+      "careful, you'll get splashed.",
+      "ow... right in the soft spot."
+    ],
+    "recovered": [
+      "ahh. much cooler up there.",
+      "a good soak fixes most things.",
+      "better. I'll remember that trick.",
+      "all clear. my ears feel lighter.",
+      "my head is my own again."
+    ],
+    "wakeStartled": [
+      "oh my! my trunk jumped first.",
+      "oh! I remember you. you poke.",
+      "whoa! my ears went everywhere.",
+      "huh? oh. yes. awake. slowly.",
+      "eep! was that thunder? oh. you."
+    ],
+    "wakeUp": [
+      "mm. I dreamt of a wide river.",
+      "*slow stretch* ...hello, world.",
+      "rested. my trunk is still asleep.",
+      "a nap is a calf's best friend.",
+      "up at last. no rush, though.",
+      "I dreamt of mud. lovely mud."
+    ],
+    "pickup": [
+      "oh! I'm heavier than I look.",
+      "careful, I'm a sturdy one.",
+      "up we go. slowly, please.",
+      "my feet aren't used to air.",
+      "oh my. the floor looks so far.",
+      "I'll remember this kindness."
+    ],
+    "thrown": [
+      "whoaaa! too fast for a calf!",
+      "I'll remember this trip!",
+      "my trunk! my ears! my everything!",
+      "not so far! I'm a slow one!",
+      "oh no, oh no, oh no...",
+      "this is not a gentle activity!"
+    ],
+    "oof": [
+      "oof. the floor felt that too.",
+      "ow. that'll leave a memory.",
+      "thud. I'm fine. the floor?",
+      "oof. all four feet, mostly.",
+      "I landed. that's what counts.",
+      "solid landing. very solid."
+    ],
+    "tiptoe": [
+      "big feet, tiny steps. shh.",
+      "rest well, {other}.",
+      "shh... softly, softly.",
+      "I'll tiptoe. elephants can, you know.",
+      "quiet as a calf can be..."
+    ],
+    "partnerLeft": [
+      "I'll remember you, {other}.",
+      "wait... I was still listening.",
+      "oh. off you go, then. slowly?",
+      "hm. I talk too slowly, don't I?",
+      "I'll save the rest of my story."
+    ],
+    "greet": [
+      "you're safe with us, {other}.",
+      "hello! I'll remember your name.",
+      "a new friend for the herd!",
+      "nice to meet you, {other}.",
+      "oh, a {otherKind}! come in, come in.",
+      "welcome. the herd just grew."
+    ],
+    "greetReply": [
+      "hello. sorry, I'm a slow walker.",
+      "oh, hello. what a kind welcome.",
+      "thank you. may I stay a while?",
+      "hi! I never forget a friendly face.",
+      "hello, {other}. is there room?"
+    ],
+    "comfort": [
+      "I'll stay as long as you need.",
+      "want a cool splash, {other}?",
+      "lean on me. I'm very sturdy.",
+      "I'll fan you with my ears.",
+      "slow breaths, {other}. like me.",
+      "I remember your last one. it passed."
+    ],
+    "comforted": [
+      "you came. I'll never forget that.",
+      "thank you, {other}. truly.",
+      "stay close? like a little herd.",
+      "your company is better than water.",
+      "mm. a friend is the best shade."
+    ],
+    "bump": [
+      "oops. I'm wider than I think.",
+      "sorry, {other}! big feet.",
+      "pardon me. slow reverse...",
+      "oh! did I squash anything?",
+      "my trunk got there first. sorry."
+    ],
+    "bonked": [
+      "oof! hello, {other}. I'm sturdy.",
+      "{other}?! are you all right?",
+      "a surprise from the sky!",
+      "ow. good thing I'm well padded.",
+      "who's throwing friends at me?"
+    ],
+    "cheer": [
+      "careful, {other}! land softly!",
+      "so far! I'll tell the herd!",
+      "I'll remember that one forever!",
+      "oh my. are you all right up there?",
+      "what a flight, {other}!",
+      "gently, gently! oh, there it goes."
+    ],
+    "yawn": [
+      "*big slow yawn*",
+      "your yawn got me, {other}.",
+      "a yawn? I'll remember that one.",
+      "*yawn* ...my trunk yawned too.",
+      "*yawn* elephants nap standing up."
+    ],
+    "lead": [
+      "come, everyone. I smell a river.",
+      "follow me, little herd.",
+      "stay close. no one gets left behind.",
+      "I remember a lovely spot. come.",
+      "trunk to tail, everyone!",
+      "come, {other}. we'll go gently."
+    ],
+    "follow": [
+      "a herd walk! I'm coming.",
+      "after you, {other}. slowly.",
+      "the herd moves! I'm in.",
+      "wait for the slow one!",
+      "I'll remember the way back.",
+      "lead on. I'll catch up. eventually."
+    ],
+    "lost": [
+      "I never forget... except this.",
+      "hm. I remember a pond here. once.",
+      "we're not lost. just slow.",
+      "the way back is... somewhere.",
+      "my memory's fine. the map isn't."
+    ],
+    "lateNight": [
+      "elephants walk at night, you know.",
+      "the moon looks like a big pond.",
+      "the night is long. rest soon, dear.",
+      "even calves should be asleep now.",
+      "quiet night. I can hear the fans.",
+      "I'll keep the herd safe. go rest."
+    ],
+    "muse": [
+      "I remember every friend I've met.",
+      "big ears, big heart. small feet.",
+      "my trunk is a nose and a hand.",
+      "slow and steady is a fine way to be.",
+      "I wonder where the nearest river is.",
+      "I counted my toenails again. all there.",
+      "a mud bath would be perfect now.",
+      "small for an elephant. big for a desk.",
+      "the taskbar is a bit like a riverbank.",
+      "my ears make a lovely breeze.",
+      "one step, then another. no rush.",
+      "my trunk holds a spare shower.",
+      "a herd is anyone who stays close."
+    ],
+    "bye": [
+      "I'll remember you all. bye.",
+      "farewell, little herd.",
+      "time for me to wander. slowly."
+    ],
+    "welcomeBack": [
+      "you're back! I remembered you.",
+      "welcome home. I saved you a spot.",
+      "oh, hello. I counted every minute.",
+      "the herd's complete again. hello!",
+      "hello! I didn't forget you. never.",
+      "you're back. let's take it slow.",
+      "welcome back, friend. all's calm."
+    ],
+    "breakNudge": [
+      "a slow stretch? I'll do one too.",
+      "time to wander for a bit?",
+      "a sip of water? I'd spray mine.",
+      "rest those eyes. close them a moment.",
+      "a little walk does wonders.",
+      "even elephants rest in the shade.",
+      "shoulders down. slow breath out.",
+      "go on, wander off a bit. I'll wait.",
+      "stretch tall, like a trunk reaching up.",
+      "a break now keeps the headaches away."
+    ],
+    "windowLand": [
+      "oh my. so high. gently now.",
+      "a ledge! I'll sit very still.",
+      "made it. please hold, ledge.",
+      "is this sturdy? I'm sturdy.",
+      "high up! I'll remember this view.",
+      "safe and sound. mostly sound."
+    ],
+    "windowMuse": [
+      "the floor seems a long way down.",
+      "I'm a ground elephant, really.",
+      "up here, my ears catch every breeze.",
+      "I'll remember this height. maybe.",
+      "I'll tell the herd about this view.",
+      "heights aren't really my thing.",
+      "I'll count to a hundred, then go down.",
+      "still. calm. very, very still."
+    ],
+    "windowRide": [
+      "I'd rather walk, thank you!",
+      "slowly, please! I'm a calf!",
+      "steady... steady... trunk in.",
+      "where are we taking this ledge?",
+      "hold on, feet. hold on.",
+      "this ride is far too quick!"
+    ],
+    "windowFall": [
+      "oh! my ledge disappeared!",
+      "down I go! not gently!",
+      "where did the floor up here go?",
+      "too heavy for that ledge, I think.",
+      "whoa! I'll remember that ledge!",
+      "that's a bigger step than I meant."
+    ],
+    "windowHop": [
+      "shade's down there. I'm going.",
+      "heights are nice. floors are nicer.",
+      "enough height for one calf.",
+      "back down to solid ground.",
+      "one slow step at a time...",
+      "the floor missed me. here I come."
+    ],
+    "windowClimb": [
+      "a climb? all right, slowly.",
+      "let's see if that ledge holds me.",
+      "one big step for a small elephant.",
+      "I'll try heights. just this once.",
+      "trunk first, then the rest of me.",
+      "a little climb. nothing too high."
+    ]
+  },
+  "chats": [
+    ["do you remember the first time we met?", "...vaguely?", "I do. you poked me."],
+    ["want me to cool your head?", "using what, exactly?", "with this trunk, of course."],
+    ["I never forget a face.", "what about mine?", "especially yours."],
+    ["slow down a little?", "I'm standing still.", "oh. then I'm very slow."],
+    ["shall we walk together?", "how fast?", "elephant pace.", "...so, not at all?"],
+    ["you look tired.", "do I? I suppose so.", "come rest in my shade."],
+    {
+      "with": "duck",
+      "lines": [
+        "do ducks forget things?",
+        "...what was the question?",
+        "I'll remember for both of us."
+      ]
+    },
+    { "with": "capybara", "lines": ["you're very calm.", "so are you.", "a slow club. just us two."] },
+    { "with": "frog", "lines": ["want a ride on my head?", "is it high up there?", "high enough for a frog."] },
+    { "with": "rubber duck", "lines": ["want a little splash?", "do I! I love baths!", "hold still, then."] },
+    { "with": "penguin", "lines": ["you look chilly.", "I'm always chilly.", "I'd lend you an ear. they're warm."] },
+    { "people": 3, "lines": ["everyone, let's stand close.", "...how close?", "is it cold?", "no. it's just nice."] },
+    { "people": 3, "lines": ["I remember all of you.", "even me?", "and me?", "especially you two."] },
+    { "people": 3, "lines": ["who needs a little shower?", "me!", "count me out!", "too late. here it comes."] }
+  ]
+}

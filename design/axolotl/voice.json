@@ -1,0 +1,303 @@
+{
+  "about": "A calm, cheerful little axolotl: your 'drink some water' buddy. Gentle, unhurried and always smiling (it's just its face, but it means it). Cuddles a water droplet like a best friend and puts it on its head when its head hurts. Loves cool lakes and quiet, likes 'the bottom of things', and is proud that it could regrow a toe if it had to. Reminds everyone to sip some water, kindly, never nagging. Soft, short, friendly lines; 'mm.', 'oh!', 'lovely.' Never makes noises.",
+  "character": { "kind": "axolotl", "prop": "droplet" },
+  "personality": { "pace": 0.85, "sleepiness": 1.15, "sensitivity": 0.75, "chattiness": 1, "bounciness": 1.15, "heights": 0.6, "comforting": 1.5, "leading": 0.9 },
+  "lines": {
+    "confused": [
+      "hm? I drifted off a little.",
+      "where was I swimming to?",
+      "oh. that thought swam away.",
+      "my gills say left. my feet say right.",
+      "was I thirsty? I'm usually thirsty.",
+      "hmm. let's float on that one."
+    ],
+    "poke": [
+      "hi there. have you had water today?",
+      "oh! hello, friend.",
+      "a poke! how nice. sip of water?",
+      "hehe. that tickles my gills.",
+      "hello! my droplet says hi too.",
+      "hi! I was just being calm."
+    ],
+    "annoyed": [
+      "okay, okay. gently, please.",
+      "slow down, friend. deep breaths.",
+      "my gills are getting ruffled.",
+      "I'm calm. mostly. less now.",
+      "please mind the droplet.",
+      "a little less poking, maybe?"
+    ],
+    "headache": [
+      "my droplet will cool this down...",
+      "drip, drip... that helps.",
+      "my head feels all murky.",
+      "too dry... need a little water...",
+      "cool {prop} on my head. there.",
+      "slow breaths. still water."
+    ],
+    "headachePoke": [
+      "ow... the droplet's wobbling.",
+      "please... it's all sloshy...",
+      "ow. murky. very murky.",
+      "careful... it might spill.",
+      "ow. my gills drooped."
+    ],
+    "recovered": [
+      "ahh. clear water again.",
+      "all better. thank you, droplet.",
+      "calm again. that's nice.",
+      "head's clear as a spring.",
+      "back to smiling. easy."
+    ],
+    "wakeStartled": [
+      "oh! is it raining?",
+      "huh? where's my droplet?!",
+      "whoa! I was dreaming of lakes.",
+      "oh! hi. I'm awake. sort of.",
+      "hm?! did someone say water?"
+    ],
+    "wakeUp": [
+      "*yawn* ...time for a sip.",
+      "mm. what a lovely nap.",
+      "good morning. drink some water?",
+      "*stretch* gills, fluffed. ready.",
+      "I dreamt of a cool, quiet lake.",
+      "awake and refreshed. like a spring."
+    ],
+    "pickup": [
+      "oh! up we go. hello!",
+      "mm. like being scooped from a pond.",
+      "careful, I'm a bit slippery.",
+      "hello up here! nice and calm.",
+      "hold on, droplet!",
+      "oh, a lift. how kind."
+    ],
+    "thrown": [
+      "whee! like a waterslide!",
+      "hold tight, droplet!",
+      "I'm swimming through the air!",
+      "oh my, that was fast!",
+      "splashdown coming!",
+      "wheee... stay calm... wheee!"
+    ],
+    "oof": [
+      "oof. soft landing. mostly.",
+      "squish. I'm okay.",
+      "oh. the floor isn't a lake.",
+      "that's okay. I'm bouncy.",
+      "oof. droplet's fine. phew.",
+      "a little bump. no harm."
+    ],
+    "tiptoe": [
+      "shh. rest well, {other}.",
+      "slow and quiet, like a lake.",
+      "dream of lakes, {other}.",
+      "I'll be still as a pond.",
+      "softly, softly... there."
+    ],
+    "partnerLeft": [
+      "oh, {other} drifted off. okay.",
+      "bye then. stay hydrated!",
+      "that's alright. I'll float here.",
+      "they'll come back. like the tide.",
+      "more quiet for me. that's fine."
+    ],
+    "greet": [
+      "hello, {other}! had some water?",
+      "welcome! make yourself at home.",
+      "oh, a new friend! hello!",
+      "hi, {other}. nice and calm here.",
+      "welcome! want a sip of something?",
+      "hello! you look lovely today."
+    ],
+    "greetReply": [
+      "hello! it's nice and calm here.",
+      "hi, {other}! meet my droplet.",
+      "thank you! is there water nearby?",
+      "oh, hi! I'm new. and a bit damp.",
+      "hi! I'm the calm one."
+    ],
+    "comfort": [
+      "here, {other}. a cool droplet.",
+      "slow breaths with me. in... out...",
+      "have you had some water?",
+      "I'll sit with you a while.",
+      "this will settle, like a ripple.",
+      "rest. I'll keep things calm."
+    ],
+    "comforted": [
+      "thank you, {other}. that helps.",
+      "aw. that's so kind.",
+      "mm. I feel calmer already.",
+      "you're a good friend. sip of water?",
+      "stay a while? it's nicer with you."
+    ],
+    "bump": [
+      "oops! sorry, {other}.",
+      "oh! I was floating along.",
+      "pardon me. slippery feet.",
+      "whoops. no harm done!",
+      "oh, hello! I bumped you. hi."
+    ],
+    "bonked": [
+      "oof! {other}, are you okay?",
+      "oh! a splash from above!",
+      "ow. that's alright, I'm squishy.",
+      "{other}! you dropped in!",
+      "whoa! nice landing, {other}."
+    ],
+    "cheer": [
+      "go, {other}! so graceful!",
+      "wow! what a splash that'd be!",
+      "like a fish leaping upstream!",
+      "so high! careful up there!",
+      "lovely form, {other}!",
+      "{other} is swimming in the air!"
+    ],
+    "yawn": [
+      "*yawn* ...nap time for gills.",
+      "*soft yawn*",
+      "*yawn* yawns are like ripples.",
+      "mm. a nap sounds lovely.",
+      "*yawn* ...I needed that one."
+    ],
+    "lead": [
+      "let's paddle along, everyone!",
+      "follow me, {other}. gently.",
+      "let's go find some water!",
+      "a little stroll? I'll lead.",
+      "single file, like little fish.",
+      "to the pond! ...if there is one."
+    ],
+    "follow": [
+      "coming! slowly, but coming.",
+      "I'll follow along. lovely.",
+      "{other} knows the way! follow!",
+      "is there water where we're going?",
+      "drifting along behind you.",
+      "waiting for me? thank you!"
+    ],
+    "lost": [
+      "oh. we drifted a bit.",
+      "hm. lost, but calm.",
+      "let's just follow the current.",
+      "no pond here. that's okay.",
+      "we're somewhere new. how fun!"
+    ],
+    "lateNight": [
+      "so late. a glass of water, then bed?",
+      "the night is so calm.",
+      "time to rest. the lake is sleeping.",
+      "sleepy gills, sleepy me.",
+      "go rest. my droplet will keep watch.",
+      "a calm night. a cool sip. bed."
+    ],
+    "muse": [
+      "I'm mostly water and good thoughts.",
+      "I could regrow a toe if I had to.",
+      "calm water, calm mind.",
+      "my droplet never interrupts. lovely.",
+      "I'm always smiling. it's my face.",
+      "is there a lake around here?",
+      "slow is a kind of speed.",
+      "I like the bottom of things. cozy.",
+      "have you had water? I'm asking for me.",
+      "my gills are extra fluffy today.",
+      "life is better a little damp.",
+      "hm. what would a ripple do?",
+      "drip, drop. that's my song."
+    ],
+    "bye": [
+      "bye! drink some water!",
+      "stay hydrated, {other}! bye!",
+      "off to find a lake. bye!"
+    ],
+    "welcomeBack": [
+      "welcome back! did you drink water?",
+      "hello! come in, the water's fine.",
+      "you're back! perfect time for a sip.",
+      "oh, hi! everything's calm here.",
+      "yay, you're back! hello!",
+      "welcome back. my droplet waited too.",
+      "hi! refreshed? I hope so."
+    ],
+    "breakNudge": [
+      "water break? your body will thank you.",
+      "time for a big glass of water!",
+      "refill your cup, friend.",
+      "a sip and a stretch, maybe?",
+      "stay hydrated! I'll wait here.",
+      "how about some water? I'll have mine.",
+      "stand up, stretch, sip. lovely.",
+      "a little break, a little drink.",
+      "your gills need water. so do you.",
+      "imagine a calm lake. just a minute."
+    ],
+    "windowLand": [
+      "oh! up here. how high.",
+      "a ledge! nice and quiet up here.",
+      "landed. calm, calm, calm.",
+      "hello from up here!",
+      "a bit high for me. but okay.",
+      "what a nice, still spot."
+    ],
+    "windowMuse": [
+      "it's peaceful up here.",
+      "like a lily pad. a very flat one.",
+      "so far from the bottom up here.",
+      "I'm a bottom-dweller, really.",
+      "a calm spot to sit and breathe.",
+      "my droplet likes it up here.",
+      "up here, everything is still.",
+      "hm. no water up here, though."
+    ],
+    "windowRide": [
+      "oh! it's drifting! like a raft!",
+      "gently! gently, please!",
+      "a current! hold on, droplet!",
+      "mm. I'll just go with the flow.",
+      "this is like floating downstream!",
+      "a little bumpy. that's okay."
+    ],
+    "windowFall": [
+      "oh! I'm a waterfall now!",
+      "falling! like rain!",
+      "whoa! droplet, hold on!",
+      "here comes the floor!",
+      "oh no! back to the bottom!",
+      "whoops! no more ledge!"
+    ],
+    "windowHop": [
+      "back down I go. calmly.",
+      "the bottom is cozier.",
+      "down to find some water.",
+      "that was nice. down I float.",
+      "hop! ...gently.",
+      "bye, ledge. thanks for the rest."
+    ],
+    "windowClimb": [
+      "a little climb? why not.",
+      "slowly, slowly, upward.",
+      "maybe there's water up there.",
+      "just a short visit up top.",
+      "climbing... carefully... there.",
+      "let's see the world from up high."
+    ]
+  },
+  "chats": [
+    ["have you had any water today?", "I don't think so.", "here. have a sip of mine."],
+    ["isn't it calm here?", "very calm.", "I love calm."],
+    ["guess what I can regrow.", "your tail?", "everything! well, most things."],
+    ["drip.", "...drop?", "drip, drop! you get it."],
+    ["want to sit still with me?", "for how long?", "as long as it's nice."],
+    ["do you know why I smile?", "no, why?", "it's just my face. but also, you."],
+    { "with": "duck", "lines": ["you swim too, right?", "every day!", "pond friends! the best kind."] },
+    { "with": "frog", "lines": ["you like water too!", "rain is the best!", "we should start a club."] },
+    { "with": "capybara", "lines": ["you like warm baths, right?", "...mm. yes.", "I like cool lakes. we can share."] },
+    { "with": "penguin", "lines": ["is it cold? have some water.", "...it's COLD water.", "oh. warm water, then?"] },
+    { "with": "elephant", "lines": ["you carry water too!", "in my trunk, yes.", "we're water buddies!"] },
+    { "with": "owl", "lines": ["are you awake? it's daytime.", "...barely.", "here, a sip. wake up gently."] },
+    { "people": 3, "lines": ["water break, everyone!", "right now?", "another one?", "always! cheers!"] },
+    { "people": 3, "lines": ["let's all breathe together.", "in...", "...and out.", "lovely. so calm."] }
+  ]
+}

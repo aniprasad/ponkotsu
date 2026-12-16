@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <!-- Ponkotsu - Red Panda skin - held: dangling, hugging its apple, curious, pupils drawn by the engine -->
+  <!-- ringed tail (hanging) -->
+  <g fill="#7A3A1A" stroke="#7A3A1A" stroke-width="7" stroke-linejoin="round">
+    <path d="M146.02 203.86L150.93 204.44L155.6 205.07L160.04 205.75L164.25 206.49L168.23 207.26L171.98 208.08L175.5 208.94L178.8 209.84L181.87 210.77L184.73 211.72L187.36 212.69L189.78 213.68L191.99 214.68L193.99 215.69L195.78 216.69L197.38 217.68L198.79 218.65L200.01 219.6L201.07 220.52L201.98 221.41L202.74 222.27L203.39 223.1L203.93 223.93L204.38 224.75A10 10 0 0 0 223.62 219.25L222.9 216.6L221.94 213.98L220.73 211.43L219.3 208.96L217.65 206.57L215.8 204.28L213.75 202.07L211.51 199.95L209.08 197.92L206.48 195.98L203.69 194.11L200.72 192.32L197.56 190.6L194.22 188.95L190.7 187.37L186.98 185.86L183.07 184.42L178.96 183.04L174.65 181.73L170.14 180.48L165.42 179.29L160.49 178.18L155.34 177.12L149.98 176.14A14 14 0 0 0 146.02 203.86Z"/>
+  </g>
+  <g fill="#D8723E">
+    <path d="M146.02 203.86L150.93 204.44L155.6 205.07L160.04 205.75L164.25 206.49L168.23 207.26L171.98 208.08L175.5 208.94L178.8 209.84L181.87 210.77L184.73 211.72L187.36 212.69L189.78 213.68L191.99 214.68L193.99 215.69L195.78 216.69L197.38 217.68L198.79 218.65L200.01 219.6L201.07 220.52L201.98 221.41L202.74 222.27L203.39 223.1L203.93 223.93L204.38 224.75A10 10 0 0 0 223.62 219.25L222.9 216.6L221.94 213.98L220.73 211.43L219.3 208.96L217.65 206.57L215.8 204.28L213.75 202.07L211.51 199.95L209.08 197.92L206.48 195.98L203.69 194.11L200.72 192.32L197.56 190.6L194.22 188.95L190.7 187.37L186.98 185.86L183.07 184.42L178.96 183.04L174.65 181.73L170.14 180.48L165.42 179.29L160.49 178.18L155.34 177.12L149.98 176.14A14 14 0 0 0 146.02 203.86Z"/>
+  </g>
+  <clipPath id="tail"><path d="M146.02 203.86L150.93 204.44L155.6 205.07L160.04 205.75L164.25 206.49L168.23 207.26L171.98 208.08L175.5 208.94L178.8 209.84L181.87 210.77L184.73 211.72L187.36 212.69L189.78 213.68L191.99 214.68L193.99 215.69L195.78 216.69L197.38 217.68L198.79 218.65L200.01 219.6L201.07 220.52L201.98 221.41L202.74 222.27L203.39 223.1L203.93 223.93L204.38 224.75A10 10 0 0 0 223.62 219.25L222.9 216.6L221.94 213.98L220.73 211.43L219.3 208.96L217.65 206.57L215.8 204.28L213.75 202.07L211.51 199.95L209.08 197.92L206.48 195.98L203.69 194.11L200.72 192.32L197.56 190.6L194.22 188.95L190.7 187.37L186.98 185.86L183.07 184.42L178.96 183.04L174.65 181.73L170.14 180.48L165.42 179.29L160.49 178.18L155.34 177.12L149.98 176.14A14 14 0 0 0 146.02 203.86Z"/></clipPath>
+  <!-- ringed tail (hanging): pale rings -->
+  <g clip-path="url(#tail)">
+    <path d="M172.21 221.71L187.83 172.11M185.28 227.16L211.39 182.2M189.49 230.31L229.78 197.43" fill="none" stroke="#F2B07A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- hind legs (dangling) -->
+  <g fill="#3A2018" stroke="#3A2018" stroke-width="6" stroke-linejoin="round">
+    <ellipse rx="9" ry="15" transform="translate(102 212) rotate(10)"/>
+    <ellipse rx="9" ry="15" transform="translate(138 212) rotate(-10)"/>
+  </g>
+  <g fill="#5A3326">
+    <ellipse rx="9" ry="15" transform="translate(102 212) rotate(10)"/>
+    <ellipse rx="9" ry="15" transform="translate(138 212) rotate(-10)"/>
+  </g>
+  <!-- body -->
+  <g fill="#7A3A1A" stroke="#7A3A1A" stroke-width="8" stroke-linejoin="round">
+    <ellipse cx="120" cy="160" rx="46" ry="46"/>
+  </g>
+  <g fill="#D8723E">
+    <ellipse cx="120" cy="160" rx="46" ry="46"/>
+  </g>
+  <!-- dark belly -->
+  <ellipse cx="120" cy="184" rx="28" ry="19" fill="#5A3326"/>
+  <g transform="translate(0 -5)">
+    <!-- ears and head -->
+    <g fill="#7A3A1A" stroke="#7A3A1A" stroke-width="8" stroke-linejoin="round">
+      <path d="M66 78Q58 44 74 34Q90 30 104 52Z" transform="rotate(6 85 60)"/>
+      <path d="M174 78Q182 44 166 34Q150 30 136 52Z" transform="rotate(-6 155 60)"/>
+      <ellipse cx="120" cy="100" rx="62" ry="52"/>
+    </g>
+    <g fill="#D8723E">
+      <path d="M66 78Q58 44 74 34Q90 30 104 52Z" transform="rotate(6 85 60)"/>
+      <path d="M174 78Q182 44 166 34Q150 30 136 52Z" transform="rotate(-6 155 60)"/>
+      <ellipse cx="120" cy="100" rx="62" ry="52"/>
+    </g>
+    <!-- inside the ears -->
+    <g fill="#FFF6EA">
+      <path d="M72 70Q67 48 78 41Q89 39 97 53Z" transform="rotate(6 85 60)"/>
+      <path d="M168 70Q173 48 162 41Q151 39 143 53Z" transform="rotate(-6 155 60)"/>
+    </g>
+    <g fill="#8A3F1F">
+      <path d="M78 63Q75 50 82 46Q88 45 92 54Z" transform="rotate(6 85 60)"/>
+      <path d="M162 63Q165 50 158 46Q152 45 148 54Z" transform="rotate(-6 155 60)"/>
+    </g>
+    <!-- white cheeks, brow spots and muzzle -->
+    <g fill="#FFF6EA">
+      <ellipse cx="74" cy="116" rx="15" ry="17"/>
+      <ellipse cx="166" cy="116" rx="15" ry="17"/>
+      <ellipse cx="95" cy="78" rx="9" ry="6"/>
+      <ellipse cx="145" cy="78" rx="9" ry="6"/>
+      <ellipse cx="120" cy="124" rx="26" ry="20"/>
+    </g>
+    <!-- russet tear marks -->
+    <path d="M100 112Q102 121 105 129M140 112Q138 121 135 129" fill="none" stroke="#A84E24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- blush -->
+    <g fill="#F48C7C" opacity=".55">
+      <ellipse cx="74" cy="123" rx="8" ry="5"/>
+      <ellipse cx="166" cy="123" rx="8" ry="5"/>
+    </g>
+    <!-- nose -->
+    <ellipse cx="120" cy="116" rx="7" ry="5" fill="#2E1A12"/>
+    <circle cx="117.6" cy="114.4" r="1.6" fill="#FFFFFF" opacity=".85"/>
+    <!-- mouth (a curious little "o") -->
+    <g fill="#3A2018" stroke="#3A2018" stroke-width="2.4" stroke-linejoin="round">
+      <ellipse cx="120" cy="129" rx="4.2" ry="3.8"/>
+    </g>
+    <g fill="#6E2A2A">
+      <ellipse cx="120" cy="129" rx="4.2" ry="3.8"/>
+    </g>
+  </g>
+  <!-- frosty green apple (hugged tight) -->
+  <g transform="translate(120 158)">
+    <path d="M0 -11Q1 -16 3 -20" fill="none" stroke="#6B4A2A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- stem leaf -->
+    <g fill="#4E8A2A" stroke="#4E8A2A" stroke-width="2" stroke-linejoin="round">
+      <ellipse rx="6" ry="3" transform="translate(8 -18) rotate(-30)"/>
+    </g>
+    <g fill="#5DAA4A">
+      <ellipse rx="6" ry="3" transform="translate(8 -18) rotate(-30)"/>
+    </g>
+    <!-- apple -->
+    <g fill="#4E8A2A" stroke="#4E8A2A" stroke-width="4" stroke-linejoin="round">
+      <path d="M0 -11C6 -17 18 -14 17 0C16 12 8 18 0 15C-8 18 -16 12 -17 0C-18 -14 -6 -17 0 -11Z"/>
+    </g>
+    <g fill="#9ED36A">
+      <path d="M0 -11C6 -17 18 -14 17 0C16 12 8 18 0 15C-8 18 -16 12 -17 0C-18 -14 -6 -17 0 -11Z"/>
+    </g>
+    <ellipse rx="3.5" ry="5.5" transform="translate(-7 -4) rotate(20)" fill="#E9F7C8"/>
+    <g fill="#FFFFFF">
+      <path d="M10 -9.2Q10 -6 13.2 -6Q10 -6 10 -2.8Q10 -6 6.8 -6Q10 -6 10 -9.2Z"/>
+      <path d="M-11 5.4Q-11 8 -8.4 8Q-11 8 -11 10.6Q-11 8 -13.6 8Q-11 8 -11 5.4Z"/>
+    </g>
+  </g>
+  <!-- front legs (hugging the apple) -->
+  <g fill="#3A2018" stroke="#3A2018" stroke-width="6" stroke-linejoin="round">
+    <ellipse rx="10" ry="18" transform="translate(93 150) rotate(-40)"/>
+    <ellipse rx="10" ry="18" transform="translate(147 150) rotate(40)"/>
+  </g>
+  <g fill="#5A3326">
+    <ellipse rx="10" ry="18" transform="translate(93 150) rotate(-40)"/>
+    <ellipse rx="10" ry="18" transform="translate(147 150) rotate(40)"/>
+  </g>
+</svg>

@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <!-- Ponkotsu - Peacock skin - headache-2: mask over its eyes, swooning, wing flung out -->
+  <!-- tail, folded into a train -->
+  <g fill="#25704D" stroke="#25704D" stroke-width="6" stroke-linejoin="round">
+    <path d="M134 158C172 144 216 168 222 200C225 216 212 224 192 224L142 220Z"/>
+  </g>
+  <g fill="#5DBB86">
+    <path d="M134 158C172 144 216 168 222 200C225 216 212 224 192 224L142 220Z"/>
+  </g>
+  <!-- feather lines -->
+  <path d="M150 172Q188 182 212 210M146 188Q176 196 196 220" fill="none" stroke="#25704D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/>
+  <!-- eye spots -->
+  <g transform="translate(200 184) rotate(-30)">
+    <ellipse rx="7.48" ry="9.1" fill="#EBC55E"/>
+    <ellipse cx="0" cy="0.65" rx="4.88" ry="6.18" fill="#2EA3B8"/>
+    <ellipse cx="0" cy="1.3" rx="2.73" ry="3.38" fill="#23407F"/>
+  </g>
+  <g transform="translate(204 206) rotate(-40)">
+    <ellipse rx="6.32" ry="7.7" fill="#EBC55E"/>
+    <ellipse cx="0" cy="0.55" rx="4.13" ry="5.23" fill="#2EA3B8"/>
+    <ellipse cx="0" cy="1.1" rx="2.31" ry="2.86" fill="#23407F"/>
+  </g>
+  <!-- feet -->
+  <g fill="#7F6A50" stroke="#7F6A50" stroke-width="4" stroke-linejoin="round">
+    <ellipse rx="12" ry="6" transform="translate(102 220)"/>
+    <ellipse rx="12" ry="6" transform="translate(138 220)"/>
+  </g>
+  <g fill="#C9B49A">
+    <ellipse rx="12" ry="6" transform="translate(102 220)"/>
+    <ellipse rx="12" ry="6" transform="translate(138 220)"/>
+  </g>
+  <!-- head and body -->
+  <g fill="#234C86" stroke="#234C86" stroke-width="8" stroke-linejoin="round">
+    <ellipse cx="120" cy="164" rx="56" ry="52"/>
+    <circle cx="120" cy="96" r="52"/>
+  </g>
+  <g fill="#4F8EDB">
+    <ellipse cx="120" cy="164" rx="56" ry="52"/>
+    <circle cx="120" cy="96" r="52"/>
+  </g>
+  <!-- chest -->
+  <ellipse cx="120" cy="178" rx="34" ry="30" fill="#79AEEA"/>
+  <!-- cheeks -->
+  <g fill="#F59AB8" opacity=".65">
+    <ellipse cx="87" cy="114" rx="7" ry="4.5"/>
+    <ellipse cx="153" cy="114" rx="7" ry="4.5"/>
+  </g>
+  <!-- open beak: lower half -->
+  <g fill="#A8834A" stroke="#A8834A" stroke-width="3" stroke-linejoin="round">
+    <path d="M114 127Q120 125 126 127Q123 133 120 134Q117 133 114 127Z"/>
+  </g>
+  <g fill="#F1D4A2">
+    <path d="M114 127Q120 125 126 127Q123 133 120 134Q117 133 114 127Z"/>
+  </g>
+  <!-- open beak: mouth -->
+  <g fill="#A8834A" stroke="#A8834A" stroke-width="2.5" stroke-linejoin="round">
+    <ellipse cx="120" cy="124" rx="7" ry="5"/>
+  </g>
+  <g fill="#5A2440">
+    <ellipse cx="120" cy="124" rx="7" ry="5"/>
+  </g>
+  <!-- open beak: upper half -->
+  <g fill="#A8834A" stroke="#A8834A" stroke-width="4" stroke-linejoin="round">
+    <path d="M112 111Q120 106 128 111Q125 119 120 122Q115 119 112 111Z"/>
+  </g>
+  <g fill="#F1D4A2">
+    <path d="M112 111Q120 106 128 111Q125 119 120 122Q115 119 112 111Z"/>
+  </g>
+  <!-- crest -->
+  <g transform="rotate(-18 120 46)">
+    <path d="M115 46L103 20M120 45L120 14M125 46L137 20" fill="none" stroke="#234C86" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- crest tips -->
+    <g fill="#234C86" stroke="#234C86" stroke-width="3" stroke-linejoin="round">
+      <ellipse rx="5" ry="7" transform="translate(101 16) rotate(-24)"/>
+      <ellipse cx="120" cy="10" rx="5" ry="7"/>
+      <ellipse rx="5" ry="7" transform="translate(139 16) rotate(24)"/>
+    </g>
+    <g fill="#33B39A">
+      <ellipse rx="5" ry="7" transform="translate(101 16) rotate(-24)"/>
+      <ellipse cx="120" cy="10" rx="5" ry="7"/>
+      <ellipse rx="5" ry="7" transform="translate(139 16) rotate(24)"/>
+    </g>
+    <g fill="#23407F">
+      <circle cx="101" cy="17" r="2"/>
+      <circle cx="120" cy="11" r="2"/>
+      <circle cx="139" cy="17" r="2"/>
+    </g>
+  </g>
+  <!-- jewelled sleep mask, pulled down over its eyes -->
+  <g transform="translate(0 36)">
+    <!-- mask -->
+    <g fill="#6E2C60" stroke="#6E2C60" stroke-width="5" stroke-linejoin="round">
+      <path d="M78 64Q78 50 98 50Q112 50 120 56Q128 50 142 50Q162 50 162 64Q162 78 142 78Q130 78 120 72Q110 78 98 78Q78 78 78 64Z"/>
+    </g>
+    <g fill="#B4579E">
+      <path d="M78 64Q78 50 98 50Q112 50 120 56Q128 50 142 50Q162 50 162 64Q162 78 142 78Q130 78 120 72Q110 78 98 78Q78 78 78 64Z"/>
+    </g>
+    <!-- gold trim -->
+    <path d="M78 64Q78 50 98 50Q112 50 120 56Q128 50 142 50Q162 50 162 64Q162 78 142 78Q130 78 120 72Q110 78 98 78Q78 78 78 64Z" fill="none" stroke="#F4C95D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- pink jewels -->
+    <g fill="#6E2C60" stroke="#6E2C60" stroke-width="1.6" stroke-linejoin="round">
+      <circle cx="98" cy="63" r="3.4"/>
+      <circle cx="142" cy="63" r="3.4"/>
+    </g>
+    <g fill="#FF86AC">
+      <circle cx="98" cy="63" r="3.4"/>
+      <circle cx="142" cy="63" r="3.4"/>
+    </g>
+    <!-- centre jewel -->
+    <g fill="#6E2C60" stroke="#6E2C60" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M120 58L124.5 64L120 70L115.5 64Z"/>
+    </g>
+    <g fill="#7FE3EA">
+      <path d="M120 58L124.5 64L120 70L115.5 64Z"/>
+    </g>
+    <!-- glints -->
+    <g fill="#FFFFFF">
+      <circle cx="96.8" cy="61.8" r="1"/>
+      <circle cx="140.8" cy="61.8" r="1"/>
+      <circle cx="119" cy="61.5" r="1"/>
+    </g>
+  </g>
+  <!-- wings (the right one to its brow, the left flung out out) -->
+  <g fill="#1F6B5C" stroke="#1F6B5C" stroke-width="6" stroke-linejoin="round">
+    <g transform="translate(64 154) rotate(-231.34)"><path d="M0 0C8.4 0 14 6.3 14 14C14 28.81 6.3 51.22 0 64.03C-6.3 51.22 -14 28.81 -14 14C-14 6.3 -8.4 0 0 0Z"/><circle cx="1.34" cy="61.21" r="4"/><circle cx="3.68" cy="55.81" r="4.5"/><circle cx="6.18" cy="49.35" r="5"/></g>
+    <g transform="translate(176 154) rotate(-197.99)"><path d="M0 0C8.4 0 14 6.3 14 14C14 36.43 6.3 64.77 0 80.96C-6.3 64.77 -14 36.43 -14 14C-14 6.3 -8.4 0 0 0Z"/><circle cx="-1.34" cy="77.38" r="4"/><circle cx="-3.68" cy="70.54" r="4.5"/><circle cx="-6.18" cy="62.27" r="5"/></g>
+  </g>
+  <g fill="#3FAE96">
+    <g transform="translate(64 154) rotate(-231.34)"><path d="M0 0C8.4 0 14 6.3 14 14C14 28.81 6.3 51.22 0 64.03C-6.3 51.22 -14 28.81 -14 14C-14 6.3 -8.4 0 0 0Z"/><circle cx="1.34" cy="61.21" r="4"/><circle cx="3.68" cy="55.81" r="4.5"/><circle cx="6.18" cy="49.35" r="5"/></g>
+    <g transform="translate(176 154) rotate(-197.99)"><path d="M0 0C8.4 0 14 6.3 14 14C14 36.43 6.3 64.77 0 80.96C-6.3 64.77 -14 36.43 -14 14C-14 6.3 -8.4 0 0 0Z"/><circle cx="-1.34" cy="77.38" r="4"/><circle cx="-3.68" cy="70.54" r="4.5"/><circle cx="-6.18" cy="62.27" r="5"/></g>
+  </g>
+</svg>

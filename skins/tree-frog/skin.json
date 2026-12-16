@@ -1,0 +1,359 @@
+{
+  "name": "Tree Frog",
+  "author": "Ponkotsu",
+  "height": 96,
+  "anchor": [120, 228],
+  "facing": "front",
+  "shadow": true,
+  "states": {
+    "idle": "idle.svg",
+    "blink": "blink.svg",
+    "walk": ["walk-1.svg", "walk-2.svg"],
+    "talk": "talk.svg",
+    "confused": "confused.svg",
+    "headache": ["headache-1.svg", "headache-2.svg", "headache-3.svg", "headache-2.svg"],
+    "held": "held.svg",
+    "sleep": "sleep.svg"
+  },
+  "fps": { "walk": 6, "headache": 6 },
+  "eyes": {
+    "color": "#24301A",
+    "radius": 6.5,
+    "range": 5,
+    "positions": {
+      "idle": [[82, 77], [158, 77]],
+      "walk": [[82, 77], [158, 77]],
+      "talk": [[82, 77], [158, 77]],
+      "confused": [[71, 83.8], [146.1, 72]],
+      "held": [[82, 55], [158, 55]]
+    }
+  },
+  "character": { "kind": "frog", "prop": "leaf" },
+  "personality": { "pace": 1.15, "sleepiness": 0.8, "sensitivity": 0.9, "chattiness": 1.25, "bounciness": 1.8, "heights": 2 },
+  "lines": {
+    "confused": [
+      "was I climbing something?",
+      "huh. lost my grip on that thought.",
+      "did I hop here, or climb?",
+      "my sticky toes forgot the plan.",
+      "hm. where's the nearest summit?",
+      "up or down? ...up. always up."
+    ],
+    "poke": [
+      "ha! that tickles!",
+      "careful, I'm sticky!",
+      "hi! wanna go up somewhere?",
+      "you found me!",
+      "oh! was that a high five?",
+      "hello! got anything tall?"
+    ],
+    "annoyed": [
+      "careful! my grip's slipping!",
+      "you'll knock my leaf off!",
+      "okay, okay, I felt it!",
+      "my good mood is drying out.",
+      "poke a window, not me."
+    ],
+    "headache": [
+      "my leaf's gone warm...",
+      "keep dripping, {prop}...",
+      "too dry in here...",
+      "somebody find me some rain...",
+      "no climbing today. head's too heavy.",
+      "my head's all thunder..."
+    ],
+    "headachePoke": [
+      "not the leaf... not now...",
+      "ow. right in the drip.",
+      "the leaf and I are wilting...",
+      "ow! my toes curled up.",
+      "please... let me cool off..."
+    ],
+    "recovered": [
+      "phew! cool head again.",
+      "fresh as morning dew!",
+      "head's clear. let's climb!",
+      "the leaf did it again!",
+      "back on my sticky feet!"
+    ],
+    "wakeStartled": [
+      "summit! where? ...oh, a dream.",
+      "huh?! did it rain?",
+      "whoa! I dreamt I was falling!",
+      "awake! fully awake! mostly.",
+      "wait! my leaf! ...oh, still there."
+    ],
+    "wakeUp": [
+      "*stretch* ...ready for adventure!",
+      "mm. I dreamt of rainforests.",
+      "good morning, world! up we go.",
+      "rested! the leaf needs a sprinkle.",
+      "hm? is it raining? no? shame.",
+      "best nap ever. now: heights!"
+    ],
+    "pickup": [
+      "ooh, the view from up here!",
+      "higher! higher!",
+      "a lift! you're the best!",
+      "this is my favourite part!",
+      "careful, the leaf drips!",
+      "up we go! best day ever!"
+    ],
+    "thrown": [
+      "best. leap. ever!",
+      "hold on, leaf!",
+      "look, no toes!",
+      "aim for something tall!",
+      "airborne! yesss!",
+      "I was going to jump anyway!"
+    ],
+    "oof": [
+      "stuck the landing! ...sort of.",
+      "oof! still a ten, though.",
+      "ow. the floor isn't sticky.",
+      "leaf's still on? leaf's still on!",
+      "that's one way down.",
+      "I'll call that a hop."
+    ],
+    "tiptoe": [
+      "shh. sticky toes, quiet toes.",
+      "sleep tight, {other}.",
+      "soft as dew... soft as dew...",
+      "shh! hopping very quietly.",
+      "I'll climb somewhere quieter."
+    ],
+    "partnerLeft": [
+      "aw. adventure for one, then.",
+      "{other} hopped off. fair enough.",
+      "huh. off on their own adventure?",
+      "I'll save you a spot up top!",
+      "...was it my leaf? it drips, I know."
+    ],
+    "greet": [
+      "welcome to the canopy, {other}!",
+      "a new friend! do you climb?",
+      "oh hey! want the grand tour?",
+      "nice entrance, {other}!",
+      "hey! the view's better up top.",
+      "you're here! now we can explore!"
+    ],
+    "greetReply": [
+      "hi! what's the highest spot here?",
+      "thanks! lots to climb here.",
+      "hi, {other}! I brought my leaf.",
+      "oh, hi! is it always this dry?",
+      "hello! where are the tall things?"
+    ],
+    "comfort": [
+      "want to borrow my leaf? it's damp.",
+      "chin up, {other}.",
+      "here, a cool drip for you.",
+      "rest. the climb can wait.",
+      "this'll blow over, like a storm.",
+      "think of cool rain. slow breaths."
+    ],
+    "comforted": [
+      "you're a rainbow, {other}.",
+      "aw. that's better than a fresh leaf.",
+      "a friend and some shade. perfect.",
+      "thanks. stay till it clears?",
+      "mm. my leaf feels cooler already."
+    ],
+    "bump": [
+      "oops! thought you were a tree.",
+      "sorry! my toes stick to things.",
+      "whoa! hi, {other}!",
+      "my bad! I was looking up.",
+      "pardon! eyes on the summit."
+    ],
+    "bonked": [
+      "oof! {other} missed the ledge!",
+      "ow! nice flight, though!",
+      "hey! I wanted a turn!",
+      "{other}?! did you jump?",
+      "ow! my leaf! ...it's fine."
+    ],
+    "cheer": [
+      "go, {other}! touch the sky!",
+      "so high! I'm so jealous!",
+      "ten out of ten! perfect arc!",
+      "throw me next!",
+      "I'd need ten leaps for that!",
+      "fly, little {otherKind}!"
+    ],
+    "yawn": [
+      "*yawn* ...base camp nap?",
+      "*yawn* even adventurers nap.",
+      "aw, now I'm yawning too.",
+      "*big froggy yawn*",
+      "a nap on a high ledge? perfect."
+    ],
+    "lead": [
+      "follow me! to the summit!",
+      "this way, {other}! adventure!",
+      "single file! mind the drips!",
+      "I know a great climbing spot!",
+      "up, up and onward!",
+      "expedition time! who's in?"
+    ],
+    "follow": [
+      "sticky toes coming! hold up!",
+      "ready when you are, {other}!",
+      "an expedition? count me in!",
+      "ooh, are we climbing?",
+      "hop, hop, hop... coming!",
+      "is it somewhere high? I'm in!"
+    ],
+    "lost": [
+      "hm. the summit was here somewhere.",
+      "I think we took a wrong branch.",
+      "every path goes up, eventually!",
+      "lost? no. exploring!",
+      "...let's just climb the nearest thing."
+    ],
+    "lateNight": [
+      "night is when frogs go exploring!",
+      "even the moon's up high tonight.",
+      "cool night air. my leaf loves it.",
+      "a late climb? ...just a short one?",
+      "the stars are the best summit.",
+      "go rest. I'll guard the treetops."
+    ],
+    "muse": [
+      "every window is a mountain.",
+      "what if the taskbar is a branch?",
+      "my leaf is my lucky cap.",
+      "rain would be lovely right now.",
+      "sticky toes, happy heart.",
+      "one day I'll climb the whole screen.",
+      "I could use a fresh sprinkle of dew.",
+      "the higher, the better. always.",
+      "is it humid in here? I hope so.",
+      "hop. hop. ...hop. good exercise.",
+      "the cursor climbs higher than me. rude.",
+      "adventure is just a hop away.",
+      "leaves make the best hats. fact."
+    ],
+    "bye": [
+      "off on an adventure! bye!",
+      "see you up top, {other}!",
+      "hop you later!"
+    ],
+    "welcomeBack": [
+      "you're back! I climbed three windows!",
+      "hey, hi! I went exploring.",
+      "hi! fancy an adventure now?",
+      "oh, hi! I was just somewhere high.",
+      "hello! the leaf missed you too.",
+      "yay, you're back! adventure time?",
+      "welcome home, explorer!"
+    ],
+    "breakNudge": [
+      "even climbers rest at base camp.",
+      "time to stretch those legs? I do.",
+      "a little hop around the room?",
+      "go find some fresh air. or rain!",
+      "rest your eyes on something green.",
+      "sip something cool? my leaf says yes.",
+      "a break now, a summit later!",
+      "every adventurer needs a breather.",
+      "reach up high and stretch. like me!",
+      "a quick stroll? I'd hop along."
+    ],
+    "windowLand": [
+      "a summit! I claim it!",
+      "now THIS is a view!",
+      "sticky landing! nailed it.",
+      "the high ground! perfect.",
+      "ooh, top of the world!",
+      "front-row seat to the sky!"
+    ],
+    "windowMuse": [
+      "next summit: the top of the clock!",
+      "I could live up here. I might.",
+      "the air's fresher at the top.",
+      "first up, last down. that's me.",
+      "this ledge could use some rain.",
+      "tallest frog on the desk!",
+      "nobody's been this high. probably.",
+      "a ledge, a leaf, a view. bliss."
+    ],
+    "windowRide": [
+      "a moving summit! hold on, toes!",
+      "the mountain's moving!",
+      "sticky toes, don't let go!",
+      "is this a tree in the wind?",
+      "faster! ...no, slower! ...faster!",
+      "best ride in the rainforest!"
+    ],
+    "windowFall": [
+      "my summit! it's gone!",
+      "whoa! the branch broke!",
+      "unsticking! unsticking!",
+      "my toes lost their grip!",
+      "going down! I'll climb back up!",
+      "no ledge?! no ledge!"
+    ],
+    "windowHop": [
+      "fine. I'll come down. for now.",
+      "down I hop. back up soon!",
+      "bye, summit! I'll be back.",
+      "okay, base camp. I'm coming.",
+      "one last look... and down!",
+      "I miss it up there already."
+    ],
+    "windowClimb": [
+      "a new summit! here I go!",
+      "sticky toes, activate!",
+      "can't resist a good climb.",
+      "race you to the top! ...anyone?",
+      "that ledge is calling my name.",
+      "up is the best direction."
+    ]
+  },
+  "chats": [
+    ["what's the highest you've been?", "uh... the taskbar?", "oh, we have to fix that."],
+    ["want to climb something?", "climb what?", "anything tall!", "...I'll watch."],
+    ["do you like rain?", "hm. it's wet.", "that's the best part!"],
+    ["race you to the top!", "of what?", "of everything!"],
+    ["is it dry in here, or is it me?", "...it's you.", "I knew it. fresh leaf time."],
+    ["sticky toes!", "...come again?", "just saying. I have them."],
+    ["I'm going on an adventure.", "to where?", "up!", "...of course."],
+    { "with": "duck", "lines": ["can ducks climb?", "...we swim.", "swimming is just flat climbing!"] },
+    {
+      "with": "capybara",
+      "lines": [
+        "can I sit on you? for the view?",
+        "...they all do. go ahead.",
+        "yay! a capybara summit!"
+      ]
+    },
+    {
+      "with": "rubber duck",
+      "lines": [
+        "you're bouncy! are you a frog?",
+        "I'm a DUCK! a rubber one!",
+        "a bouncy duck. even better!"
+      ]
+    },
+    {
+      "with": "mallard",
+      "lines": [
+        "climb a window with me?",
+        "absolutely not.",
+        "...the view's great!",
+        "hmph. one look. ONE."
+      ]
+    },
+    {
+      "with": "ice-pack",
+      "lines": [
+        "trade you? my leaf for your ice pack?",
+        "...it's melting.",
+        "mine drips too! we're twins!"
+      ]
+    },
+    { "people": 3, "lines": ["expedition! who's in?", "is it far?", "is it high?", "very! let's go!"] },
+    { "people": 3, "lines": ["let's build a tower!", "out of what?", "us?", "...I'm on top!"] }
+  ]
+}

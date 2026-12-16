@@ -1,0 +1,372 @@
+{
+  "name": "Gel Blob",
+  "author": "Ponkotsu",
+  "height": 96,
+  "anchor": [120, 228],
+  "facing": "front",
+  "shadow": true,
+  "states": {
+    "idle": "idle.svg",
+    "blink": "blink.svg",
+    "walk": ["walk-1.svg", "walk-2.svg"],
+    "talk": "talk.svg",
+    "confused": "confused.svg",
+    "headache": ["headache-1.svg", "headache-2.svg", "headache-3.svg", "headache-2.svg"],
+    "held": "held.svg",
+    "sleep": "sleep.svg"
+  },
+  "fps": { "walk": 6, "headache": 6 },
+  "eyes": {
+    "color": "#1F3F3A",
+    "radius": 6,
+    "range": 5,
+    "positions": {
+      "idle": [[100, 118], [140, 118]],
+      "walk": [[100, 118], [140, 118]],
+      "talk": [[100, 118], [140, 118]],
+      "confused": [[92.1, 120.9], [131.7, 115.3]],
+      "held": [[104, 120.3], [136, 120.3]]
+    }
+  },
+  "character": { "kind": "blob", "prop": null },
+  "personality": { "pace": 0.85, "sleepiness": 1.1, "sensitivity": 0.9, "chattiness": 1.15, "bounciness": 2.4, "heights": 0.8, "comforting": 2, "leading": 0.8, "clumsiness": 0.4 },
+  "lines": {
+    "confused": [
+      "wait... which side is my front?",
+      "I forgot why I started jiggling.",
+      "hm? my bubbles moved around.",
+      "did I leave a bit of me somewhere?",
+      "my thoughts went all gloopy.",
+      "am I upside down? hard to tell."
+    ],
+    "poke": [
+      "hee! ticklish, ticklish!",
+      "*jiggle jiggle*",
+      "you made me jiggle!",
+      "careful, I'm extra squishy!",
+      "hee hee... okay, one more.",
+      "I bounce right back. see?"
+    ],
+    "annoyed": [
+      "okay, I'm all jiggled out.",
+      "stop! I'm losing my shape!",
+      "hee... okay, now it's not funny.",
+      "any more and I'll go runny.",
+      "please... let me settle.",
+      "too much jiggle. far too much."
+    ],
+    "headache": [
+      "brain freeze... brain freeze...",
+      "my core's gone all frosty...",
+      "I'm setting solid. ow.",
+      "everything's so cold in my head.",
+      "can't jiggle. too frozen.",
+      "ow... my snowflake's throbbing."
+    ],
+    "headachePoke": [
+      "ow! I'm frozen, I'll crack!",
+      "please... I'm brittle right now.",
+      "not now... I'm all stiff.",
+      "ow! that went right through me.",
+      "careful! frozen jelly! fragile!"
+    ],
+    "recovered": [
+      "thawed out! squishy again!",
+      "phew. my core's clear again.",
+      "*jiggle* ...yep, all soft again.",
+      "back to my best shape!",
+      "the freeze is gone. hee!",
+      "I can jiggle again! hooray!"
+    ],
+    "wakeStartled": [
+      "wha-? awake! fully set!",
+      "huh?! I was still setting!",
+      "who poked my nap?",
+      "*jiggles awake*",
+      "hee! that tickles! I'm up!",
+      "oh! hi! I'm awake, I promise."
+    ],
+    "wakeUp": [
+      "*stretches out long*",
+      "mm, nicely set. good morning!",
+      "all firmed up and ready!",
+      "what a cosy, cool nap.",
+      "*little jiggle* ...awake!",
+      "I dreamed I was a snowman."
+    ],
+    "pickup": [
+      "whoa! I'm slipping!",
+      "careful, warm hands!",
+      "hold the top! I'm runny below!",
+      "I'm a friend, not a dessert!",
+      "hee! I'm all stretchy now!",
+      "is that a spoon?! no thank you!"
+    ],
+    "thrown": [
+      "I'm a wobbly comet!",
+      "flying jelly! coming through!",
+      "nooo, I'll go splat!",
+      "too fast! I'm all stretched!",
+      "aaah! catch me! gently!",
+      "airborne jelly! *jiggle*"
+    ],
+    "oof": [
+      "oof! squashed, but fine.",
+      "*jiggles back into shape*",
+      "oof. I tipped right over.",
+      "flat as a pancake. one sec...",
+      "slid on my own jelly. oof.",
+      "good thing I'm mostly jelly."
+    ],
+    "tiptoe": [
+      "shh... soft jelly steps...",
+      "sleep tight, {other}. stay cool.",
+      "*jiggles very quietly*",
+      "shh. I'll ooze past.",
+      "*holds my giggles in*"
+    ],
+    "partnerLeft": [
+      "oh. {other} slid off.",
+      "bye? I was mid-jiggle!",
+      "aww, {other}, I had more to say!",
+      "I'll keep cool till you're back.",
+      "...I'll just jiggle on my own."
+    ],
+    "greet": [
+      "hi, {other}! want a cold squish?",
+      "ooh, a new friend! *jiggle*",
+      "welcome! I'm the cool one.",
+      "hello, {other}! I'm see-through!",
+      "hi! mind the bubbles, they're mine.",
+      "a newcomer! stay cool, {other}!"
+    ],
+    "greetReply": [
+      "hi, {other}! I'm the jelly one.",
+      "hello! sorry, I'm a bit squishy.",
+      "hi! I come pre-chilled.",
+      "oh, hi! *happy jiggle*",
+      "thanks! I'm {name}. nice to meet you!"
+    ],
+    "comfort": [
+      "lean on me, {other}. I'm cold.",
+      "here, a cold squish for your head.",
+      "I'm a cool pack. a huggable one.",
+      "rest your head on me. I'm chilly.",
+      "shh. let me cool you down.",
+      "no charge for jelly cuddles."
+    ],
+    "comforted": [
+      "thanks, {other}... I'm thawing.",
+      "you came? my core feels warmer.",
+      "a little better... thank you.",
+      "stay? I thaw faster with friends.",
+      "your company is the best defrost."
+    ],
+    "bump": [
+      "oops! jelly coming through!",
+      "sorry, {other}! I squished you!",
+      "hee! you bounced off me.",
+      "pardon me! I'm extra soft.",
+      "sorry! did I leave a sticky bit?"
+    ],
+    "bonked": [
+      "oof! {other}, you squashed me!",
+      "a friend-shaped dent! hee!",
+      "landed on me? I'm a cushion!",
+      "*jiggle* ...are you okay?",
+      "a jelly landing! you're welcome."
+    ],
+    "cheer": [
+      "{other} has real bounce!",
+      "so high! land on me if you like!",
+      "fly, {other}! I'll catch you!",
+      "wow! I'd just stretch. you fly!",
+      "*cheering jiggle*",
+      "bravo, {other}! *proud jiggle*"
+    ],
+    "yawn": [
+      "*yawn* ...time to set a while.",
+      "a yawn! now I'm all droopy.",
+      "*jelly yawn*",
+      "a nap in the fridge sounds nice.",
+      "mm. so sleepy, {other}."
+    ],
+    "lead": [
+      "follow me! I'll leave a cool trail.",
+      "this way, {other}! jiggle along!",
+      "come on! to somewhere shady!",
+      "let's find a cool spot!",
+      "after me! slowly. I'm jelly.",
+      "follow the snowflake!"
+    ],
+    "follow": [
+      "slow down, {other}! I've no legs!",
+      "jiggling along after you!",
+      "coming! one squishy step at a time.",
+      "lead on! I'll keep everyone cool.",
+      "ooh, an adventure! I'm in!",
+      "is it shady where we're going?"
+    ],
+    "lost": [
+      "um... I followed my own trail.",
+      "we're lost. at least it's cool.",
+      "was it left? I have no left.",
+      "hold on, let me ask my bubbles.",
+      "I forgot. jelly brain, sorry!"
+    ],
+    "lateNight": [
+      "so late... I should be setting.",
+      "the night's nice and cool, at least.",
+      "midnight snack? not me, I hope!",
+      "even my bubbles are asleep now.",
+      "my snowflake heart likes the dark.",
+      "past bedtime! rest soon, okay?"
+    ],
+    "muse": [
+      "I'm see-through. nothing to hide!",
+      "home is a fridge, really.",
+      "my core is a tiny snowflake.",
+      "I'm my own cool pack. handy!",
+      "is it warm in here? I'm going soft.",
+      "I counted my bubbles. still five.",
+      "snow days are the best days.",
+      "radiators... I don't trust them.",
+      "jelly fact: I always bounce back.",
+      "spoons make me nervous.",
+      "a shady corner sounds perfect.",
+      "you can see my thoughts. bubbles.",
+      "some days I'm firm. some, squishy."
+    ],
+    "bye": [
+      "bye, {other}! stay cool!",
+      "back to the fridge! bye!",
+      "*farewell jiggle* see you!"
+    ],
+    "welcomeBack": [
+      "you're back! all five bubbles say hi!",
+      "hi again! *happy jiggle*",
+      "welcome back! I didn't go runny.",
+      "hello! the shade's still cool.",
+      "you're back! want a cold squish?",
+      "hello again! still in one piece.",
+      "hi! I stayed perfectly set."
+    ],
+    "breakNudge": [
+      "time for a stretch? I'll jiggle too.",
+      "a cool drink and a rest, maybe?",
+      "a little break keeps you fresh.",
+      "find some cool shade for a bit?",
+      "even jelly needs time to set.",
+      "stand up and shake it out! like me!",
+      "a few slow breaths? in... out...",
+      "go look outside. is it snowing?",
+      "a giggle break? giggles help.",
+      "pause for a minute? I'll wait."
+    ],
+    "windowLand": [
+      "landed! a bit jiggly, but here.",
+      "whoa, up high! I'll stick here.",
+      "safe! I flattened a little.",
+      "so high... I'll stay very still.",
+      "a jelly on a ledge! hee!",
+      "made it! *settles in*"
+    ],
+    "windowMuse": [
+      "it's breezier up here. nice.",
+      "the fridge top! ...no. a window.",
+      "high places make me jiggle.",
+      "if I slip, I'll bounce. probably.",
+      "a cool perch. I approve.",
+      "a breeze! my core loves it.",
+      "jelly on a shelf. classic.",
+      "don't look down... oh, I looked."
+    ],
+    "windowRide": [
+      "whoa! hold still, I'm jiggling!",
+      "wheee! jelly on the move!",
+      "slow down! I'm sliding!",
+      "this is like riding a tray!",
+      "I'm sloshing! careful!",
+      "my bubbles are doing laps!"
+    ],
+    "windowFall": [
+      "my spot's gone! wheee!",
+      "uh oh. here comes a squash!",
+      "falling! I'll land soft!",
+      "ledge gone! jelly incoming!",
+      "aaah! jelly overboard!",
+      "down I go! *jiggle*"
+    ],
+    "windowHop": [
+      "okay, down I go. softly!",
+      "the floor's cooler. bye, ledge!",
+      "one little hop... squish!",
+      "enough heights for one jelly.",
+      "coming down! mind the jiggle.",
+      "hop! ...nailed the landing."
+    ],
+    "windowClimb": [
+      "one big jiggle... and up!",
+      "slowly does it... very slowly.",
+      "I'll just ooze up there.",
+      "let's see the view! carefully.",
+      "jelly can climb! I think.",
+      "a little higher, for the breeze."
+    ]
+  },
+  "chats": [
+    ["want to hear a secret?", "ooh, tell me!", "...I'm see-through. no secrets."],
+    ["is it warm, or is it just me?", "it's just you.", "...I knew it. I'm going soft."],
+    ["want a cold hug?", "how cold?", "fridge cold!", "...go on, then."],
+    ["poke me. go on.", "um, why would I?", "*jiggle* hee! see?"],
+    ["do I look firm today?", "very firm!", "I've been practising."],
+    ["you look a bit hot.", "really? I feel fine.", "here. lean on me. I'm cold."],
+    ["I'm not a dessert, you know.", "I never said you were!", "...good. just checking."],
+    {
+      "with": "penguin",
+      "lines": [
+        "want to come to my fridge?",
+        "is it cold in there?",
+        "very!",
+        "...I'll stay out here, thanks."
+      ]
+    },
+    {
+      "with": "cat",
+      "lines": [
+        "can I sit in your sunbeam?",
+        "...you'll go soft.",
+        "worth it.",
+        "...fine. shuffle over."
+      ]
+    },
+    {
+      "with": "duck",
+      "lines": [
+        "want a cold squish for your head?",
+        "...is that allowed?",
+        "I'm a cool pack! it's my job!"
+      ]
+    },
+    { "with": "rubber duck", "lines": ["we're both bouncy!", "BOUNCE BUDDIES!", "...I mostly jiggle, though."] },
+    { "with": "elephant", "lines": ["you cool your own head too?", "only when it aches.", "we should team up!"] },
+    {
+      "with": "axolotl",
+      "lines": [
+        "we're both cool and squishy.",
+        "mm. the best kind of friends.",
+        "squishy friends! hee!"
+      ]
+    },
+    { "people": 3, "lines": ["who needs a cool squish?", "me, please!", "me too!", "line up! one squish each!"] },
+    {
+      "people": 3,
+      "lines": [
+        "does anyone else feel jiggly?",
+        "um... nope?",
+        "just you.",
+        "...more jiggle for me, then."
+      ]
+    }
+  ]
+}

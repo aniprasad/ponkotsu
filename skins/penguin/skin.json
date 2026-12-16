@@ -1,0 +1,352 @@
+{
+  "name": "Penguin",
+  "author": "Ponkotsu",
+  "height": 96,
+  "anchor": [120, 228],
+  "facing": "front",
+  "shadow": true,
+  "states": {
+    "idle": "idle.svg",
+    "blink": "blink.svg",
+    "walk": ["walk-1.svg", "walk-2.svg"],
+    "talk": "talk.svg",
+    "confused": "confused.svg",
+    "headache": ["headache-1.svg", "headache-2.svg", "headache-3.svg", "headache-2.svg"],
+    "held": "held.svg",
+    "sleep": "sleep.svg"
+  },
+  "fps": { "walk": 6, "headache": 6 },
+  "eyes": {
+    "color": "#1F1A2A",
+    "radius": 5.5,
+    "range": 4,
+    "positions": {
+      "idle": [[104, 100], [136, 100]],
+      "walk": [[104, 100], [136, 100]],
+      "talk": [[104, 100], [136, 100]],
+      "confused": [[111.1, 98.3], [142.8, 102.7]],
+      "held": [[104, 97], [136, 97]]
+    }
+  },
+  "character": { "kind": "penguin", "prop": "ice cube" },
+  "personality": { "pace": 0.85, "sleepiness": 1.1, "sensitivity": 1.15, "chattiness": 1.2, "bounciness": 0.7, "heights": 0.5, "comforting": 1.6, "leading": 0.6, "clumsiness": 0.5 },
+  "lines": {
+    "confused": [
+      "eh? say again? earmuffs.",
+      "I lost my thought. it froze.",
+      "was I cold? I'm always cold.",
+      "hm? the wind took that idea.",
+      "what was I complaining about?",
+      "which way is warm again?"
+    ],
+    "poke": [
+      "brr! even pokes are chilly today.",
+      "careful, I'm holding my cube.",
+      "hm? oh. hello. it's chilly.",
+      "is that a warm hello? no?",
+      "oh, it's you. got any cocoa?",
+      "hi. did you bring a sweater?"
+    ],
+    "annoyed": [
+      "you're letting the cold in!",
+      "stop! I'm losing body heat!",
+      "enough! my scarf's unravelling!",
+      "every poke is a draft, you know.",
+      "I'm cold AND poked. great.",
+      "hands off the earmuffs!"
+    ],
+    "headache": [
+      "my {prop} is the only cold I like.",
+      "a cold front, right in my head...",
+      "a blizzard behind my eyes...",
+      "hold still, little cube...",
+      "brain freeze. the bad kind.",
+      "forecast: pounding. all day."
+    ],
+    "headachePoke": [
+      "ow. that rattled my cube.",
+      "don't! it'll slide off!",
+      "not now... the forecast is grim.",
+      "ow. right through the earmuffs.",
+      "please. I'm balancing here."
+    ],
+    "recovered": [
+      "phew. the storm's passed.",
+      "clear skies again. still cold.",
+      "thank you, little cube.",
+      "head's better. toes, still frozen.",
+      "ahh. back to regular misery."
+    ],
+    "wakeStartled": [
+      "wha?! who opened the door?!",
+      "huh?! was that hail?",
+      "a draft! where's the draft?!",
+      "cube? CUBE? ...oh. phew.",
+      "whoa! is it spring yet?"
+    ],
+    "wakeUp": [
+      "*yawn* ...still cold. figures.",
+      "mm. I dreamt of a warm sock.",
+      "morning. what's the forecast?",
+      "*stretch* ...nope, too chilly.",
+      "just a bit longer. it's warm here.",
+      "awake. cube? good. scarf? good."
+    ],
+    "pickup": [
+      "hey! it's drafty up here!",
+      "careful! mind the cube!",
+      "hey! my feet were finally warm!",
+      "ooh, being carried is warmer. stay.",
+      "higher means windier, you know.",
+      "don't drop us! me AND the cube!"
+    ],
+    "thrown": [
+      "whoa! wind chill! WIND CHILL!",
+      "I'm a bird that doesn't fly!",
+      "hold on, little cube!",
+      "my scarf! it's flapping!",
+      "too breezy! too breezy!",
+      "aaah! cold air everywhere!"
+    ],
+    "oof": [
+      "oof. who iced the floor?",
+      "ow. slipped. typical.",
+      "my cube's fine. I'm fine. ish.",
+      "belly flop. not my best.",
+      "oof. the floor's warmer, at least.",
+      "planned. totally planned. ow."
+    ],
+    "tiptoe": [
+      "shh. stay cozy, {other}.",
+      "shh... I'll waddle softly.",
+      "don't wake up. it's cold out here.",
+      "I'll complain later. quietly.",
+      "sleep warm, {other}."
+    ],
+    "partnerLeft": [
+      "{other} left. it got colder.",
+      "fine. I'll huddle by myself.",
+      "too much weather talk? fair.",
+      "hey! you were blocking the wind!",
+      "and there goes my windbreak."
+    ],
+    "greet": [
+      "welcome, {other}. shut the door?",
+      "oh, hi. you look warm. come closer.",
+      "a newcomer! do you give off heat?",
+      "hello, {other}. mind the draft.",
+      "hi. bring a coat next time.",
+      "welcome! huddle up, it's chilly."
+    ],
+    "greetReply": [
+      "hi. is it always this cold here?",
+      "thanks. got a spare blanket?",
+      "hello, {other}. brr.",
+      "hi! I brought my {prop}.",
+      "oh, hello. nice and warm, you."
+    ],
+    "comfort": [
+      "huddle up, {other}. it helps.",
+      "want my cube? just for a bit.",
+      "here. share my scarf.",
+      "penguins huddle. scoot over.",
+      "I'll keep the wind off you.",
+      "headache weather. it'll pass."
+    ],
+    "comforted": [
+      "a huddle! now we're talking.",
+      "you're warm, {other}. stay.",
+      "thanks. it's less stormy now.",
+      "mm. friends beat blankets.",
+      "stay close. the cube's working."
+    ],
+    "bump": [
+      "oof! sorry, I'm all scarf.",
+      "sorry! I couldn't hear you coming.",
+      "ah! cold beak, sorry, {other}.",
+      "oh! you're warm. sorry. hi.",
+      "watch it! I'm carrying ice!"
+    ],
+    "bonked": [
+      "ow! hail?! no, it's {other}.",
+      "hey! I nearly lost my cube!",
+      "a falling {otherKind}? weird weather.",
+      "ow. today's forecast: friends.",
+      "ow! at least you're warm."
+    ],
+    "cheer": [
+      "wheee! ...wait, isn't it windy?",
+      "go, {other}! wrap up warm!",
+      "{other}'s flying! in THIS cold?",
+      "better you than me. brr.",
+      "nice arc! now get a scarf!",
+      "flying! I could never."
+    ],
+    "yawn": [
+      "*yawn* ...cold makes me sleepy.",
+      "*yawn* who started that? brr.",
+      "yawns are catching. like colds.",
+      "*yawn* ...is it nap weather?",
+      "mm. a warm nap sounds nice."
+    ],
+    "lead": [
+      "follow me. single file. stay warm.",
+      "this way. the wind's behind us.",
+      "waddle with me, {other}.",
+      "march! keeps the blood flowing.",
+      "line up! nose to tail!",
+      "off we go, somewhere warmer!"
+    ],
+    "follow": [
+      "I'll walk behind. you block wind.",
+      "coming! walk slow, it's icy.",
+      "you lead, {other}. I'll shelter.",
+      "lead on. anywhere but the cold.",
+      "waddling as fast as I can!",
+      "wait! my scarf's caught! ...okay."
+    ],
+    "lost": [
+      "hm. I followed the wind. mistake.",
+      "we're lost. and it's cold.",
+      "I think the warm spot moved.",
+      "which way's south? south is warm.",
+      "my compass froze. sorry."
+    ],
+    "lateNight": [
+      "late AND cold. naturally.",
+      "night time is cold time. bed.",
+      "go to bed. take a hot drink.",
+      "the night shift is too chilly.",
+      "even the moon looks cold.",
+      "I'd stay up, but my toes say no."
+    ],
+    "muse": [
+      "today: cold. tomorrow: colder.",
+      "who keeps opening doors?",
+      "I miss my winter coat. I'm wearing it.",
+      "is it me, or is it freezing?",
+      "a scarf is a hug you wear.",
+      "earmuffs: the best invention.",
+      "I could use a hot cocoa.",
+      "cold outside. cold inside. cold.",
+      "my cube never complains. unlike me.",
+      "the forecast says brr.",
+      "I'd move south if I knew where.",
+      "why does the wind follow me?",
+      "I'll sit in a sunbeam. if I find one."
+    ],
+    "bye": [
+      "off somewhere warmer. bye!",
+      "bye, {other}. wrap up warm.",
+      "I'm off. close the door, please."
+    ],
+    "welcomeBack": [
+      "you're back! was it warm out?",
+      "hi! I kept your seat warm. sort of.",
+      "oh, hi. brr. did you bring heat?",
+      "welcome back. did you see the sun?",
+      "you're back! we can huddle now.",
+      "hello again. still chilly here.",
+      "hi! the cube and I missed you."
+    ],
+    "breakNudge": [
+      "warm drink break? I'd say yes.",
+      "stretch a bit. it warms you up.",
+      "go wiggle your toes. trust me.",
+      "a little walk keeps the chill off.",
+      "today's forecast: rest, then cocoa.",
+      "fetch a cup of something hot?",
+      "hop in place. it's how we warm up.",
+      "take a breather. maybe a blanket.",
+      "a quick break? I'll mind the cube.",
+      "roll your shoulders. like a shiver."
+    ],
+    "windowLand": [
+      "a ledge! ...a drafty ledge.",
+      "landed. it's windy up here!",
+      "brr. nice height. nasty breeze.",
+      "up here? in this weather?",
+      "made it. now where's the heater?",
+      "ooh. a cold, high perch. lovely."
+    ],
+    "windowMuse": [
+      "it's even colder at the top.",
+      "I can see the weather coming.",
+      "a perch with a breeze. great.",
+      "up here, the wind has opinions.",
+      "nice spot. needs a roof.",
+      "I'd like a windbreak up here.",
+      "my scarf's flapping like a flag.",
+      "everything below looks warmer."
+    ],
+    "windowRide": [
+      "it's moving! hold on, cube!",
+      "this is a very windy ride!",
+      "slow down! my scarf!",
+      "a moving ledge in this weather?!",
+      "whoa! my earmuffs are slipping!",
+      "steady... steady... brr!"
+    ],
+    "windowFall": [
+      "the ledge is gone! brr!",
+      "whoa! no more perch!",
+      "falling! hold the cube!",
+      "down I go! cold air! cold air!",
+      "where did my ledge go?!",
+      "forecast: falling. heavily."
+    ],
+    "windowHop": [
+      "too windy. I'm going down.",
+      "enough fresh air for one day.",
+      "down I waddle. it's warmer below.",
+      "this perch is too breezy.",
+      "back to the ground. less wind.",
+      "bye, ledge. you were cold."
+    ],
+    "windowClimb": [
+      "fine. I'll go up. for the sun.",
+      "maybe it's warmer up there?",
+      "climbing. ...this was a mistake.",
+      "a high spot to spot the weather.",
+      "up I waddle. carefully.",
+      "one look. then straight back."
+    ]
+  },
+  "chats": [
+    ["what's the forecast?", "uh... sunny?", "for you, maybe."],
+    ["can we huddle?", "...a huddle?", "for warmth. obviously."],
+    ["do you have a spare scarf?", "nope. none.", "a mitten? a sock? anything?"],
+    ["guess the weather.", "cold?", "correct. it's always cold."],
+    ["meet my {prop}.", "...it's a bit drippy.", "shh. it can hear you."],
+    ["cold today, huh?", "it's nice out!", "nice?! NICE?!"],
+    {
+      "with": "capybara",
+      "lines": [
+        "is it true you love warm baths?",
+        "...mm. very warm ones.",
+        "can I come? I'll leave the cube."
+      ]
+    },
+    { "with": "duck", "lines": ["how do you swim in cold ponds?", "...you get used to it.", "I never get used to it."] },
+    {
+      "with": "rubber duck",
+      "lines": [
+        "you're a bath toy?",
+        "the BEST bath toy!",
+        "so you live in warm baths? lucky."
+      ]
+    },
+    { "with": "ice-pack", "lines": ["you carry ice too?", "...we're never apart.", "finally. someone who gets it."] },
+    { "with": "mallard", "lines": ["lovely weather, isn't it?", "hmph. TERRIBLE weather.", "finally, someone honest."] },
+    {
+      "with": "frog",
+      "lines": [
+        "don't you ever get cold?",
+        "never! I love the rain!",
+        "...I'll never understand frogs."
+      ]
+    },
+    { "people": 3, "lines": ["huddle! everyone in!", "what for?", "is it a game?", "it's for warmth. squeeze."] },
+    { "people": 3, "lines": ["weather report, everyone.", "go on.", "...", "cold. the end."] }
+  ]
+}

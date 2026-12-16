@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <!-- Ponkotsu - Peacock skin - held: tail fanned out, wings spread, delighted, pupils drawn by the engine -->
+  <!-- tail, fanned out -->
+  <g fill="#25704D" stroke="#25704D" stroke-width="6" stroke-linejoin="round">
+    <path d="M120 150L23.49 132.98A98 98 0 0 1 216.51 132.98Z"/>
+    <circle cx="23.41" cy="124.12" r="14"/>
+    <circle cx="33.4" cy="100" r="14"/>
+    <circle cx="49.29" cy="79.29" r="14"/>
+    <circle cx="70" cy="63.4" r="14"/>
+    <circle cx="94.12" cy="53.41" r="14"/>
+    <circle cx="120" cy="50" r="14"/>
+    <circle cx="145.88" cy="53.41" r="14"/>
+    <circle cx="170" cy="63.4" r="14"/>
+    <circle cx="190.71" cy="79.29" r="14"/>
+    <circle cx="206.6" cy="100" r="14"/>
+    <circle cx="216.59" cy="124.12" r="14"/>
+  </g>
+  <g fill="#5DBB86">
+    <path d="M120 150L23.49 132.98A98 98 0 0 1 216.51 132.98Z"/>
+    <circle cx="23.41" cy="124.12" r="14"/>
+    <circle cx="33.4" cy="100" r="14"/>
+    <circle cx="49.29" cy="79.29" r="14"/>
+    <circle cx="70" cy="63.4" r="14"/>
+    <circle cx="94.12" cy="53.41" r="14"/>
+    <circle cx="120" cy="50" r="14"/>
+    <circle cx="145.88" cy="53.41" r="14"/>
+    <circle cx="170" cy="63.4" r="14"/>
+    <circle cx="190.71" cy="79.29" r="14"/>
+    <circle cx="206.6" cy="100" r="14"/>
+    <circle cx="216.59" cy="124.12" r="14"/>
+  </g>
+  <!-- feather shafts -->
+  <path d="M91.02 142.24L40.79 128.78M94.02 135L48.99 109M98.79 128.79L62.02 92.02M105 124.02L79 78.99M112.24 121.02L98.78 70.79M120 120L120 68M127.76 121.02L141.22 70.79M135 124.02L161 78.99M141.21 128.79L177.98 92.02M145.98 135L191.01 109M148.98 142.24L199.21 128.78" fill="none" stroke="#25704D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/>
+  <!-- eye spots -->
+  <g transform="translate(26.31 124.89) rotate(285)">
+    <ellipse rx="8.63" ry="10.5" fill="#EBC55E"/>
+    <ellipse cx="0" cy="0.75" rx="5.63" ry="7.13" fill="#2EA3B8"/>
+    <ellipse cx="0" cy="1.5" rx="3.15" ry="3.9" fill="#23407F"/>
+  </g>
+  <g transform="translate(36 101.5) rotate(300)">
+    <ellipse rx="8.63" ry="10.5" fill="#EBC55E"/>
+    <ellipse cx="0" cy="0.75" rx="5.63" ry="7.13" fill="#2EA3B8"/>
+    <ellipse cx="0" cy="1.5" rx="3.15" ry="3.9" fill="#23407F"/>
+  </g>
+  <g transform="translate(51.41 81.41) rotate(315)">
+    <ellipse rx="8.63" ry="10.5" fill="#EBC55E"/>
+    <ellipse cx="0" cy="0.75" rx="5.63" ry="7.13" fill="#2EA3B8"/>
+    <ellipse cx="0" cy="1.5" rx="3.15" ry="3.9" fill="#23407F"/>
+  </g>
+  <g transform="translate(71.5 66) rotate(330)">
+    <ellipse rx="8.63" ry="10.5" fill="#EBC55E"/>
+    <ellipse cx="0" cy="0.75" rx="5.63" ry="7.13" fill="#2EA3B8"/>
+    <ellipse cx="0" cy="1.5" rx="3.15" ry="3.9" fill="#23407F"/>
+  </g>
+  <g transform="translate(94.89 56.31) rotate(345)">
+    <ellipse rx="8.63" ry="10.5" fill="#EBC55E"/>
+    <ellipse cx="0" cy="0.75" rx="5.63" ry="7.13" fill="#2EA3B8"/>
+    <ellipse cx="0" cy="1.5" rx="3.15" ry="3.9" fill="#23407F"/>
+  </g>
+  <g transform="translate(120 53) rotate(360)">
+    <ellipse rx="8.63" ry="10.5" fill="#EBC55E"/>
+    <ellipse cx="0" cy="0.75" rx="5.63" ry="7.13" fill="#2EA3B8"/>
+    <ellipse cx="0" cy="1.5" rx="3.15" ry="3.9" fill="#23407F"/>
+  </g>
+  <g transform="translate(145.11 56.31) rotate(375)">
+    <ellipse rx="8.63" ry="10.5" fill="#EBC55E"/>
+    <ellipse cx="0" cy="0.75" rx="5.63" ry="7.13" fill="#2EA3B8"/>
+    <ellipse cx="0" cy="1.5" rx="3.15" ry="3.9" fill="#23407F"/>
+  </g>
+  <g transform="translate(168.5 66) rotate(390)">
+    <ellipse rx="8.63" ry="10.5" fill="#EBC55E"/>
+    <ellipse cx="0" cy="0.75" rx="5.63" ry="7.13" fill="#2EA3B8"/>
+    <ellipse cx="0" cy="1.5" rx="3.15" ry="3.9" fill="#23407F"/>
+  </g>
+  <g transform="translate(188.59 81.41) rotate(405)">
+    <ellipse rx="8.63" ry="10.5" fill="#EBC55E"/>
+    <ellipse cx="0" cy="0.75" rx="5.63" ry="7.13" fill="#2EA3B8"/>
+    <ellipse cx="0" cy="1.5" rx="3.15" ry="3.9" fill="#23407F"/>
+  </g>
+  <g transform="translate(204 101.5) rotate(420)">
+    <ellipse rx="8.63" ry="10.5" fill="#EBC55E"/>
+    <ellipse cx="0" cy="0.75" rx="5.63" ry="7.13" fill="#2EA3B8"/>
+    <ellipse cx="0" cy="1.5" rx="3.15" ry="3.9" fill="#23407F"/>
+  </g>
+  <g transform="translate(213.69 124.89) rotate(435)">
+    <ellipse rx="8.63" ry="10.5" fill="#EBC55E"/>
+    <ellipse cx="0" cy="0.75" rx="5.63" ry="7.13" fill="#2EA3B8"/>
+    <ellipse cx="0" cy="1.5" rx="3.15" ry="3.9" fill="#23407F"/>
+  </g>
+  <!-- feet (dangling) -->
+  <g fill="#7F6A50" stroke="#7F6A50" stroke-width="4" stroke-linejoin="round">
+    <ellipse rx="6.5" ry="10" transform="translate(104 222) rotate(8)"/>
+    <ellipse rx="6.5" ry="10" transform="translate(136 222) rotate(-8)"/>
+  </g>
+  <g fill="#C9B49A">
+    <ellipse rx="6.5" ry="10" transform="translate(104 222) rotate(8)"/>
+    <ellipse rx="6.5" ry="10" transform="translate(136 222) rotate(-8)"/>
+  </g>
+  <!-- head and body -->
+  <g fill="#234C86" stroke="#234C86" stroke-width="8" stroke-linejoin="round">
+    <ellipse cx="120" cy="164" rx="56" ry="52"/>
+    <circle cx="120" cy="96" r="52"/>
+  </g>
+  <g fill="#4F8EDB">
+    <ellipse cx="120" cy="164" rx="56" ry="52"/>
+    <circle cx="120" cy="96" r="52"/>
+  </g>
+  <!-- chest -->
+  <ellipse cx="120" cy="178" rx="34" ry="30" fill="#79AEEA"/>
+  <!-- wings (spread: ta-da!) -->
+  <g fill="#1F6B5C" stroke="#1F6B5C" stroke-width="6" stroke-linejoin="round">
+    <ellipse rx="15" ry="32" transform="translate(62 158) rotate(25)"/>
+    <ellipse rx="15" ry="32" transform="translate(178 158) rotate(-25)"/>
+  </g>
+  <g fill="#3FAE96">
+    <ellipse rx="15" ry="32" transform="translate(62 158) rotate(25)"/>
+    <ellipse rx="15" ry="32" transform="translate(178 158) rotate(-25)"/>
+  </g>
+  <!-- left eye, open lid (the engine draws the pupil) -->
+  <ellipse cx="100" cy="100" rx="15" ry="13" fill="#E6F0FF"/>
+  <path d="M84 95L85 95Q101 82 116 94L117 94L117 84L84 84Z" fill="#4F8EDB"/>
+  <path d="M85 95Q101 82 116 94" fill="none" stroke="#1F2E52" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M88.19 92.65L82.19 88.65M92.94 90.06L88.74 84.46" fill="none" stroke="#1F2E52" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- right eye, open lid (the engine draws the pupil) -->
+  <ellipse cx="140" cy="100" rx="15" ry="13" fill="#E6F0FF"/>
+  <path d="M156 95L155 95Q139 82 124 94L123 94L123 84L156 84Z" fill="#4F8EDB"/>
+  <path d="M155 95Q139 82 124 94" fill="none" stroke="#1F2E52" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M151.81 92.65L157.81 88.65M147.06 90.06L151.26 84.46" fill="none" stroke="#1F2E52" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- cheeks -->
+  <g fill="#F59AB8" opacity=".65">
+    <ellipse cx="87" cy="114" rx="7" ry="4.5"/>
+    <ellipse cx="153" cy="114" rx="7" ry="4.5"/>
+  </g>
+  <!-- open beak: lower half -->
+  <g fill="#A8834A" stroke="#A8834A" stroke-width="3" stroke-linejoin="round">
+    <path d="M114 127Q120 125 126 127Q123 133 120 134Q117 133 114 127Z"/>
+  </g>
+  <g fill="#F1D4A2">
+    <path d="M114 127Q120 125 126 127Q123 133 120 134Q117 133 114 127Z"/>
+  </g>
+  <!-- open beak: mouth -->
+  <g fill="#A8834A" stroke="#A8834A" stroke-width="2.5" stroke-linejoin="round">
+    <ellipse cx="120" cy="124" rx="7" ry="5"/>
+  </g>
+  <g fill="#5A2440">
+    <ellipse cx="120" cy="124" rx="7" ry="5"/>
+  </g>
+  <!-- open beak: upper half -->
+  <g fill="#A8834A" stroke="#A8834A" stroke-width="4" stroke-linejoin="round">
+    <path d="M112 111Q120 106 128 111Q125 119 120 122Q115 119 112 111Z"/>
+  </g>
+  <g fill="#F1D4A2">
+    <path d="M112 111Q120 106 128 111Q125 119 120 122Q115 119 112 111Z"/>
+  </g>
+  <!-- crest -->
+  <path d="M115 46L103 20M120 45L120 14M125 46L137 20" fill="none" stroke="#234C86" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- crest tips -->
+  <g fill="#234C86" stroke="#234C86" stroke-width="3" stroke-linejoin="round">
+    <ellipse rx="5" ry="7" transform="translate(101 16) rotate(-24)"/>
+    <ellipse cx="120" cy="10" rx="5" ry="7"/>
+    <ellipse rx="5" ry="7" transform="translate(139 16) rotate(24)"/>
+  </g>
+  <g fill="#33B39A">
+    <ellipse rx="5" ry="7" transform="translate(101 16) rotate(-24)"/>
+    <ellipse cx="120" cy="10" rx="5" ry="7"/>
+    <ellipse rx="5" ry="7" transform="translate(139 16) rotate(24)"/>
+  </g>
+  <g fill="#23407F">
+    <circle cx="101" cy="17" r="2"/>
+    <circle cx="120" cy="11" r="2"/>
+    <circle cx="139" cy="17" r="2"/>
+  </g>
+  <!-- jewelled sleep mask, pushed up on its forehead -->
+  <!-- mask -->
+  <g fill="#6E2C60" stroke="#6E2C60" stroke-width="5" stroke-linejoin="round">
+    <path d="M78 64Q78 50 98 50Q112 50 120 56Q128 50 142 50Q162 50 162 64Q162 78 142 78Q130 78 120 72Q110 78 98 78Q78 78 78 64Z"/>
+  </g>
+  <g fill="#B4579E">
+    <path d="M78 64Q78 50 98 50Q112 50 120 56Q128 50 142 50Q162 50 162 64Q162 78 142 78Q130 78 120 72Q110 78 98 78Q78 78 78 64Z"/>
+  </g>
+  <!-- gold trim -->
+  <path d="M78 64Q78 50 98 50Q112 50 120 56Q128 50 142 50Q162 50 162 64Q162 78 142 78Q130 78 120 72Q110 78 98 78Q78 78 78 64Z" fill="none" stroke="#F4C95D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- pink jewels -->
+  <g fill="#6E2C60" stroke="#6E2C60" stroke-width="1.6" stroke-linejoin="round">
+    <circle cx="98" cy="63" r="3.4"/>
+    <circle cx="142" cy="63" r="3.4"/>
+  </g>
+  <g fill="#FF86AC">
+    <circle cx="98" cy="63" r="3.4"/>
+    <circle cx="142" cy="63" r="3.4"/>
+  </g>
+  <!-- centre jewel -->
+  <g fill="#6E2C60" stroke="#6E2C60" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M120 58L124.5 64L120 70L115.5 64Z"/>
+  </g>
+  <g fill="#7FE3EA">
+    <path d="M120 58L124.5 64L120 70L115.5 64Z"/>
+  </g>
+  <!-- glints -->
+  <g fill="#FFFFFF">
+    <circle cx="96.8" cy="61.8" r="1"/>
+    <circle cx="140.8" cy="61.8" r="1"/>
+    <circle cx="119" cy="61.5" r="1"/>
+  </g>
+</svg>

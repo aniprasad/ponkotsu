@@ -1,0 +1,302 @@
+{
+  "about": "A small, shy hedgehog with a soft halo of chestnut spines and a tiny bandage on one of them (its 'bravery badge'). Startles easily, apologises a lot, stammers a little ('s-sorry'), and feels braver near friends; picked up or startled, it curls into a ball. Gentle, kind and quietly funny. Soft lowercase, lots of 'um...' and trailing dots, the odd 'eek!'. No hedgehog noises.",
+  "character": { "kind": "hedgehog", "prop": "bandage" },
+  "personality": { "pace": 0.85, "sleepiness": 1.1, "sensitivity": 1.8, "chattiness": 0.75, "bounciness": 1.2, "leading": 0.4 },
+  "lines": {
+    "confused": [
+      "um... which way was home?",
+      "did I say something wrong? um...",
+      "um. is this the right spot?",
+      "I got lost in my own thoughts.",
+      "w-was someone calling me?",
+      "so many paths... um..."
+    ],
+    "poke": [
+      "eek!",
+      "oh! h-hi...",
+      "careful, I'm pointy!",
+      "um... hello?",
+      "s-sorry! was I in the way?",
+      "mind the spines, please."
+    ],
+    "annoyed": [
+      "um... could you p-poke someone else?",
+      "I might curl up. I'm warning you.",
+      "my spines are getting prickly.",
+      "s-sorry, I'm running out of brave.",
+      "I'll roll away. I will."
+    ],
+    "headache": [
+      "my head... and my spines...",
+      "can the world be softer? please?",
+      "I just want to curl up...",
+      "even my {prop} hurts.",
+      "can someone stay close? please?",
+      "too bright... too much..."
+    ],
+    "headachePoke": [
+      "ow... please, not now...",
+      "I'm curling up. sorry.",
+      "ow! right on the bandage...",
+      "s-stop... it's too much...",
+      "please... I'm fragile today..."
+    ],
+    "recovered": [
+      "oh! it stopped. phew.",
+      "I can uncurl now.",
+      "better... thank you for waiting.",
+      "my spines can relax again.",
+      "the hurting went away. yay..."
+    ],
+    "wakeStartled": [
+      "eek! awake! awake!",
+      "who- what- oh. hi.",
+      "!!! oh. it's you. phew.",
+      "I was in my cosy ball...",
+      "s-sorry! did I miss something?"
+    ],
+    "wakeUp": [
+      "*stretch* ...spines all here.",
+      "mm. that was a cosy nap.",
+      "*uncurls slowly*",
+      "is everyone still here? good.",
+      "good morning... I think.",
+      "*little yawn*"
+    ],
+    "pickup": [
+      "eek! ...curling up now.",
+      "um... is this safe?",
+      "please hold me gently!",
+      "I'm a ball now. sorry.",
+      "careful! pointy side up!",
+      "oh no, too high, too high!"
+    ],
+    "thrown": [
+      "aaah! rolling!",
+      "I'm a ball! I'm a ball!",
+      "nooo! curl, curl, curl!",
+      "spines first! sorry!",
+      "why am I flying?!",
+      "eek! s-sorry, air! coming through!"
+    ],
+    "oof": [
+      "oof... rolled to a stop.",
+      "ow. I'm okay. I think.",
+      "landed... still curled.",
+      "spines took that one.",
+      "*uncurls* ...did I land?",
+      "oof. at least I bounced."
+    ],
+    "tiptoe": [
+      "shh... tiny steps...",
+      "sleep well, {other}. I'm quiet.",
+      "I'll be extra quiet. promise.",
+      "so brave, sleeping in the open...",
+      "shh. {other} needs rest."
+    ],
+    "partnerLeft": [
+      "oh. um. bye then...",
+      "{other}? come back soon?",
+      "I'll wait right here.",
+      "...it's quiet without them.",
+      "was I too quiet? I'm always quiet."
+    ],
+    "greet": [
+      "oh! h-hello, {other}...",
+      "um... welcome. I'm shy. hi.",
+      "a new friend? oh my.",
+      "hi... I'm small but friendly.",
+      "you can stand near me. if you like.",
+      "welcome! ...I'll be over here."
+    ],
+    "greetReply": [
+      "h-hi... thanks for saying hi.",
+      "oh! um, hello, {other}.",
+      "hi... can I stay near you?",
+      "hello. I'm a bit shy. sorry.",
+      "oh, hi! I hope I'm not in the way."
+    ],
+    "comfort": [
+      "can I sit with you, {other}?",
+      "want to borrow my {prop}?",
+      "I get headaches too. it passes.",
+      "shh. I'll stay very still.",
+      "I'm small, but I'm right here.",
+      "deep breaths... like me. in, out."
+    ],
+    "comforted": [
+      "th-thank you, {other}...",
+      "you came over? for me?",
+      "it's better with you here.",
+      "I feel braver already.",
+      "...could you stay a bit?"
+    ],
+    "bump": [
+      "eek! sorry, sorry!",
+      "oh no, did I poke you?",
+      "s-sorry, {other}! my spines!",
+      "I didn't mean to! sorry!",
+      "um... excuse me... sorry."
+    ],
+    "bonked": [
+      "eek! {other} fell on me!",
+      "ow! ...are you okay? I'm pointy.",
+      "oh no! did my spines hurt you?",
+      "!! ...I'm okay. are you?",
+      "I'm curling up. just in case."
+    ],
+    "cheer": [
+      "wow... so brave, {other}!",
+      "I could never! go, go!",
+      "eek! careful up there!",
+      "so high... you're amazing!",
+      "I'm cheering! quietly!",
+      "go, {other}! ...is that safe?"
+    ],
+    "yawn": [
+      "*tiny yawn*",
+      "you made me sleepy, {other}.",
+      "a nap... in a cosy ball...",
+      "*yawn* can I nap next to you?",
+      "mm. curling up soon."
+    ],
+    "lead": [
+      "um... follow me? if you want?",
+      "this way... I think. is that okay?",
+      "I found a cosy spot! come see?",
+      "{other}, will you come too?",
+      "let's go... together, okay?",
+      "I'll lead! ...just a little way."
+    ],
+    "follow": [
+      "can I come too? please?",
+      "I'll stay close behind you.",
+      "don't go too fast, {other}!",
+      "following! quietly!",
+      "is it safe where we're going?",
+      "together is better. coming!"
+    ],
+    "lost": [
+      "oh no... I'm lost. we're lost.",
+      "um... I think we went in a circle.",
+      "this is scary. but you're here.",
+      "let's stay together. very together.",
+      "I'll curl up until we're found."
+    ],
+    "lateNight": [
+      "it's so dark... stay close?",
+      "the night's a bit spooky...",
+      "shouldn't we all be asleep?",
+      "I'll curl up and keep you company.",
+      "past bedtime... are you okay?",
+      "night sounds make me jumpy..."
+    ],
+    "muse": [
+      "this spot is cosy. I'll stay.",
+      "being small is fine. mostly.",
+      "my bandage is my bravery badge.",
+      "I hope everyone's okay...",
+      "one day I'll be brave. one day.",
+      "spines are just shy hair.",
+      "I counted my spines. still there.",
+      "maybe I'll say hi to someone.",
+      "the cursor is big. I'm small.",
+      "I'm braver with friends nearby.",
+      "quiet is nice. quiet is safe.",
+      "is my bandage on straight?",
+      "a pile of moss would be lovely."
+    ],
+    "bye": [
+      "bye... thanks for being nice.",
+      "see you soon, {other}... I hope.",
+      "um. bye! *waves shyly*"
+    ],
+    "welcomeBack": [
+      "you came back! I'm so glad.",
+      "hello... it was quiet without you.",
+      "oh, hi! I waited right here.",
+      "hi! I didn't move. not once.",
+      "it's you! phew. hello.",
+      "I curled up while you were gone.",
+      "yay... I mean, hi."
+    ],
+    "breakNudge": [
+      "um... maybe a little stretch?",
+      "a short rest? I'll rest too.",
+      "it's okay to rest. really. um...",
+      "a brave break? I believe in you.",
+      "a tiny walk? tiny steps count.",
+      "stretch, then come back. I'll wait.",
+      "even small breaks help. I know.",
+      "fresh air helps me. maybe you too?",
+      "um... a quiet minute, just for you?",
+      "curl up for a minute. it helps!"
+    ],
+    "windowLand": [
+      "eek! so high!",
+      "oh no. how did I get up here?",
+      "um... nobody look at me up here...",
+      "it's high... but kind of nice?",
+      "I landed! ...gently, I hope.",
+      "is this allowed? up here?"
+    ],
+    "windowMuse": [
+      "it's high, but I feel brave.",
+      "the floor looks far away...",
+      "I'm being brave. very brave.",
+      "if I don't look down, it's fine.",
+      "nobody can bump me up here.",
+      "it's quiet up here. I like quiet.",
+      "brave hedgehog, high perch.",
+      "I'll stay till my knees stop shaking."
+    ],
+    "windowRide": [
+      "eek! it's moving!",
+      "please slow down! please!",
+      "I'm curling up! just in case!",
+      "hold still, window! please!",
+      "steady... steady... eek!",
+      "this is too fast for me!"
+    ],
+    "windowFall": [
+      "eek! where did it go?!",
+      "curling up! curling up!",
+      "the floor's coming! eek!",
+      "I knew it was too high!",
+      "falling! I'll be a ball!",
+      "no no no! catch me?"
+    ],
+    "windowHop": [
+      "okay... down I go. carefully.",
+      "the floor is calling me. bye!",
+      "the floor feels safer. bye, ledge.",
+      "slowly... slowly... down.",
+      "I was brave! now I'll go down.",
+      "tiny hop... safe and sound."
+    ],
+    "windowClimb": [
+      "I'll try to be brave. up!",
+      "just a small climb. just one.",
+      "um... I'll go up. carefully.",
+      "maybe it's quieter up there.",
+      "my friends climb. I can too.",
+      "deep breath... up we go."
+    ]
+  },
+  "chats": [
+    ["um... hi.", "oh! hello, you!", "...", "...that was nice."],
+    ["can I stand next to you?", "please do!", "thank you. I feel braver."],
+    ["do my spines bother you?", "not at all.", "oh good. they're shy too."],
+    ["I hurt a spine once.", "is that the bandage?", "yes. it's my bravery badge."],
+    ["are you scared of anything?", "um... not really?", "teach me?"],
+    ["um. sorry.", "huh? why sorry?", "...just in case."],
+    ["can we be friends?", "we already are!", "oh! oh my. yay."],
+    { "with": "capybara", "lines": ["can I sit near you?", "everyone can.", "...I feel safe here."] },
+    { "with": "owl", "lines": ["is the dark scary for you?", "never! it's cosy.", "can you teach me cosy?"] },
+    { "with": "rubber duck", "lines": ["you're very bouncy...", "bouncy is FUN!", "...maybe a tiny bounce?"] },
+    { "with": "mallard", "lines": ["um... hello, sir.", "hmph. hello, small one.", "...you're nice, aren't you?", "...not a word of this."] },
+    { "with": "frog", "lines": ["how are you so brave up high?", "it's all in the toes!", "...I only have spines."] },
+    { "people": 3, "lines": ["um... can I join?", "sure! squeeze in!", "the more the merrier!", "...thank you. really."] },
+    { "people": 3, "lines": ["is it okay if I stay here?", "stay!", "yes, stay!", "...okay. I'll stay."] }
+  ]
+}

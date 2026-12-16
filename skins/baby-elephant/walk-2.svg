@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <!-- Ponkotsu - Baby Elephant skin - walk-2: right legs stepping, pupils drawn by the engine -->
+  <!-- back legs -->
+  <g fill="#5F5550" stroke="#5F5550" stroke-width="7" stroke-linejoin="round">
+    <rect x="50" y="188.5" width="26" height="36" rx="13"/>
+    <rect x="164" y="183.5" width="26" height="36" rx="13"/>
+  </g>
+  <g fill="#A69D96">
+    <rect x="50" y="188.5" width="26" height="36" rx="13"/>
+    <rect x="164" y="183.5" width="26" height="36" rx="13"/>
+  </g>
+  <!-- back legs: toenails -->
+  <g fill="#8E827A" stroke="#8E827A" stroke-width="1.5" stroke-linejoin="round">
+    <ellipse cx="58" cy="222" rx="3.6" ry="2.6"/>
+    <ellipse cx="68" cy="222" rx="3.6" ry="2.6"/>
+    <ellipse cx="172" cy="217" rx="3.6" ry="2.6"/>
+    <ellipse cx="182" cy="217" rx="3.6" ry="2.6"/>
+  </g>
+  <g fill="#F7EEE2">
+    <ellipse cx="58" cy="222" rx="3.6" ry="2.6"/>
+    <ellipse cx="68" cy="222" rx="3.6" ry="2.6"/>
+    <ellipse cx="172" cy="217" rx="3.6" ry="2.6"/>
+    <ellipse cx="182" cy="217" rx="3.6" ry="2.6"/>
+  </g>
+  <!-- body -->
+  <g fill="#5F5550" stroke="#5F5550" stroke-width="8" stroke-linejoin="round">
+    <ellipse cx="120" cy="160" rx="76" ry="46" transform="rotate(-3 120 160)"/>
+  </g>
+  <g fill="#B8AFA8">
+    <ellipse cx="120" cy="160" rx="76" ry="46" transform="rotate(-3 120 160)"/>
+  </g>
+  <!-- front legs -->
+  <g fill="#5F5550" stroke="#5F5550" stroke-width="7" stroke-linejoin="round">
+    <rect x="88" y="186.5" width="28" height="38" rx="14"/>
+    <rect x="124" y="178.5" width="28" height="38" rx="14" transform="rotate(-3 138 178.5)"/>
+  </g>
+  <g fill="#A69D96">
+    <rect x="88" y="186.5" width="28" height="38" rx="14"/>
+    <rect x="124" y="178.5" width="28" height="38" rx="14" transform="rotate(-3 138 178.5)"/>
+  </g>
+  <!-- front legs: toenails -->
+  <g fill="#8E827A" stroke="#8E827A" stroke-width="1.5" stroke-linejoin="round">
+    <ellipse cx="95" cy="222" rx="3.6" ry="2.6"/>
+    <ellipse cx="102" cy="222" rx="3.6" ry="2.6"/>
+    <ellipse cx="109" cy="222" rx="3.6" ry="2.6"/>
+    <ellipse cx="131" cy="214" rx="3.6" ry="2.6" transform="rotate(-3 138 178.5)"/>
+    <ellipse cx="138" cy="214" rx="3.6" ry="2.6" transform="rotate(-3 138 178.5)"/>
+    <ellipse cx="145" cy="214" rx="3.6" ry="2.6" transform="rotate(-3 138 178.5)"/>
+  </g>
+  <g fill="#F7EEE2">
+    <ellipse cx="95" cy="222" rx="3.6" ry="2.6"/>
+    <ellipse cx="102" cy="222" rx="3.6" ry="2.6"/>
+    <ellipse cx="109" cy="222" rx="3.6" ry="2.6"/>
+    <ellipse cx="131" cy="214" rx="3.6" ry="2.6" transform="rotate(-3 138 178.5)"/>
+    <ellipse cx="138" cy="214" rx="3.6" ry="2.6" transform="rotate(-3 138 178.5)"/>
+    <ellipse cx="145" cy="214" rx="3.6" ry="2.6" transform="rotate(-3 138 178.5)"/>
+  </g>
+  <!-- ears -->
+  <g fill="#5F5550" stroke="#5F5550" stroke-width="7" stroke-linejoin="round">
+    <ellipse rx="30" ry="36" transform="translate(64 104) rotate(-12)"/>
+    <ellipse rx="30" ry="36" transform="translate(176 104) rotate(17)"/>
+  </g>
+  <g fill="#B8AFA8">
+    <ellipse rx="30" ry="36" transform="translate(64 104) rotate(-12)"/>
+    <ellipse rx="30" ry="36" transform="translate(176 104) rotate(17)"/>
+  </g>
+  <!-- inside the ears -->
+  <g fill="#F2D3BF">
+    <ellipse rx="19" ry="25" transform="translate(62 106) rotate(-12)"/>
+    <ellipse rx="19" ry="25" transform="translate(178 106) rotate(17)"/>
+  </g>
+  <!-- head -->
+  <g fill="#5F5550" stroke="#5F5550" stroke-width="8" stroke-linejoin="round">
+    <circle cx="120" cy="100" r="54"/>
+  </g>
+  <g fill="#B8AFA8">
+    <circle cx="120" cy="100" r="54"/>
+  </g>
+  <!-- blush -->
+  <g fill="#F4A39B" opacity=".55">
+    <ellipse cx="84" cy="116" rx="9" ry="5.5"/>
+    <ellipse cx="156" cy="116" rx="9" ry="5.5"/>
+  </g>
+  <!-- brows -->
+  <path d="M84 82Q94 78 104 82M136 82Q146 78 156 82" fill="none" stroke="#5F5550" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>
+  <!-- trunk -->
+  <g fill="#5F5550" stroke="#5F5550" stroke-width="6" stroke-linejoin="round">
+    <path d="M107.02 112.68L107.28 115.41L107.5 118.08L107.68 120.69L107.82 123.25L107.93 125.75L108.01 128.21L108.08 130.61L108.12 132.97L108.15 135.28L108.18 137.56L108.21 139.8L108.24 142L108.28 144.18L108.34 146.32L108.42 148.45L108.54 150.54L108.69 152.63L108.89 154.69L109.15 156.74L109.47 158.78L109.87 160.81L110.36 162.83L110.94 164.83L111.64 166.82A9.5 9.5 0 0 0 129.81 161.25L129.68 160.23L129.59 159.13L129.54 157.96L129.53 156.69L129.56 155.33L129.63 153.88L129.73 152.33L129.87 150.68L130.04 148.94L130.24 147.1L130.47 145.16L130.71 143.13L130.97 141.01L131.23 138.79L131.5 136.47L131.76 134.06L132.02 131.55L132.25 128.95L132.47 126.25L132.65 123.46L132.81 120.57L132.91 117.58L132.98 114.5L132.98 111.32A13 13 0 0 0 107.02 112.68Z"/>
+    <path d="M111.65 166.01L112.56 168.1L113.65 170.05L114.91 171.86L116.34 173.5L117.91 174.95L119.61 176.2L121.42 177.24L123.31 178.05L125.25 178.63L127.22 178.98L129.19 179.11L131.15 179.01L133.06 178.7L134.93 178.18L136.71 177.46L138.41 176.56L140 175.48L141.48 174.24L142.83 172.85L144.04 171.31L145.1 169.65L146 167.88L146.75 166L147.34 164.03A7 7 0 0 0 133.95 159.94L133.59 160.66L133.2 161.25L132.81 161.73L132.42 162.09L132.04 162.36L131.69 162.55L131.36 162.67L131.07 162.72L130.82 162.72L130.6 162.69L130.42 162.62L130.28 162.53L130.18 162.43L130.11 162.31L130.07 162.2L130.05 162.08L130.04 161.96L130.02 161.83L130.01 161.68L129.97 161.49L129.92 161.26L129.85 160.95L129.77 160.56L129.69 160.06A9.5 9.5 0 0 0 111.65 166.01Z"/>
+  </g>
+  <g fill="#B8AFA8">
+    <path d="M107.02 112.68L107.28 115.41L107.5 118.08L107.68 120.69L107.82 123.25L107.93 125.75L108.01 128.21L108.08 130.61L108.12 132.97L108.15 135.28L108.18 137.56L108.21 139.8L108.24 142L108.28 144.18L108.34 146.32L108.42 148.45L108.54 150.54L108.69 152.63L108.89 154.69L109.15 156.74L109.47 158.78L109.87 160.81L110.36 162.83L110.94 164.83L111.64 166.82A9.5 9.5 0 0 0 129.81 161.25L129.68 160.23L129.59 159.13L129.54 157.96L129.53 156.69L129.56 155.33L129.63 153.88L129.73 152.33L129.87 150.68L130.04 148.94L130.24 147.1L130.47 145.16L130.71 143.13L130.97 141.01L131.23 138.79L131.5 136.47L131.76 134.06L132.02 131.55L132.25 128.95L132.47 126.25L132.65 123.46L132.81 120.57L132.91 117.58L132.98 114.5L132.98 111.32A13 13 0 0 0 107.02 112.68Z"/>
+    <path d="M111.65 166.01L112.56 168.1L113.65 170.05L114.91 171.86L116.34 173.5L117.91 174.95L119.61 176.2L121.42 177.24L123.31 178.05L125.25 178.63L127.22 178.98L129.19 179.11L131.15 179.01L133.06 178.7L134.93 178.18L136.71 177.46L138.41 176.56L140 175.48L141.48 174.24L142.83 172.85L144.04 171.31L145.1 169.65L146 167.88L146.75 166L147.34 164.03A7 7 0 0 0 133.95 159.94L133.59 160.66L133.2 161.25L132.81 161.73L132.42 162.09L132.04 162.36L131.69 162.55L131.36 162.67L131.07 162.72L130.82 162.72L130.6 162.69L130.42 162.62L130.28 162.53L130.18 162.43L130.11 162.31L130.07 162.2L130.05 162.08L130.04 161.96L130.02 161.83L130.01 161.68L129.97 161.49L129.92 161.26L129.85 160.95L129.77 160.56L129.69 160.06A9.5 9.5 0 0 0 111.65 166.01Z"/>
+  </g>
+  <!-- pink freckles -->
+  <g fill="#E5AE9C">
+    <circle cx="110.63" cy="123.79" r="2"/>
+    <circle cx="124.85" cy="128.1" r="1.7"/>
+    <circle cx="117" cy="132.03" r="1.5"/>
+    <circle cx="128.33" cy="118.85" r="1.4"/>
+  </g>
+  <!-- creases -->
+  <path d="M109.32 135.07Q116.33 138.17 123.35 135.77M109.4 144.66Q116.04 147.69 122.68 145.23M109.71 152.2Q116.04 154.89 122.37 152.08" fill="none" stroke="#5F5550" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/>
+  <!-- the tip -->
+  <ellipse rx="5.04" ry="2.66" fill="#7D706A" transform="translate(141.37 159.6) rotate(16.98)"/>
+</svg>

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <!-- Ponkotsu - Night Owl skin - held: wide awake, holding its cap on, toes dangling, pupils drawn by the engine -->
+  <!-- toes (dangling) -->
+  <g fill="#B07418" stroke="#B07418" stroke-width="4" stroke-linejoin="round">
+    <ellipse cx="107" cy="226" rx="4.2" ry="6.5"/>
+    <ellipse cx="99" cy="228" rx="4.6" ry="7"/>
+    <ellipse cx="91" cy="226" rx="4.2" ry="6.5"/>
+    <ellipse cx="133" cy="226" rx="4.2" ry="6.5"/>
+    <ellipse cx="141" cy="228" rx="4.6" ry="7"/>
+    <ellipse cx="149" cy="226" rx="4.2" ry="6.5"/>
+  </g>
+  <g fill="#F4B54A">
+    <ellipse cx="107" cy="226" rx="4.2" ry="6.5"/>
+    <ellipse cx="99" cy="228" rx="4.6" ry="7"/>
+    <ellipse cx="91" cy="226" rx="4.2" ry="6.5"/>
+    <ellipse cx="133" cy="226" rx="4.2" ry="6.5"/>
+    <ellipse cx="141" cy="228" rx="4.6" ry="7"/>
+    <ellipse cx="149" cy="226" rx="4.2" ry="6.5"/>
+  </g>
+  <!-- body, head and bed-head tufts -->
+  <g fill="#3A3572" stroke="#3A3572" stroke-width="8" stroke-linejoin="round">
+    <ellipse cx="120" cy="168" rx="56" ry="54"/>
+    <path d="M72 78Q54 74 46 60Q62 60 76 68Z"/><path d="M168 78Q186 74 194 60Q178 60 164 68Z"/><circle cx="120" cy="98" r="58"/>
+  </g>
+  <g fill="#7C78C4">
+    <ellipse cx="120" cy="168" rx="56" ry="54"/>
+    <path d="M72 78Q54 74 46 60Q62 60 76 68Z"/><path d="M168 78Q186 74 194 60Q178 60 164 68Z"/><circle cx="120" cy="98" r="58"/>
+  </g>
+  <!-- belly -->
+  <ellipse cx="120" cy="182" rx="37" ry="34" fill="#D9D3F2"/>
+  <!-- chevron speckles -->
+  <path d="M102 166L106 170L110 166M130 166L134 170L138 166M116 180L120 184L124 180M96 194L100 198L104 194M136 194L140 198L144 194M116 206L120 210L124 206" fill="none" stroke="#8E88CF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- heart-shaped face -->
+  <g fill="#3A3572" stroke="#3A3572" stroke-width="3" stroke-linejoin="round">
+    <path d="M120 80C108 60 64 64 64 100C64 128 98 136 120 142C142 136 176 128 176 100C176 64 132 60 120 80Z"/>
+  </g>
+  <g fill="#EEE6F7">
+    <path d="M120 80C108 60 64 64 64 100C64 128 98 136 120 142C142 136 176 128 176 100C176 64 132 60 120 80Z"/>
+  </g>
+  <!-- blush -->
+  <g fill="#F59AB0" opacity=".6">
+    <ellipse cx="80" cy="120" rx="8" ry="5"/>
+    <ellipse cx="160" cy="120" rx="8" ry="5"/>
+  </g>
+  <!-- eyes wide open (the engine draws the pupils) -->
+  <g fill="#3A3572" stroke="#3A3572" stroke-width="2.4" stroke-linejoin="round">
+    <circle cx="94" cy="102" r="12.5"/>
+    <circle cx="146" cy="102" r="12.5"/>
+  </g>
+  <g fill="#FFFFFF">
+    <circle cx="94" cy="102" r="12.5"/>
+    <circle cx="146" cy="102" r="12.5"/>
+  </g>
+  <!-- beak open in surprise -->
+  <g fill="#B07418" stroke="#B07418" stroke-width="3" stroke-linejoin="round">
+    <ellipse cx="120" cy="125" rx="6" ry="7"/>
+  </g>
+  <g fill="#6B2E3E">
+    <ellipse cx="120" cy="125" rx="6" ry="7"/>
+  </g>
+  <!-- beak -->
+  <g fill="#B07418" stroke="#B07418" stroke-width="4" stroke-linejoin="round">
+    <path d="M111 110Q120 105 129 110Q125 117 120 120Q115 117 111 110Z"/>
+  </g>
+  <g fill="#F4B54A">
+    <path d="M111 110Q120 105 129 110Q125 117 120 120Q115 117 111 110Z"/>
+  </g>
+  <!-- nightcap (held on tight) -->
+  <g transform="translate(0 3)">
+    <!-- cap -->
+    <g fill="#B0607E" stroke="#B0607E" stroke-width="6" stroke-linejoin="round">
+      <path d="M70 62C72 30 104 14 134 16C164 18 190 34 200 58C186 46 170 46 168 58Q120 38 70 62Z"/>
+    </g>
+    <g fill="#F3B9CC">
+      <path d="M70 62C72 30 104 14 134 16C164 18 190 34 200 58C186 46 170 46 168 58Q120 38 70 62Z"/>
+    </g>
+    <!-- polka dots -->
+    <g fill="#FFF2F6">
+      <circle cx="98" cy="40" r="3.2"/>
+      <circle cx="124" cy="28" r="3.2"/>
+      <circle cx="152" cy="30" r="3.2"/>
+      <circle cx="176" cy="42" r="3"/>
+    </g>
+    <!-- band -->
+    <g fill="#B0607E" stroke="#B0607E" stroke-width="5" stroke-linejoin="round">
+      <path d="M62 78Q120 52 178 78L174 62Q120 38 66 62Z"/>
+    </g>
+    <g fill="#FFF2F6">
+      <path d="M62 78Q120 52 178 78L174 62Q120 38 66 62Z"/>
+    </g>
+    <!-- pompom -->
+    <g fill="#B0607E" stroke="#B0607E" stroke-width="5" stroke-linejoin="round">
+      <circle cx="202" cy="62" r="11"/>
+    </g>
+    <g fill="#FFF2F6">
+      <circle cx="202" cy="62" r="11"/>
+    </g>
+  </g>
+  <!-- wings holding the cap on -->
+  <g fill="#3A3572" stroke="#3A3572" stroke-width="6" stroke-linejoin="round">
+    <ellipse rx="14" ry="32" transform="translate(60 100) rotate(12)"/>
+    <ellipse rx="14" ry="32" transform="translate(180 100) rotate(-12)"/>
+  </g>
+  <g fill="#615CAA">
+    <ellipse rx="14" ry="32" transform="translate(60 100) rotate(12)"/>
+    <ellipse rx="14" ry="32" transform="translate(180 100) rotate(-12)"/>
+  </g>
+</svg>

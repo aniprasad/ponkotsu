@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <!-- Ponkotsu - Tree Frog skin - headache-3: eyes squeezed shut, pressing its head, leaf tipped right -->
+  <!-- hind feet -->
+  <g fill="#3F7A2C" stroke="#3F7A2C" stroke-width="6" stroke-linejoin="round">
+    <ellipse rx="17" ry="6.5" transform="translate(54 218.5)"/>
+    <ellipse rx="17" ry="6.5" transform="translate(186 218.5)"/>
+  </g>
+  <g fill="#86C95A">
+    <ellipse rx="17" ry="6.5" transform="translate(54 218.5)"/>
+    <ellipse rx="17" ry="6.5" transform="translate(186 218.5)"/>
+  </g>
+  <!-- hind feet: toe pads -->
+  <g fill="#C46A1E" stroke="#C46A1E" stroke-width="2.5" stroke-linejoin="round">
+    <circle cx="-13" cy="-1" r="4.2" transform="translate(54 218.5)"/>
+    <circle cx="-7" cy="3" r="4.2" transform="translate(54 218.5)"/>
+    <circle cx="2" cy="4" r="4.2" transform="translate(54 218.5)"/>
+    <circle cx="13" cy="-1" r="4.2" transform="translate(186 218.5)"/>
+    <circle cx="7" cy="3" r="4.2" transform="translate(186 218.5)"/>
+    <circle cx="-2" cy="4" r="4.2" transform="translate(186 218.5)"/>
+  </g>
+  <g fill="#FFB36B">
+    <circle cx="-13" cy="-1" r="4.2" transform="translate(54 218.5)"/>
+    <circle cx="-7" cy="3" r="4.2" transform="translate(54 218.5)"/>
+    <circle cx="2" cy="4" r="4.2" transform="translate(54 218.5)"/>
+    <circle cx="13" cy="-1" r="4.2" transform="translate(186 218.5)"/>
+    <circle cx="7" cy="3" r="4.2" transform="translate(186 218.5)"/>
+    <circle cx="-2" cy="4" r="4.2" transform="translate(186 218.5)"/>
+  </g>
+  <!-- body, haunches, head and eye domes -->
+  <g fill="#3F7A2C" stroke="#3F7A2C" stroke-width="8" stroke-linejoin="round">
+    <ellipse cx="120" cy="172" rx="54" ry="44"/><ellipse rx="24" ry="20" transform="translate(68 194) rotate(-25)"/><ellipse rx="24" ry="20" transform="translate(172 194) rotate(25)"/>
+    <ellipse cx="120" cy="112" rx="68" ry="48"/><circle cx="82" cy="74" r="22"/><circle cx="158" cy="74" r="22"/>
+  </g>
+  <g fill="#86C95A">
+    <ellipse cx="120" cy="172" rx="54" ry="44"/><ellipse rx="24" ry="20" transform="translate(68 194) rotate(-25)"/><ellipse rx="24" ry="20" transform="translate(172 194) rotate(25)"/>
+    <ellipse cx="120" cy="112" rx="68" ry="48"/><circle cx="82" cy="74" r="22"/><circle cx="158" cy="74" r="22"/>
+  </g>
+  <!-- tummy -->
+  <ellipse cx="120" cy="180" rx="36" ry="30" fill="#F4EDB8"/>
+  <!-- freckles (body) -->
+  <g fill="#6AAE45">
+    <circle cx="78" cy="160" r="2.5"/>
+    <circle cx="164" cy="164" r="2.2"/>
+    <circle cx="60" cy="190" r="2.5"/>
+    <circle cx="181" cy="192" r="2.2"/>
+  </g>
+  <!-- freckles (head) -->
+  <g fill="#6AAE45">
+    <circle cx="104" cy="70" r="2.5"/>
+    <circle cx="136" cy="68" r="2"/>
+    <circle cx="120" cy="77" r="1.8"/>
+  </g>
+  <!-- nostrils -->
+  <g fill="#3F7A2C">
+    <circle cx="112" cy="104" r="1.8"/>
+    <circle cx="128" cy="104" r="1.8"/>
+  </g>
+  <!-- blush -->
+  <g fill="#FF9C86" opacity=".6">
+    <ellipse cx="68" cy="128" rx="10" ry="6"/>
+    <ellipse cx="172" cy="128" rx="10" ry="6"/>
+  </g>
+  <!-- eyes squeezed shut -->
+  <path d="M76.5 66L91.5 74L76.5 82M163.5 66L148.5 74L163.5 82" fill="none" stroke="#2C4A1E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- wincing mouth -->
+  <g fill="#2C4A1E" stroke="#2C4A1E" stroke-width="3" stroke-linejoin="round">
+    <ellipse cx="120" cy="132" rx="11" ry="7"/>
+  </g>
+  <g fill="#8A3A2E">
+    <ellipse cx="120" cy="132" rx="11" ry="7"/>
+  </g>
+  <!-- front legs pressing the sides of its head -->
+  <g fill="#3F7A2C" stroke="#3F7A2C" stroke-width="6" stroke-linejoin="round">
+    <path d="M77.84 156.19L75.91 155.62L74.22 154.9L72.74 154.05L71.41 153.07L70.22 151.97L69.13 150.71L68.14 149.29L67.24 147.7L66.44 145.94L65.74 144.01L65.15 141.92L64.68 139.67L64.33 137.3L64.11 134.8L64.03 132.21L64.07 129.55L64.25 126.82L64.55 124.05L64.98 121.26L65.53 118.47L66.19 115.7L66.97 112.97L67.85 110.29L68.83 107.69A10.5 10.5 0 0 0 49.17 100.31L48.01 103.79L47 107.33L46.13 110.91L45.41 114.54L44.84 118.19L44.42 121.86L44.16 125.53L44.08 129.2L44.16 132.84L44.43 136.47L44.9 140.05L45.57 143.58L46.46 147.04L47.59 150.43L48.96 153.72L50.61 156.89L52.54 159.91L54.77 162.76L57.31 165.39L60.15 167.75L63.28 169.81L66.68 171.52L70.32 172.86L74.16 173.81A9 9 0 0 0 77.84 156.19Z"/>
+    <path d="M165.84 173.81L169.68 172.86L173.32 171.52L176.72 169.81L179.85 167.75L182.69 165.39L185.23 162.76L187.46 159.91L189.39 156.89L191.04 153.72L192.41 150.43L193.54 147.04L194.43 143.58L195.1 140.05L195.57 136.47L195.84 132.84L195.92 129.2L195.84 125.53L195.58 121.86L195.16 118.19L194.59 114.54L193.87 110.91L193 107.33L191.99 103.79L190.83 100.31A10.5 10.5 0 0 0 171.17 107.69L172.15 110.29L173.03 112.97L173.81 115.7L174.47 118.47L175.02 121.26L175.45 124.05L175.75 126.82L175.93 129.55L175.97 132.21L175.89 134.8L175.67 137.3L175.32 139.67L174.85 141.92L174.26 144.01L173.56 145.94L172.76 147.7L171.86 149.29L170.87 150.71L169.78 151.97L168.59 153.07L167.26 154.05L165.78 154.9L164.09 155.62L162.16 156.19A9 9 0 0 0 165.84 173.81Z"/>
+  </g>
+  <g fill="#86C95A">
+    <path d="M77.84 156.19L75.91 155.62L74.22 154.9L72.74 154.05L71.41 153.07L70.22 151.97L69.13 150.71L68.14 149.29L67.24 147.7L66.44 145.94L65.74 144.01L65.15 141.92L64.68 139.67L64.33 137.3L64.11 134.8L64.03 132.21L64.07 129.55L64.25 126.82L64.55 124.05L64.98 121.26L65.53 118.47L66.19 115.7L66.97 112.97L67.85 110.29L68.83 107.69A10.5 10.5 0 0 0 49.17 100.31L48.01 103.79L47 107.33L46.13 110.91L45.41 114.54L44.84 118.19L44.42 121.86L44.16 125.53L44.08 129.2L44.16 132.84L44.43 136.47L44.9 140.05L45.57 143.58L46.46 147.04L47.59 150.43L48.96 153.72L50.61 156.89L52.54 159.91L54.77 162.76L57.31 165.39L60.15 167.75L63.28 169.81L66.68 171.52L70.32 172.86L74.16 173.81A9 9 0 0 0 77.84 156.19Z"/>
+    <path d="M165.84 173.81L169.68 172.86L173.32 171.52L176.72 169.81L179.85 167.75L182.69 165.39L185.23 162.76L187.46 159.91L189.39 156.89L191.04 153.72L192.41 150.43L193.54 147.04L194.43 143.58L195.1 140.05L195.57 136.47L195.84 132.84L195.92 129.2L195.84 125.53L195.58 121.86L195.16 118.19L194.59 114.54L193.87 110.91L193 107.33L191.99 103.79L190.83 100.31A10.5 10.5 0 0 0 171.17 107.69L172.15 110.29L173.03 112.97L173.81 115.7L174.47 118.47L175.02 121.26L175.45 124.05L175.75 126.82L175.93 129.55L175.97 132.21L175.89 134.8L175.67 137.3L175.32 139.67L174.85 141.92L174.26 144.01L173.56 145.94L172.76 147.7L171.86 149.29L170.87 150.71L169.78 151.97L168.59 153.07L167.26 154.05L165.78 154.9L164.09 155.62L162.16 156.19A9 9 0 0 0 165.84 173.81Z"/>
+  </g>
+  <!-- front legs pressing the sides of its head: toe pads -->
+  <g fill="#C46A1E" stroke="#C46A1E" stroke-width="2.5" stroke-linejoin="round">
+    <circle cx="55.67" cy="94.57" r="4.6"/>
+    <circle cx="62.51" cy="94.64" r="4.6"/>
+    <circle cx="67.71" cy="99.08" r="4.6"/>
+    <circle cx="172.29" cy="99.08" r="4.6"/>
+    <circle cx="177.49" cy="94.64" r="4.6"/>
+    <circle cx="184.33" cy="94.57" r="4.6"/>
+  </g>
+  <g fill="#FFB36B">
+    <circle cx="55.67" cy="94.57" r="4.6"/>
+    <circle cx="62.51" cy="94.64" r="4.6"/>
+    <circle cx="67.71" cy="99.08" r="4.6"/>
+    <circle cx="172.29" cy="99.08" r="4.6"/>
+    <circle cx="177.49" cy="94.64" r="4.6"/>
+    <circle cx="184.33" cy="94.57" r="4.6"/>
+  </g>
+  <!-- wet leaf (tipped right) -->
+  <g transform="translate(125 57) rotate(12)">
+    <!-- stem -->
+    <path d="M30 0Q38 -4 42 -12" fill="none" stroke="#23735A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- leaf -->
+    <g fill="#23735A" stroke="#23735A" stroke-width="4" stroke-linejoin="round">
+      <path d="M-30 0C-20 -13 16 -15 30 0C16 12 -20 12 -30 0Z"/>
+    </g>
+    <g fill="#4DB38F">
+      <path d="M-30 0C-20 -13 16 -15 30 0C16 12 -20 12 -30 0Z"/>
+    </g>
+    <!-- veins -->
+    <path d="M-27 0Q0 -2 27 0" fill="none" stroke="#2F8A68" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-14 -1L-8 -8M-14 0L-8 7M0 -1L6 -9M0 0L6 8M13 -1L18 -6M13 0L18 5" fill="none" stroke="#2F8A68" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
+    <!-- a bead of dew -->
+    <g fill="#3A8DC4" stroke="#3A8DC4" stroke-width="3" stroke-linejoin="round">
+      <path d="M-9 -7.9C-7.83 -6.08 -6.4 -4.52 -6.4 -3.48A2.6 2.6 0 0 1 -11.6 -3.48C-11.6 -4.52 -10.17 -6.08 -9 -7.9Z"/>
+    </g>
+    <g fill="#A9DDF7">
+      <path d="M-9 -7.9C-7.83 -6.08 -6.4 -4.52 -6.4 -3.48A2.6 2.6 0 0 1 -11.6 -3.48C-11.6 -4.52 -10.17 -6.08 -9 -7.9Z"/>
+    </g>
+    <g fill="#FFFFFF" opacity=".9">
+      <ellipse rx="0.52" ry="0.94" transform="translate(-9.99 -4.13) rotate(20)"/>
+    </g>
+  </g>
+  <!-- drips from the leaf -->
+  <g fill="#3A8DC4" stroke="#3A8DC4" stroke-width="3" stroke-linejoin="round">
+    <path d="M120 79.5C121.35 81.6 123 83.4 123 84.6A3 3 0 0 1 117 84.6C117 83.4 118.65 81.6 120 79.5Z"/>
+    <path d="M131 72.4C132.08 74.08 133.4 75.52 133.4 76.48A2.4 2.4 0 0 1 128.6 76.48C128.6 75.52 129.92 74.08 131 72.4Z"/>
+  </g>
+  <g fill="#A9DDF7">
+    <path d="M120 79.5C121.35 81.6 123 83.4 123 84.6A3 3 0 0 1 117 84.6C117 83.4 118.65 81.6 120 79.5Z"/>
+    <path d="M131 72.4C132.08 74.08 133.4 75.52 133.4 76.48A2.4 2.4 0 0 1 128.6 76.48C128.6 75.52 129.92 74.08 131 72.4Z"/>
+  </g>
+  <g fill="#FFFFFF" opacity=".9">
+    <ellipse rx="0.6" ry="1.08" transform="translate(118.86 83.85) rotate(20)"/>
+    <ellipse rx="0.48" ry="0.86" transform="translate(130.09 75.88) rotate(20)"/>
+  </g>
+</svg>

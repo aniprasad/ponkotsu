@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <!-- Ponkotsu - Peacock skin - sleep: beauty sleep, sitting, mask over its eyes -->
+  <!-- tail, folded into a train (resting on the floor) -->
+  <g fill="#25704D" stroke="#25704D" stroke-width="6" stroke-linejoin="round">
+    <path d="M140 190C176 186 214 198 226 212C232 222 222 225 204 225L146 222Z"/>
+  </g>
+  <g fill="#5DBB86">
+    <path d="M140 190C176 186 214 198 226 212C232 222 222 225 204 225L146 222Z"/>
+  </g>
+  <!-- feather lines -->
+  <path d="M154 200Q190 204 216 216M150 212Q176 216 196 222" fill="none" stroke="#25704D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/>
+  <!-- eye spots -->
+  <g transform="translate(208 210) rotate(-60)">
+    <ellipse rx="6.9" ry="8.4" fill="#EBC55E"/>
+    <ellipse cx="0" cy="0.6" rx="4.5" ry="5.7" fill="#2EA3B8"/>
+    <ellipse cx="0" cy="1.2" rx="2.52" ry="3.12" fill="#23407F"/>
+  </g>
+  <g transform="translate(186 216) rotate(-75)">
+    <ellipse rx="5.75" ry="7" fill="#EBC55E"/>
+    <ellipse cx="0" cy="0.5" rx="3.75" ry="4.75" fill="#2EA3B8"/>
+    <ellipse cx="0" cy="1" rx="2.1" ry="2.6" fill="#23407F"/>
+  </g>
+  <!-- head and body -->
+  <g fill="#234C86" stroke="#234C86" stroke-width="8" stroke-linejoin="round">
+    <ellipse cx="120" cy="182" rx="60" ry="42"/>
+    <g transform="translate(0 14) rotate(5 120 190)"><circle cx="120" cy="96" r="52"/></g>
+  </g>
+  <g fill="#4F8EDB">
+    <ellipse cx="120" cy="182" rx="60" ry="42"/>
+    <g transform="translate(0 14) rotate(5 120 190)"><circle cx="120" cy="96" r="52"/></g>
+  </g>
+  <!-- chest -->
+  <ellipse cx="120" cy="192" rx="38" ry="26" fill="#79AEEA"/>
+  <!-- folded wings -->
+  <g fill="#1F6B5C" stroke="#1F6B5C" stroke-width="6" stroke-linejoin="round">
+    <ellipse rx="15" ry="28" transform="translate(66 186) rotate(-14)"/>
+    <ellipse rx="15" ry="28" transform="translate(174 186) rotate(14)"/>
+  </g>
+  <g fill="#3FAE96">
+    <ellipse rx="15" ry="28" transform="translate(66 186) rotate(-14)"/>
+    <ellipse rx="15" ry="28" transform="translate(174 186) rotate(14)"/>
+  </g>
+  <g transform="translate(0 14) rotate(5 120 190)">
+    <!-- cheeks -->
+    <g fill="#F59AB8" opacity=".65">
+      <ellipse cx="87" cy="114" rx="7" ry="4.5"/>
+      <ellipse cx="153" cy="114" rx="7" ry="4.5"/>
+    </g>
+    <!-- beak -->
+    <g fill="#A8834A" stroke="#A8834A" stroke-width="4" stroke-linejoin="round">
+      <path d="M112 110Q120 105 128 110Q125 119 120 123Q115 119 112 110Z"/>
+    </g>
+    <g fill="#F1D4A2">
+      <path d="M112 110Q120 105 128 110Q125 119 120 123Q115 119 112 110Z"/>
+    </g>
+    <!-- crest -->
+    <g transform="rotate(28 120 46)">
+      <path d="M115 46L103 20M120 45L120 14M125 46L137 20" fill="none" stroke="#234C86" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- crest tips -->
+      <g fill="#234C86" stroke="#234C86" stroke-width="3" stroke-linejoin="round">
+        <ellipse rx="5" ry="7" transform="translate(101 16) rotate(-24)"/>
+        <ellipse cx="120" cy="10" rx="5" ry="7"/>
+        <ellipse rx="5" ry="7" transform="translate(139 16) rotate(24)"/>
+      </g>
+      <g fill="#33B39A">
+        <ellipse rx="5" ry="7" transform="translate(101 16) rotate(-24)"/>
+        <ellipse cx="120" cy="10" rx="5" ry="7"/>
+        <ellipse rx="5" ry="7" transform="translate(139 16) rotate(24)"/>
+      </g>
+      <g fill="#23407F">
+        <circle cx="101" cy="17" r="2"/>
+        <circle cx="120" cy="11" r="2"/>
+        <circle cx="139" cy="17" r="2"/>
+      </g>
+    </g>
+    <!-- jewelled sleep mask, pulled down over its eyes -->
+    <g transform="translate(0 36)">
+      <!-- mask -->
+      <g fill="#6E2C60" stroke="#6E2C60" stroke-width="5" stroke-linejoin="round">
+        <path d="M78 64Q78 50 98 50Q112 50 120 56Q128 50 142 50Q162 50 162 64Q162 78 142 78Q130 78 120 72Q110 78 98 78Q78 78 78 64Z"/>
+      </g>
+      <g fill="#B4579E">
+        <path d="M78 64Q78 50 98 50Q112 50 120 56Q128 50 142 50Q162 50 162 64Q162 78 142 78Q130 78 120 72Q110 78 98 78Q78 78 78 64Z"/>
+      </g>
+      <!-- gold trim -->
+      <path d="M78 64Q78 50 98 50Q112 50 120 56Q128 50 142 50Q162 50 162 64Q162 78 142 78Q130 78 120 72Q110 78 98 78Q78 78 78 64Z" fill="none" stroke="#F4C95D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- pink jewels -->
+      <g fill="#6E2C60" stroke="#6E2C60" stroke-width="1.6" stroke-linejoin="round">
+        <circle cx="98" cy="63" r="3.4"/>
+        <circle cx="142" cy="63" r="3.4"/>
+      </g>
+      <g fill="#FF86AC">
+        <circle cx="98" cy="63" r="3.4"/>
+        <circle cx="142" cy="63" r="3.4"/>
+      </g>
+      <!-- centre jewel -->
+      <g fill="#6E2C60" stroke="#6E2C60" stroke-width="1.6" stroke-linejoin="round">
+        <path d="M120 58L124.5 64L120 70L115.5 64Z"/>
+      </g>
+      <g fill="#7FE3EA">
+        <path d="M120 58L124.5 64L120 70L115.5 64Z"/>
+      </g>
+      <!-- glints -->
+      <g fill="#FFFFFF">
+        <circle cx="96.8" cy="61.8" r="1"/>
+        <circle cx="140.8" cy="61.8" r="1"/>
+        <circle cx="119" cy="61.5" r="1"/>
+      </g>
+    </g>
+  </g>
+</svg>

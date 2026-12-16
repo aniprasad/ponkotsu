@@ -1,0 +1,353 @@
+{
+  "name": "Peacock",
+  "author": "Ponkotsu",
+  "height": 96,
+  "anchor": [120, 228],
+  "facing": "front",
+  "shadow": true,
+  "states": {
+    "idle": "idle.svg",
+    "blink": "blink.svg",
+    "walk": ["walk-1.svg", "walk-2.svg"],
+    "talk": "talk.svg",
+    "confused": "confused.svg",
+    "headache": ["headache-1.svg", "headache-2.svg", "headache-3.svg", "headache-2.svg"],
+    "held": "held.svg",
+    "sleep": "sleep.svg"
+  },
+  "fps": { "walk": 6, "headache": 6 },
+  "eyes": {
+    "color": "#1C2440",
+    "radius": 5.5,
+    "range": 3,
+    "positions": {
+      "idle": [[101, 103], [139, 103]],
+      "walk": [[101, 103], [139, 103]],
+      "talk": [[101, 103], [139, 103]],
+      "confused": [[94.6, 106.1], [132, 98.8]],
+      "held": [[101, 101], [139, 101]]
+    }
+  },
+  "character": { "kind": "peacock", "prop": "mask" },
+  "personality": { "pace": 1, "sleepiness": 1.1, "sensitivity": 1.35, "chattiness": 1.4, "bounciness": 0.9, "heights": 1.4, "comforting": 0.8, "leading": 1.6 },
+  "lines": {
+    "confused": [
+      "I forgot my line. ...line?",
+      "wait, which act is this?",
+      "pardon? I was admiring myself.",
+      "hm. where's my spotlight?",
+      "I've lost the plot, darling.",
+      "was that my cue? no?"
+    ],
+    "poke": [
+      "careful! these feathers are art.",
+      "a fan! hello, darling!",
+      "autographs later, please.",
+      "ah, you noticed me. naturally.",
+      "yes, yes, I'm real. and fabulous.",
+      "gently! I'm a work of art!"
+    ],
+    "annoyed": [
+      "do you know who I AM?",
+      "this is NOT how you treat a star.",
+      "enough! you'll ruffle my plumage!",
+      "I'll be speaking to my agent.",
+      "the nerve. the absolute nerve.",
+      "no more pokes. the star is resting."
+    ],
+    "headache": [
+      "the mask, darling. lights out.",
+      "oh, the agony! the AGONY!",
+      "I simply cannot go on...",
+      "dim the lights. all of them.",
+      "my {prop}... my only comfort...",
+      "tell my public I was brave."
+    ],
+    "headachePoke": [
+      "not now! I'm suffering!",
+      "ow! the cruelty of it all!",
+      "must you? in my hour of need?",
+      "et tu? ...ow.",
+      "please! I'm having a moment!"
+    ],
+    "recovered": [
+      "I'm back! did you miss me?",
+      "a miracle! I live again!",
+      "and the star returns. bravo!",
+      "phew. the show must go on.",
+      "mask up. head clear. fabulous."
+    ],
+    "wakeStartled": [
+      "wha?! is it my cue?!",
+      "who dares wake the star?!",
+      "*gasp* did I miss my entrance?",
+      "huh?! where's the audience?",
+      "ah! my beauty sleep! ruined!"
+    ],
+    "wakeUp": [
+      "*yawn* ...beauty sleep complete.",
+      "and the curtain rises...",
+      "good morning, my adoring public.",
+      "*stretch* every feather in place.",
+      "I dreamt of a standing ovation.",
+      "awake, refreshed and dazzling."
+    ],
+    "pickup": [
+      "finally! a proper stage!",
+      "behold! the full display!",
+      "ooh, lift me higher! higher!",
+      "yes! everyone can see me now!",
+      "careful with the tail, darling!",
+      "my moment has arrived!"
+    ],
+    "thrown": [
+      "airborne! and still gorgeous!",
+      "watch this! a grand exit!",
+      "mind the feathers! MIND THEM!",
+      "is this part of the show?!",
+      "and for my next trick...!",
+      "*swoon* ...in mid-air, no less!"
+    ],
+    "oof": [
+      "oof. not my most graceful.",
+      "I meant to land like that. art.",
+      "ouch. somebody cut that bit.",
+      "a dramatic landing. as planned.",
+      "my feathers! are they okay?",
+      "oof. a stunt double next time."
+    ],
+    "tiptoe": [
+      "shh, {other} needs beauty sleep.",
+      "tiptoeing... ever so elegantly.",
+      "sleep well, {other}. dream of me.",
+      "shh. even I can be quiet.",
+      "exit stage left, quietly."
+    ],
+    "partnerLeft": [
+      "{other} walked out on my show?!",
+      "how rude. I was mid-monologue.",
+      "fine! more spotlight for me.",
+      "an early exit? critics, honestly.",
+      "they'll be back. they always are."
+    ],
+    "greet": [
+      "welcome, {other}! I'm the star.",
+      "ah, a new face! admire away.",
+      "{other}! what an entrance!",
+      "welcome to my show!",
+      "a newcomer! front row, please.",
+      "you've arrived just in time. for me."
+    ],
+    "greetReply": [
+      "thank you, thank you. I know.",
+      "hi, {other}! seen my tail yet?",
+      "the star has arrived. you're welcome.",
+      "darling! charmed, I'm sure.",
+      "a warm welcome? as it should be."
+    ],
+    "comfort": [
+      "courage, {other}! you're on soon.",
+      "borrow my {prop}. it's divine.",
+      "every star has bad nights.",
+      "there, there. drama passes.",
+      "rest on my wing, darling.",
+      "breathe, darling. in... and out."
+    ],
+    "comforted": [
+      "you came! my devoted fan!",
+      "{other}, you're a true friend.",
+      "stay. hold my wing. dramatically.",
+      "I shall survive. thanks to you.",
+      "such kindness! I may weep."
+    ],
+    "bump": [
+      "watch the tail, darling!",
+      "pardon me, I was posing.",
+      "oh! {other}! upstaging me?",
+      "careful! these feathers are insured.",
+      "a collision! how dramatic!"
+    ],
+    "bonked": [
+      "ow! {other}, mind my plumage!",
+      "a falling star? no, just {other}.",
+      "how dare you steal my scene!",
+      "ow! was that a stage dive?",
+      "did someone throw a bouquet?"
+    ],
+    "cheer": [
+      "bravo, {other}! bravo!",
+      "encore! encore!",
+      "what a performance!",
+      "magnificent! almost as good as me!",
+      "fly, {other}! the crowd loves it!",
+      "such flair! I taught them that."
+    ],
+    "yawn": [
+      "*yawn* ...a star needs rest too.",
+      "*elegant yawn*",
+      "*yawn* time for my beauty sleep.",
+      "*yawn* how contagious. how rude.",
+      "even my yawns are graceful."
+    ],
+    "lead": [
+      "a parade! in my honour! follow!",
+      "this way, darling! fall in line!",
+      "follow the tail, {other}!",
+      "make way! the star is coming!",
+      "everyone behind me. that's the view.",
+      "and... strut! strut! strut!"
+    ],
+    "follow": [
+      "a procession? I'll be the finale.",
+      "following... fabulously.",
+      "lead on, {other}. I'll sparkle.",
+      "fine, you lead. I'll shine.",
+      "coming! don't rush perfection.",
+      "the back row? with THIS tail?"
+    ],
+    "lost": [
+      "hm. this isn't the stage.",
+      "we're lost. but we look amazing.",
+      "I followed my reflection. oops.",
+      "where's the red carpet gone?",
+      "improvise, darling! improvise!"
+    ],
+    "lateNight": [
+      "the late show? I'll pass.",
+      "even stars must sleep, darling.",
+      "bed, darling. tomorrow's a big show.",
+      "the moon is lovely. second to me.",
+      "a midnight performance? no.",
+      "my {prop} is calling. goodnight."
+    ],
+    "muse": [
+      "if I'm not admired, did I happen?",
+      "every day is opening night.",
+      "my tail could stop traffic.",
+      "I was born for the spotlight.",
+      "applause would be nice right now.",
+      "some call it drama. I call it art.",
+      "I'd sign autographs, but no hands.",
+      "is it hot, or is it just me? me.",
+      "my best feature? all of them.",
+      "life is a stage. I'm the lead.",
+      "a little more sparkle never hurt.",
+      "I should have my own parade.",
+      "my {prop} is couture, you know."
+    ],
+    "bye": [
+      "farewell, my adoring public!",
+      "goodbye, {other}! remember me!",
+      "and the star exits. *bows*"
+    ],
+    "welcomeBack": [
+      "you're back! the show can go on!",
+      "my audience returns! bravo!",
+      "darling! I was SO bored.",
+      "welcome back! I saved you a seat.",
+      "at last! I was performing to no one.",
+      "you're back! did you miss me? yes.",
+      "ah, there's my favourite fan."
+    ],
+    "breakNudge": [
+      "intermission, darling. stretch!",
+      "a short interval? stars insist.",
+      "stand up and strike a pose!",
+      "even the lead takes a break.",
+      "go stretch. every star warms up.",
+      "a sip of something? stars hydrate.",
+      "a dramatic pause, darling. take one.",
+      "time for a curtain call. stand up!",
+      "a walk around the stage? go on.",
+      "an encore? only after a rest."
+    ],
+    "windowLand": [
+      "a balcony! how fitting!",
+      "center stage! finally!",
+      "up here, everyone can see me!",
+      "a stage worthy of me.",
+      "landed! and the crowd goes wild!",
+      "this balcony suits me."
+    ],
+    "windowMuse": [
+      "a balcony scene. how romantic.",
+      "top billing. as it should be.",
+      "up here, I'm the headliner.",
+      "the view is nice. I'm nicer.",
+      "I can see all my fans from here.",
+      "a star belongs above the crowd.",
+      "this perch needs a spotlight.",
+      "no one upstages me up here."
+    ],
+    "windowRide": [
+      "a moving stage! how avant-garde!",
+      "a parade float! wave, everyone!",
+      "whoa! steady, I'm performing!",
+      "the stage is moving! improvise!",
+      "faster! give them a show!",
+      "careful! the tail! THE TAIL!"
+    ],
+    "windowFall": [
+      "the stage collapsed! drama!",
+      "my balcony! gone! a tragedy!",
+      "falling! but gracefully!",
+      "who struck the set?!",
+      "noooo! my big scene!",
+      "whoa! an unplanned exit!"
+    ],
+    "windowHop": [
+      "exit, stage down.",
+      "the show's over. for now.",
+      "time to mingle with my fans.",
+      "down I go, to greet my public.",
+      "a graceful descent. watch.",
+      "enough of the balcony. bye!"
+    ],
+    "windowClimb": [
+      "to the balcony! my public awaits!",
+      "every star needs a stage.",
+      "ascending to top billing!",
+      "a higher stage? yes please!",
+      "watch me ascend, darlings!",
+      "the spotlight's up there. obviously."
+    ]
+  },
+  "chats": [
+    ["isn't my tail magnificent?", "...it's folded.", "it's MYSTERIOUS."],
+    ["do you want my autograph?", "I'm okay, honestly.", "I'll sign something anyway."],
+    ["you look marvellous!", "oh! why, thanks!", "almost as marvellous as me."],
+    ["shall I put on a show?", "do you have to?", "I MUST."],
+    ["guess what I'm thinking about.", "...yourself?", "you know me so well."],
+    ["my head... the drama of it all!", "is it bad?", "...it's fine. but DRAMATIC."],
+    {
+      "with": "duck",
+      "lines": [
+        "your feathers are... fine, darling.",
+        "...is that a compliment?",
+        "I mean it. fine is a start."
+      ]
+    },
+    { "with": "capybara", "lines": ["do you ever crave applause?", "...not really. no.", "how restful. how strange."] },
+    {
+      "with": "rubber duck",
+      "lines": [
+        "you're very shiny, darling.",
+        "I'm the SHINIEST duck!",
+        "...we'll see about that."
+      ]
+    },
+    { "with": "penguin", "lines": ["your scarf is so... last season.", "it's WARM.", "warm is never in fashion."] },
+    { "with": "mallard", "lines": ["admire my tail, sir!", "hmph. it's a tail.", "a philistine! how thrilling!"] },
+    { "with": "frog", "lines": ["you're very green, darling.", "and you're very blue!", "touché."] },
+    {
+      "people": 3,
+      "lines": [
+        "everyone! gather! I have news!",
+        "big news?",
+        "is it about you?",
+        "...yes. it's always about me."
+      ]
+    },
+    { "people": 3, "lines": ["a round of applause, please!", "for who?", "and why?", "for ME, darlings!"] }
+  ]
+}

@@ -1,0 +1,339 @@
+{
+  "name": "Cat",
+  "author": "Ponkotsu",
+  "height": 96,
+  "anchor": [120, 228],
+  "facing": "front",
+  "shadow": true,
+  "states": {
+    "idle": "idle.svg",
+    "blink": "blink.svg",
+    "walk": ["walk-1.svg", "walk-2.svg"],
+    "talk": "talk.svg",
+    "confused": "confused.svg",
+    "headache": ["headache-1.svg", "headache-2.svg", "headache-3.svg", "headache-2.svg"],
+    "held": "held.svg",
+    "sleep": "sleep.svg"
+  },
+  "fps": { "walk": 6, "headache": 6 },
+  "eyes": {
+    "color": "#2C2420",
+    "radius": 5.5,
+    "range": 3,
+    "positions": {
+      "idle": [[98, 104], [142, 104]],
+      "walk": [[98, 104], [142, 104]],
+      "talk": [[98, 104], [142, 104]],
+      "confused": [[89.5, 108.1], [133, 101.2]],
+      "held": [[98, 95], [142, 95]]
+    }
+  },
+  "character": { "kind": "cat", "prop": "towel" },
+  "personality": { "pace": 1, "sleepiness": 1.6, "sensitivity": 0.7, "chattiness": 0.8, "bounciness": 0.8, "heights": 1.8, "comforting": 0.6 },
+  "lines": {
+    "confused": [
+      "I had a purpose. it left.",
+      "hm. I've forgotten why I care.",
+      "was I going somewhere? unlikely.",
+      "this is beneath me. whatever it is.",
+      "I stared at nothing. it stared back.",
+      "I never had a train of thought."
+    ],
+    "poke": [
+      "I'm ignoring that.",
+      "hm. no.",
+      "you have my attention. briefly.",
+      "that was a poke. I noticed. barely.",
+      "not now. I'm being decorative.",
+      "did something touch me? no."
+    ],
+    "annoyed": [
+      "that's it. I'm done ignoring you.",
+      "one more and the {prop} comes off.",
+      "you've used up all nine pokes.",
+      "I will knock something off a shelf.",
+      "my tail is twitching. take the hint.",
+      "the ignoring phase is over."
+    ],
+    "headache": [
+      "my {prop} has gone warm. unacceptable.",
+      "someone fetch me a colder towel.",
+      "dim the sun. I'm suffering.",
+      "I need a dark box and silence.",
+      "even my whiskers ache.",
+      "this is a nine-lives kind of day."
+    ],
+    "headachePoke": [
+      "you dare? now?",
+      "touch me again and see.",
+      "not the towel. never the towel.",
+      "I'm fragile. and furious.",
+      "ow. noted. you'll pay later."
+    ],
+    "recovered": [
+      "I've recovered. obviously.",
+      "fine. the towel worked. as planned.",
+      "back to my usual perfection.",
+      "that never happened.",
+      "better. now, the sunny spot."
+    ],
+    "wakeStartled": [
+      "I was NOT asleep. I was resting.",
+      "how dare you. I was dreaming.",
+      "what?! oh. it's only you.",
+      "I landed on my feet. mentally.",
+      "who woke the cat? confess."
+    ],
+    "wakeUp": [
+      "*long stretch* ...acceptable nap.",
+      "that was nap one of twelve.",
+      "I'll get up. in a minute. or ten.",
+      "*stretch* ...front paws. back paws.",
+      "I dreamt of a warm windowsill.",
+      "awake. don't make it a whole thing."
+    ],
+    "pickup": [
+      "unhand me. gently.",
+      "I don't recall agreeing to this.",
+      "fine. carry me. I'm worth it.",
+      "mind the {prop}.",
+      "this is a scruff situation.",
+      "you may hold me. briefly."
+    ],
+    "thrown": [
+      "I always land on my feet!",
+      "how undignified!",
+      "the {prop}! save the {prop}!",
+      "this is not graceful!",
+      "I did not agree to this!",
+      "you'll regret this! eventually!"
+    ],
+    "oof": [
+      "landed on my feet. as always.",
+      "that was intentional.",
+      "graceful. mostly graceful.",
+      "the floor came at me. rude.",
+      "four paws. zero dignity lost.",
+      "I'll pretend that didn't happen."
+    ],
+    "tiptoe": [
+      "silent paws. I'm a professional.",
+      "sleep, {other}. I'll allow it.",
+      "nap well. I'll take the next shift.",
+      "shh. the sacred nap.",
+      "a fellow napper. respect."
+    ],
+    "partnerLeft": [
+      "rude. I was about to ignore you.",
+      "fine. I didn't need {other}.",
+      "I'll pretend I'm not hurt.",
+      "they'll come crawling back.",
+      "good. more sunbeam for me."
+    ],
+    "greet": [
+      "another visitor. how tiring.",
+      "you may stay, {other}. for now.",
+      "a {otherKind}. how quaint.",
+      "welcome. the window seat is mine.",
+      "hm. I suppose you're fine.",
+      "hm. you smell like outside."
+    ],
+    "greetReply": [
+      "yes, it's me. try to stay calm.",
+      "hm. I'll allow the welcome.",
+      "hm. the welcome could be warmer.",
+      "charmed, {other}. mostly.",
+      "which window is mine?"
+    ],
+    "comfort": [
+      "I'm only here for the warmth.",
+      "want my towel? ...no. but I'll sit.",
+      "don't read into this, {other}.",
+      "I'll sit near you. not WITH you.",
+      "rest. I'll guard the sunny spot.",
+      "fine. a slow blink, just for you."
+    ],
+    "comforted": [
+      "fine. you may sit closer.",
+      "acceptable company, {other}.",
+      "I didn't ask. ...thank you.",
+      "a slow blink for you. rare.",
+      "hm. you're warmer than the towel."
+    ],
+    "bump": [
+      "watch it. I'm walking here.",
+      "you were in my path, {other}.",
+      "pardon my elegance.",
+      "I meant to walk through you.",
+      "move. I have places to be."
+    ],
+    "bonked": [
+      "how dare the sky.",
+      "{other}. we need to talk.",
+      "I was having a lovely sit.",
+      "ow. my dignity.",
+      "that's going in my grudge book."
+    ],
+    "cheer": [
+      "land on your feet, {other}!",
+      "not bad. for a non-cat.",
+      "a seven. weak landing.",
+      "impressive. don't get cocky.",
+      "fly, {otherKind}, fly. or don't.",
+      "I've seen better. not often."
+    ],
+    "yawn": [
+      "*yawn* ...your fault, {other}.",
+      "*enormous yawn* ...yes?",
+      "a yawn is just a nap starting.",
+      "*yawn* time for nap number six.",
+      "*yawn* that was mine. not yours."
+    ],
+    "lead": [
+      "walk with me. or don't.",
+      "this way. try to look elegant.",
+      "to the warmest spot. come.",
+      "come, {other}. walk behind me.",
+      "I know where the sunbeams are.",
+      "single file. tails up."
+    ],
+    "follow": [
+      "I'll follow. ironically.",
+      "fine. but I'm not running.",
+      "go on, {other}. I'll stroll.",
+      "is there a sunbeam? then yes.",
+      "I was going that way anyway.",
+      "walking. not following. walking."
+    ],
+    "lost": [
+      "lost? cats are never lost.",
+      "this was the plan. trust me.",
+      "everyone sit. we live here now.",
+      "the sunbeam moved. I followed it.",
+      "hm. let's pretend we arrived."
+    ],
+    "lateNight": [
+      "night. finally, my hours.",
+      "the moon would make a fine lamp.",
+      "you're up late. I'm judging.",
+      "midnight sprint? no. too dignified.",
+      "night shift. I'll guard the sill.",
+      "go to bed. I'll take the window."
+    ],
+    "muse": [
+      "a sunbeam would complete me.",
+      "I'm not ignoring you. I'm busy.",
+      "I'd fit in that box. probably.",
+      "the towel is a fashion choice.",
+      "something on a shelf needs pushing.",
+      "if it's warm, it's mine.",
+      "I could nap. I will nap.",
+      "one day, the top of the screen.",
+      "the cursor is not a mouse. sadly.",
+      "nine lives. no rush.",
+      "I am the main character.",
+      "I knocked nothing over today. yet.",
+      "a high ledge is my natural habitat."
+    ],
+    "bye": [
+      "I'm leaving. you may be sad now.",
+      "bye, {other}. try not to miss me.",
+      "off to find a sunnier taskbar."
+    ],
+    "welcomeBack": [
+      "back already? I hadn't noticed.",
+      "you returned. acceptable.",
+      "your chair is mine now. welcome.",
+      "you're late. the sunbeam moved.",
+      "hm. I suppose I missed you.",
+      "welcome back. I was very busy.",
+      "oh, it's you. carry on."
+    ],
+    "breakNudge": [
+      "stretch like a cat. long. slow.",
+      "time for a nap. or a break.",
+      "go find a sunbeam. you've earned it.",
+      "get up and walk about. like a cat.",
+      "rest your eyes. try a slow blink.",
+      "a little break. I insist.",
+      "even I take a break. constantly.",
+      "uncurl those shoulders. like me.",
+      "go get a drink. take your time.",
+      "a break would suit you. trust me."
+    ],
+    "windowLand": [
+      "finally. my rightful place.",
+      "a ledge. how civilised.",
+      "landed. elegantly, as always.",
+      "up high, where I belong.",
+      "now this is a seat.",
+      "my throne. you may admire it."
+    ],
+    "windowMuse": [
+      "everything is beneath me. perfect.",
+      "I could sit up here all day.",
+      "the higher the ledge, the better.",
+      "nobody bothers a cat up here.",
+      "I'm a ledge cat now.",
+      "if I nap up here, it counts double.",
+      "the taskbar looks so common.",
+      "a sunbeam up here would be ideal."
+    ],
+    "windowRide": [
+      "hm. a moving ledge. bold.",
+      "don't you dare tip me off.",
+      "claws in. calm face.",
+      "I'll allow this ride. barely.",
+      "smoother, please. I'm napping.",
+      "a mobile throne. finally."
+    ],
+    "windowFall": [
+      "my ledge! who moved my ledge?",
+      "feet first. always feet first.",
+      "this is a betrayal.",
+      "the ledge left me. typical.",
+      "I didn't fall. I descended.",
+      "how rude of that window."
+    ],
+    "windowHop": [
+      "enough of the view. down I go.",
+      "I'll be back up. I always am.",
+      "the floor needs me. briefly.",
+      "one graceful leap...",
+      "I've seen enough. for now.",
+      "down to check on the peasants."
+    ],
+    "windowClimb": [
+      "that ledge has my name on it.",
+      "ledge time. don't follow me.",
+      "a cat belongs up high.",
+      "one leap. no effort at all.",
+      "the view up there is mine.",
+      "time to look down on everyone."
+    ]
+  },
+  "chats": [
+    ["I wasn't ignoring you.", "you were.", "...slightly."],
+    ["is that your sunny spot?", "it's just a spot?", "not any more."],
+    ["do you ever just sit?", "I'm sitting now.", "not like I sit."],
+    ["I wear the towel ironically.", "is that even possible?", "for a cat, yes."],
+    ["I've decided we're friends.", "oh! great!", "don't make it weird."],
+    ["would you like to sit with me?", "oh! I'd love to!", "not that close."],
+    { "with": "duck", "lines": ["do ducks nap all day too?", "whenever we can.", "finally. someone sensible."] },
+    { "with": "frog", "lines": ["that's my window.", "I climbed it first!", "...fine. take the left half."] },
+    { "with": "elephant", "lines": ["you splashed my towel.", "oh dear! sorry!", "...it was refreshing. don't tell."] },
+    { "with": "capybara", "lines": ["everyone sits on you.", "they do.", "I'd never. unless you're warm."] },
+    { "with": "owl", "lines": ["you're up late too?", "always. it's my time.", "fine. you take nights."] },
+    {
+      "people": 3,
+      "lines": [
+        "who sat in my sunny spot?",
+        "...the sun did?",
+        "it was empty!",
+        "suspicious. very suspicious."
+      ]
+    },
+    { "people": 3, "lines": ["you two may sit near me.", "oh. thank you?", "how near?", "...there. no closer."] },
+    { "people": 3, "lines": ["everyone, a slow blink. on three.", "a what?", "*blinks slowly*", "...close enough."] }
+  ]
+}
