@@ -1,0 +1,504 @@
+# Making a Ponkotsu skin
+
+A skin is a folder with a `skin.json` file and some images. The only image you
+need is the **idle** pose. Ponkotsu adds the motion and effects itself
+(walking bob, headache sweat, "?" and "Zzz" bubbles, floor shadow...), so a
+one-image skin can still do everything. Add more poses whenever you like.
+
+## Where skins live
+
+| | Folder |
+|---|---|
+| Bundled with the app | `skins/` in this repository (read-only once installed) |
+| Your own skins | `<app data>/skins/<skin-id>/` |
+
+The app data folder is `%APPDATA%\dev.ponkotsu.desktop\`, so your skins go in
+`%APPDATA%\dev.ponkotsu.desktop\skins\<skin-id>\`.
+
+The easiest way to get there is **tray menu → Open skins folder** (or the
+button at the bottom of **Settings**), which creates the folder if needed.
+
+- The folder name is the skin's **id**.
+- A skin of yours with the same id as a bundled skin replaces it. To tweak the
+  default duck, copy `ice-pack` into your skins folder and edit the copy (see
+  [Customise what a character says](#customise-what-a-character-says)).
+- After adding or editing files, choose **tray menu → Change everyone to →
+  Reload skins**. Then add your character with **tray menu → Add**, or
+  right-click a character on screen and pick it under **Change to**.
+
+## Files
+
+```
+my-duck/
+├── skin.json
+├── idle.svg          required
+├── blink.svg         optional
+├── walk-1.svg        optional; a state can have several frames
+├── walk-2.svg
+└── ...
+```
+
+- Image types: **SVG, PNG, WebP or GIF**, with a transparent background.
+- **Every image in a skin has the same canvas size.** The size comes from
+  the first `idle` image. SVGs must have `width` and `height` attributes (for
+  example `width="220" height="240" viewBox="0 0 220 240"`).
+- Paths in `skin.json` are relative to the skin folder and can't leave it
+  (no `..`, no absolute paths, no URLs). Subfolders are fine.
+
+## skin.json
+
+```json
+{
+  "name": "Ice Pack",
+  "author": "Ponkotsu",
+  "height": 96,
+  "anchor": [110, 228],
+  "facing": "front",
+  "shadow": true,
+  "states": {
+    "idle": "idle.svg",
+    "blink": "blink.svg",
+    "walk": ["walk-1.svg", "walk-2.svg"],
+    "talk": "talk.svg",
+    "confused": "confused.svg",
+    "headache": ["headache-1.svg", "headache-2.svg"],
+    "held": "held.svg",
+    "sleep": "sleep.svg"
+  },
+  "fps": { "walk": 6, "headache": 4 },
+  "eyes": {
+    "color": "#33240F",
+    "radius": 6,
+    "range": 5,
+    "positions": {
+      "idle": [[87, 102], [133, 102]],
+      "walk": [[87, 102], [133, 102]],
+      "talk": [[87, 102], [133, 102]],
+      "confused": [[77.3, 106.9], [122.6, 98.9]]
+    }
+  }
+}
+```
+
+| Field | Required | Default | Meaning |
+|---|---|---|---|
+| `name` | no | folder name | Shown in the tray and right-click menus, and as `{name}` in lines. |
+| `author` | no | | Credit. |
+| `height` | no | `96` | On-screen height of the image canvas in screen points (CSS px), 16 to 512. The width follows from the canvas's aspect ratio. |
+| `anchor` | no | bottom centre | `[x, y]` in image pixels: the point between the duck's feet. It is placed on the floor (the top edge of the taskbar). |
+| `grab` | no | estimated | `[x, y]` in image pixels: where a picked-up character hangs from the cursor. It must be inside the canvas, or it is ignored. By default Ponkotsu picks a point near the top of the head, straight above the anchor. |
+| `facing` | no | `"front"` | `"front"`, `"left"` or `"right"`: which way the images look. Side-facing skins are mirrored when walking the other way. |
+| `shadow` | no | `true` | Whether Ponkotsu draws a soft shadow on the floor under the duck. |
+| `pixelArt` | no | `false` | Draw the skin crisply, for pixel art: no rotation or squash and stretch, positions snapped to whole screen pixels, and no smoothing when the images are scaled. Motion is shown with whole-pixel shifts instead. Bubbles and other effects look the same. |
+| `states` | yes | | Images for each state (below). Each value is one path or a list of frames. |
+| `fps` | no | `6` per state | Frames per second for states with several frames, e.g. `{ "walk": 6 }`. Up to 60. |
+| `eyes` | no | | Pupils drawn by Ponkotsu, so they can follow the cursor (below). |
+| `character` | no | unknown | What the character is and its headache prop ([below](#character)). |
+| `personality` | no | all `1` (`clumsiness` `0`, `nightOwl` `false`) | How it behaves: pace, naps, chattiness, liking heights... ([below](#personality)). |
+| `lines` | no | | Things only this character says ([below](#lines)). |
+| `chats` | no | | Conversations it starts with others ([below](#chats)). |
+
+### Size and anchor
+
+```
+   canvas (image pixels, e.g. 220 x 240)
+  ┌──────────────────────┐ ─┐
+  │        ice pack      │  │
+  │       ( o    o )     │  │  "height": the whole canvas is drawn
+  │        (  beak )     │  │  this tall on screen (96 by default)
+  │       (   body  )    │  │
+  │        feet  feet    │  │
+  │           ×          │ ─┘  × = "anchor": sits on the top of the taskbar
+  └──────────────────────┘
+══════════════════════════════  taskbar
+```
+
+Leave a little empty margin around the character. Ponkotsu treats the canvas
+rectangle as the grab area.
+
+### States
+
+| State | Used when | If missing |
+|---|---|---|
+| `idle` | Standing around. **Required.** | |
+| `blink` | Blinking. | idle |
+| `walk` | Waddling along the taskbar. 2 or more frames, one step each (see below). | idle (Ponkotsu bobs it) |
+| `talk` | Chatting with another duck (beak open). | idle |
+| `confused` | Head tilt, "?" moments. | idle |
+| `headache` | After too many pokes or a CPU spike. | idle |
+| `held` | Dangling from the cursor, or in the air: falling, dropping in, a hop when poked or startled. Never shown standing on the floor, so it doesn't need to touch the anchor line. | idle |
+| `sleep` | Napping. | idle |
+
+A missing state falls back to `idle`, and so does a state whose images fail to
+load (a warning is logged). Unknown state names are ignored with a warning.
+
+**Walk frames.** Each frame in `walk` is one step, shown for 1/`fps` seconds,
+and Ponkotsu bobs the duck once per step. Front-facing skins are also rocked:
+the duck leans toward the right of the image on the 1st, 3rd, 5th... frame
+and toward the left on the 2nd, 4th... So give a front-facing skin an even
+number of frames that alternate feet, starting with the foot on the left of
+the image lifted (the weight is on the other foot). Side-facing skins aren't
+rocked, so draw any sway into their frames.
+
+### Rules
+
+1. **No effects in the images.** No "?", "...", "Zzz", sweat drops, speech
+   bubbles, motion lines or ground shadow. Ponkotsu draws these for every
+   skin, so they look the same everywhere and can animate.
+2. **Keep the head still within a state.** Across the frames of one state, the
+   head and eyes stay in the same place. Move the body, wings and feet.
+3. **Feet on the anchor.** In every pose that stands on the floor, the feet
+   touch the anchor line.
+
+### Eyes
+
+If you add `eyes`, Ponkotsu draws round pupils that drift toward the cursor
+when it comes close.
+
+| Field | Default | Meaning |
+|---|---|---|
+| `positions` | (required) | Per state, a list of 1 to 4 pupil centres `[x, y]` in image pixels. |
+| `color` | `"#222"` | Any CSS colour. |
+| `radius` | `6` | Pupil radius in image pixels. |
+| `range` | `4` | How far (image pixels) the pupils may move toward the cursor. |
+
+For every state listed in `positions`, **leave the pupils out of that state's
+images**: Ponkotsu draws them. States not listed draw their own eyes. This is
+useful for poses with special eyes, like squeezed-shut `> <` in `headache`, or
+closed eyes in `blink` and `sleep`. When a state falls back to idle, idle's
+eye positions are used.
+
+## Voice and personality
+
+These fields are optional, and they never make a skin invalid: anything
+Ponkotsu can't use is skipped with a warning (see
+[Checking your skin](#checking-your-skin)).
+
+```json
+{
+  "character": { "kind": "capybara", "prop": "yuzu" },
+  "personality": { "pace": 0.7, "sleepiness": 1.4, "sensitivity": 0.5, "chattiness": 0.8, "bounciness": 0.8 },
+  "lines": {
+    "headache": ["the {prop} helps. a little."],
+    "greet": ["oh. hello, {other}."]
+  },
+  "chats": [
+    ["you're not a duck.", "...I'm aware."],
+    { "with": "duck", "lines": ["do you float?", "only on purpose."] },
+    { "people": 3, "lines": ["so.", "so.", "...so."] }
+  ]
+}
+```
+
+### Character
+
+| Field | Default | Meaning |
+|---|---|---|
+| `kind` | unknown | What it is, in a word or two: `"duck"`, `"rubber duck"`, `"capybara"`. Other characters' chats can pick their partners by kind (`"with": "duck"`). It is lowercased. |
+| `prop` | none | Its headache prop, such as `"ice pack"` or `"yuzu"`, for lines like "my {prop} is melting". `null` or missing means it has none. |
+
+A character with an unknown kind still chats, but only in chats that are
+`"with": "any"`.
+
+### Personality
+
+Most traits multiply Ponkotsu's usual behaviour: `1` is usual, `0.5` half as
+much, `2` twice as much. They go from `0.25` to `3` (others are clamped to that
+range), and a missing or invalid one is `1`. Two are different:
+`clumsiness` goes from `0` (never, the default) to `3`, and `nightOwl` is
+`true` or `false` (the default).
+
+| Trait | What it changes |
+|---|---|
+| `pace` | Walking speed. |
+| `sleepiness` | How often and how long it naps. |
+| `sensitivity` | How much pokes and CPU load fill its headache meter. |
+| `chattiness` | How often it talks and starts chats. |
+| `bounciness` | Bounce and squash when it lands and hops. |
+| `heights` | How much it likes being up high: how often it climbs onto windows by itself (with **Climb onto windows by themselves** on) and how long it stays up there. |
+| `comforting` | How often, and from how far, it goes to keep a friend with a headache company (it goes first). |
+| `leading` | How often it starts follow-the-leader. |
+| `clumsiness` | Now and then it trips while walking or stumbles when it lands. Harmless. `0` to `3`, `0` by default (never). |
+| `nightOwl` | `true`: lively and chattier late at night, dozier by day (the opposite of the others). `false` by default. |
+
+### Lines
+
+`lines` maps a situation (a *line category*, such as `headache` or `greet`)
+to a list of lines. They are **added** to Ponkotsu's default lines for that
+situation, for this character only. The default lines suit any character (no
+ice packs, no quacks), so this is where a character's own flavour goes. The
+categories are listed in [Line categories](#line-categories); unknown ones are
+ignored with a warning.
+
+- Keep lines short: speech bubbles fit about 40 characters. Longer lines
+  still work, with a warning.
+- A line that is only `?` or `!` marks, such as `"?!"`, is drawn as a big
+  floating mark instead of a bubble.
+- Lines are trimmed and empty ones are ignored. Lines can use
+  [placeholders](#placeholders).
+- Players can add lines of their own without touching `skin.json`, in
+  **Settings → Your lines** ([below](#customise-what-a-character-says)).
+  They're added to these.
+
+### Chats
+
+`chats` lists conversations this character can **start** when it meets
+others. Each one is either a list of lines (two people, with anyone) or an
+object:
+
+| Field | Default | Meaning |
+|---|---|---|
+| `lines` | (required) | The script. The starter says line 1, the partner line 2, the third character line 3 (in 3-person chats), then round again. |
+| `with` | `"any"` | Who it can be started with: a `character.kind` (`"duck"`), a skin id (`"rubber-duck"`) or `"any"`. Case doesn't matter. |
+| `people` | `2` | `2` or `3`. 3-person chats are always `"with": "any"`. |
+
+A chat needs at least one line per person; use `"..."` for a silent turn. A
+chat with an empty line or an unknown placeholder is skipped with a warning,
+because dropping just that line would mix up whose turn it is.
+
+### Placeholders
+
+Lines and chats can use these placeholders:
+
+| Placeholder | Becomes |
+|---|---|
+| `{name}` | The speaker's name (its skin's `name`). |
+| `{kind}` | The speaker's `character.kind`. |
+| `{prop}` | The speaker's `character.prop`. |
+| `{other}` | The name of the character it's talking to or about. In 3-person chats, the next speaker. |
+| `{otherKind}` | That character's kind. |
+| `{otherProp}` | That character's prop. |
+
+A line is only said when all its placeholders have a value, so a raw `{prop}`
+never shows up: "my {prop} is melting" is simply never said by a character
+without a prop. Unknown placeholders (typos such as `{nmae}`) are skipped with
+a warning.
+
+`{other}`, `{otherKind}` and `{otherProp}` only have a value in chats and in
+the line categories that involve another character: `greet`, `greetReply`,
+`comfort`, `comforted`, `bump`, `bonked`, `cheer`, `yawn`, `lead`, `follow`,
+`tiptoe`, `partnerLeft` and `bye` ([Line categories](#line-categories) says who
+it is in each). In other categories, lines that use them are never said, and
+Ponkotsu warns about them.
+
+### Line categories
+
+Every category has default lines, and a skin's `lines` add to them. The last
+column says who `{other}` is; in categories without one, lines that use
+`{other}`, `{otherKind}` or `{otherProp}` are never said.
+
+| Category | Said when | `{other}` is |
+|---|---|---|
+| `confused` | It has a confused moment (a thought bubble). | |
+| `poke` | It's poked while feeling fine. | |
+| `annoyed` | It's poked while its headache meter is getting high. | |
+| `headache` | Now and then during a headache. | |
+| `headachePoke` | It's poked during a headache. | |
+| `recovered` | It just got over a headache. | |
+| `wakeStartled` | It's woken up by a poke. | |
+| `wakeUp` | It wakes up on its own. | |
+| `pickup` | It's picked up. | |
+| `thrown` | It's thrown hard. | |
+| `oof` | It lands hard, or (clumsy characters) trips while walking or stumbles when it lands. | |
+| `tiptoe` | It tiptoes past a sleeping friend, or backs away. | the sleeper |
+| `partnerLeft` | Someone left in the middle of a chat. | who left |
+| `greet` | A newcomer just dropped in. | the newcomer |
+| `greetReply` | It's the newcomer, answering. | the greeter |
+| `comfort` | It walked over to a friend with a headache. | the friend |
+| `comforted` | It has a headache and a friend came over. | the friend |
+| `bump` | It walked into someone. | who it bumped |
+| `bonked` | A thrown friend hit it. | the thrown friend |
+| `cheer` | It watches a friend get thrown. | the thrown friend |
+| `yawn` | It catches someone's yawn. (Its own yawn before a nap just shows "\*yawn\*".) | whose yawn it caught |
+| `lead` | It starts a game of follow-the-leader. | the first follower |
+| `follow` | It joins one. | the leader |
+| `lost` | It's the leader and forgot where it was going. | |
+| `lateNight` | Now and then late at night (11 pm to 5 am on your clock); night owls more often. | |
+| `muse` | It thinks out loud while standing around. | |
+| `bye` | It's removed (tray or right-click menu). | the nearest friend |
+| `welcomeBack` | You're back at your PC after being away (5 minutes without keyboard or mouse input): one or two characters say hello, at most once every 10 minutes. Needs "Notice when I'm away". | |
+| `breakNudge` | After a long stretch of use without a break (90 minutes by default; 30, 45 or 60 if chosen in Settings), one character suggests one, at most once per that interval. Needs "Gentle break reminders". | |
+| `windowLand` | It lands on top of a window you dropped or threw it onto. | |
+| `windowMuse` | Now and then while sitting on a window: a thought about the view (a thought bubble). | |
+| `windowRide` | The window it sits on starts moving (you're dragging it). | |
+| `windowFall` | Its spot on a window vanished: the window closed, was minimized, maximized or covered, or there's no room above it any more. | |
+| `windowHop` | It hops down from a window by itself, after a few minutes up there. | |
+| `windowClimb` | It decides to climb onto a window by itself ("Climb onto windows by themselves" is on). | |
+
+- **How often:** `chattiness` scales how often a character says things.
+  Unprompted lines (musings, waking up, headache grumbles, late-night grumbles,
+  bumps, yawns and the like) also share a budget across all characters, so only a couple show at once.
+  In company each character muses less, so a crowd isn't much noisier than a pair.
+  Reactions to you (pokes, being picked up or thrown) are always said.
+- **Own lines first:** a character's own lines are picked twice as often as
+  each default line, so even a few of them are noticeable.
+- **Chats** are only started when every line can be filled in for those
+  speakers: a chat that mentions `{otherProp}` is only used with partners that
+  have a prop.
+
+## Customise what a character says
+
+The easy way is the settings window:
+
+1. **Tray menu → Settings…** (or right-click a character → **Settings…**).
+2. Under **Your lines**, pick a character and a situation, such as
+   "Thinking to itself" or "When poked". The lines it already has for that
+   situation are listed under **Built in**.
+3. Type a line and choose **Add** (or press Enter). It's saved and used at
+   once, by every character wearing that skin. **Delete** removes it again.
+
+- Your lines are added to the character's own lines and to Ponkotsu's default
+  lines; nothing built in is removed. They're picked more often than the
+  default lines, so you'll actually see them.
+- The situations are grouped: **On its own**, **With you**, **With friends**
+  and **On windows**. The window situations (climbing onto a window, landing
+  on one, up on one, riding a moving one, falling off and hopping down) only
+  happen while characters are on your windows.
+- A line can be at most 40 characters, and each character can have up to 20
+  of your lines per situation.
+- [Placeholders](#placeholders) work too: click one under the text box to
+  insert it. The settings window only offers the ones that can work: `{other}`
+  and co. only in situations that involve another character (such as
+  "Greeting a newcomer"), and `{prop}` or `{kind}` only for characters that
+  have them.
+- They're kept in `custom-lines.json` in the app data folder (next to the
+  `skins` folder; see [Where skins live](#where-skins-live)), as
+  `{ "<skin id>": { "<category>": ["a line", ...] } }` with the
+  [category names](#line-categories). You can edit it by hand too: then
+  choose **tray menu → Change everyone to → Reload skins**. If the file can't
+  be read, Ponkotsu leaves it alone (your lines are left out until it's
+  fixed) and the settings window says what's wrong.
+- **Reset settings to defaults** keeps your lines.
+
+### With your own copy of a skin
+
+For more than extra lines (its chats or personality, or changing the lines it
+comes with), make your own copy of the character:
+
+1. **Tray menu → Open skins folder.**
+2. Copy the bundled skin's folder into it, keeping the folder name (for
+   example `capybara`). The bundled skins are in the `skins` folder of this
+   repository, and in the `skins` folder next to `ponkotsu.exe` where Ponkotsu
+   is installed.
+3. Edit `skin.json` in your copy: add or change its `lines` and `chats` (and
+   its `personality`, if you like).
+4. **Tray menu → Change everyone to → Reload skins.** Your copy has the same
+   id as the bundled skin, so it replaces it: every character wearing that skin
+   now uses your lines.
+
+The lines in your copy are added to Ponkotsu's default lines; the defaults
+themselves can't be removed. Lines from **Settings → Your lines** are added
+too (they belong to the skin id). To undo your changes, delete your copy and
+reload the skins. To keep the original as well, give your copy a different
+folder name: it becomes a new skin in the menus.
+
+## Checking your skin
+
+- Invalid skins show up greyed out in the tray's **Change everyone to** menu
+  as "*name* (invalid)". Your skin keeps working if only some poses are
+  broken: those fall back to idle.
+- Problems in `pixelArt`, `grab`, `character`, `personality`, `lines` or
+  `chats` never make a skin invalid: the part Ponkotsu can't use is skipped.
+- Lines in `custom-lines.json` that can't work (an unknown category or
+  placeholder, or `{other}` where nobody else is involved) are skipped with a
+  warning, but stay in the file.
+- Running from source (`npm run tauri dev`), every validation message is
+  printed in the terminal with the exact field at fault.
+
+## Sharing skins
+
+Skins are just folders: zip yours and share it. Only use art you made or have
+the rights to. Please don't publish skins of characters owned by someone else.
+
+## Adding a bundled character
+
+The bundled characters aren't drawn in an image editor: each one is generated
+by a script, so every pose has exactly the same proportions and the important
+rules are checked automatically.
+
+### The pipeline
+
+| Step | Command | Writes |
+|---|---|---|
+| Art and `skin.json` | `node design/<id>/build.mjs` | `skins/<id>/*.svg` and `skins/<id>/skin.json` (with the character's voice added), plus `design/<id>/preview.html` |
+| Preview image | `node design/<id>/build.mjs --render` | also `design/<id>/preview.png` (headless Edge, or Chrome via `BROWSER=<path>`); it's for checking the art locally and isn't committed (`.gitignore`) |
+| Check every voice | `node design/voice.mjs` | nothing: prints a summary per character and fails on any problem |
+| README lineup | `node design/lineup/build.mjs` | `docs/images/skins-lineup.png` (add the new id to `SKINS` in that script first) |
+
+- **`design/<id>/build.mjs`** draws every pose with small SVG helpers
+  (outlined shapes, limbs along Bézier curves, tilts around the neck), writes
+  the SVGs and `skin.json`, and builds `preview.html`: every pose at full size
+  and at real size, with the effects the engine adds mocked up around them.
+  Each script's header describes the character and the checks it runs. Start a
+  new character from the closest existing script (`design/tree-frog/build.mjs`
+  is a good template).
+- **`design/<id>/voice.json`** holds what the character says: `character`,
+  `personality`, `lines` and `chats` (copied into `skin.json` by the build),
+  plus an `about` note on how it talks, for whoever writes its lines (not
+  copied). Don't edit those four fields in `skins/<id>/skin.json` directly:
+  the build regenerates them, and `node design/voice.mjs` fails when the two
+  files disagree.
+- **`design/voice.mjs`** parses every bundled `skin.json` with the app's own
+  parser and checks the voices against the rules below, including how many
+  lines each category has (the target ranges are `WANTED` in the script).
+- Each render uses its own throwaway browser profile, so several builds can
+  render at once. The Ice Pack build also writes the app and tray icons
+  (`design/icon/`); its header says how to refresh `src-tauri/icons/`.
+
+### Art rules
+
+- **Canvas and scale:** a 240×240 canvas with the feet on y = 228 (`anchor`
+  `[120, 228]`) and `height` 96, which is 0.4 CSS px per image px: the same
+  scale as the original ducks (220×240). In standing poses the lowest outline
+  touches y = 228 exactly.
+- **Poses:** `idle`, `blink`, `walk` (two frames, the first with the feet on
+  the image's left lifted), `talk`, `confused` (a head tilt), `headache`
+  (three frames played 1-2-3-2 at 6 fps), `held` and `sleep`. The head stays
+  still within a state (see [Rules](#rules)).
+- **No effects in the images:** the engine draws "?", "Zzz", sweat, throb
+  lines, bubbles and the shadow.
+- **Eyes:** let the engine draw the pupils (`eyes.positions`) in idle, walk,
+  talk, confused and held, and keep each pupil's whole travel area (its
+  radius plus `range`) clear of everything else. The newer characters'
+  builds each stop with an error if anything is drawn there (copy that check
+  into a new build). For sleepy, lidded eyes, use a thin,
+  flat lid that droops at the outer corner over a pale socket, and lower
+  `range` rather than thickening the lid: thick lids read as a frown.
+- **Shapes that read at 96 px:** raised arms, wings and flippers keep the
+  shape of the resting ones (wings as leaf shapes with a few feather
+  scallops), never uniform tubes with round ends, which read as noodles. A
+  small outlined shape inside the body reads as a hole: grow details out from
+  an edge instead.
+- **Held:** a picked-up character hangs from its grab point (by default a
+  point near the top of the head, straight above the anchor; see `grab`), so
+  the held pose has to look right hanging from there.
+- **Light and dark:** check the preview on both a light and a dark taskbar.
+- **Original designs only:** nothing that resembles an existing character or
+  mascot, in shape or in colour scheme.
+
+### Voice rules
+
+- **Short:** at most 40 characters, also with the longest names filled into
+  the placeholders (`design/voice.mjs` measures that).
+- **No noises:** the app has no sounds, and lines don't make or describe
+  animal or sound-effect noises (quack, squeak, honk, meow, beep, boing,
+  "zzz"...). Interjections ("hm", "eep!", "oh!") and actions ("\*yawn\*",
+  "\*jiggle\*") are fine.
+- **Never watching the user:** Ponkotsu only knows how long since the last
+  keyboard or mouse input, so no line may suggest it sees more: nothing about
+  typing, keys, clicks, the user's face, what they're doing or what's in their
+  windows ("you look tired", "I saw that", "nice email"). Window lines are
+  about the window as a ledge or a roof, never its contents. `welcomeBack`
+  lines don't say how long someone was away, and `breakNudge` lines are
+  gentle suggestions, never nagging.
+- **Its own prop only:** a line mentions another character's prop only in a
+  chat "with" that character. The checker goes by the first word of each
+  `prop`, so give a prop a distinctive one-word name ("leaf", not "cool wet
+  leaf"); lines can still describe it in full.
+- **Its own jokes:** no lines or jokes that another character or the
+  defaults in `src/engine/phrases.ts` already use, and no quotes, memes or
+  catchphrases.
+- **Chats:** 3-person chats are always `"with": "any"`, and a partner's
+  lines have to suit every character of that kind.
+- **How many:** about 200 lines per character, each category within its
+  range in `WANTED`.
