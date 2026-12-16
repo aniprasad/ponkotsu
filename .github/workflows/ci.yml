@@ -1,0 +1,68 @@
+# Quick checks on every push to main and every pull request, on Windows (the supported platform): the
+# lockfile uses only the public npm registry, the frontend builds, the bundled characters' lines pass the
+# voice check, and the Rust code is formatted, passes clippy and passes its unit tests. Installers are built
+# by the Release workflow instead.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    name: Build, lint & test
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Check the lockfile uses only the public npm registry
+        run: node tools/check-lockfile.mjs
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build frontend (type-check + bundle)
+        run: npm run build
+
+      - name: Check the bundled characters' lines
+        run: node design/voice.mjs
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - name: Check Rust formatting
+        working-directory: src-tauri
+        run: cargo fmt --all --check
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+
+      - name: Lint Rust (clippy)
+        working-directory: src-tauri
+        run: cargo clippy --locked --all-targets -- -D warnings
+
+      - name: Run Rust unit tests
+        working-directory: src-tauri
+        run: cargo test --locked

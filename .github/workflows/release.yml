@@ -1,0 +1,156 @@
+# Builds Ponkotsu for Windows and attaches the installers to a draft GitHub Release.
+# (macOS and Linux builds are pending; docs/ROADMAP.md lists what turning them back on needs.)
+#
+# To release: bump `version` in src-tauri/tauri.conf.json, commit, then push a matching tag
+# (`git tag v1.2.3 && git push origin v1.2.3`). When the builds finish, check the draft and publish it.
+# Running this workflow manually builds the version on the selected branch or tag into a draft release.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One release run at a time, even across tags and branches, so two runs can't fill the same draft.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  draft-release:
+    name: Create draft release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # create the draft release
+    outputs:
+      release-id: ${{ steps.release.outputs.id }}
+      tag: ${{ steps.release.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Creating the release once, up front, stops the parallel builds below from racing to create duplicates.
+      - name: Check the version and create the draft release
+        id: release
+        uses: actions/github-script@v9
+        env:
+          RELEASE_NOTES: |
+            **Download the Windows installer** from the assets below: the file ending in `_x64-setup.exe` (or `_x64_en-US.msi` if you prefer MSI). It runs on Windows 10 and 11.
+
+            These builds aren't code-signed yet, so Windows will warn you the first time you run the installer. See [First launch](${{ github.server_url }}/${{ github.repository }}#first-launch) for the one-time workaround.
+
+            macOS and Linux versions are pending.
+        with:
+          script: |
+            const fs = require('node:fs');
+
+            // Tauri takes the app version from tauri.conf.json, where it may also point to a package.json.
+            const conf = JSON.parse(fs.readFileSync('src-tauri/tauri.conf.json', 'utf8'));
+            let version = conf.version;
+            if (version?.endsWith('.json')) {
+              version = JSON.parse(fs.readFileSync(`src-tauri/${version}`, 'utf8')).version;
+            }
+            if (!version) {
+              core.setFailed('Set "version" in src-tauri/tauri.conf.json so the release can be tagged.');
+              return;
+            }
+            const tag = `v${version}`;
+
+            const ref = context.ref.startsWith('refs/tags/') ? context.ref.slice('refs/tags/'.length) : null;
+            if (ref && ref !== tag) {
+              core.setFailed(`Tag ${ref} doesn't match the app version (${version}). Bump the version in tauri.conf.json or push ${tag} instead.`);
+              return;
+            }
+
+            const { owner, repo } = context.repo;
+            const releases = await github.paginate(github.rest.repos.listReleases, { owner, repo, per_page: 100 });
+            const matching = releases.filter((r) => r.tag_name === tag);
+            const published = matching.find((r) => !r.draft);
+            if (published) {
+              // Publishing a draft made by a manual run creates the tag, which triggers this workflow again.
+              core.notice(`${tag} is already published, so there's nothing to build: ${published.html_url}`);
+              return;
+            }
+            if (matching.length > 1) {
+              core.setFailed(`There are ${matching.length} draft releases for ${tag}. Delete the extra drafts and run this workflow again.`);
+              return;
+            }
+            let release = matching[0];
+            // Re-runs reuse their draft; a draft from another commit would mix old and new installers.
+            if (release && release.target_commitish !== context.sha) {
+              core.setFailed(`The draft release for ${tag} was made from ${release.target_commitish}, not ${context.sha}. Delete that draft (or bump the version) and run this workflow again.`);
+              return;
+            }
+            release ??= (await github.rest.repos.createRelease({
+              owner,
+              repo,
+              tag_name: tag,
+              target_commitish: context.sha,
+              name: `${conf.productName} ${tag}`,
+              body: process.env.RELEASE_NOTES,
+              generate_release_notes: true,
+              draft: true,
+              prerelease: version.split('+')[0].includes('-'),
+            })).data;
+
+            core.notice(`Installers will be attached to the draft release: ${release.html_url}`);
+            core.setOutput('id', release.id);
+            core.setOutput('tag', tag);
+
+  build:
+    name: Build (${{ matrix.name }})
+    needs: draft-release
+    if: needs.draft-release.outputs.release-id != ''
+    permissions:
+      contents: write # upload installers to the draft release
+    strategy:
+      fail-fast: false
+      matrix:
+        # Windows only for now. docs/ROADMAP.md has the macOS and Linux entries to add back.
+        include:
+          - name: Windows x64
+            os: windows-latest
+            target: x86_64-pc-windows-msvc
+            args: ''
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          package-manager-cache: false # no dependency cache in a job that can write releases
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+          key: ${{ matrix.target }}
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      # Runs `npm run tauri build` (which builds the frontend first) and uploads the installers.
+      - name: Build and upload installers
+        uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          releaseId: ${{ needs.draft-release.outputs.release-id }}
+          tagName: ${{ needs.draft-release.outputs.tag }}
+          releaseDraft: true
+          args: ${{ matrix.args }}
