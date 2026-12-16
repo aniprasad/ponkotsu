@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Ponkotsu settings</title>
+    <link rel="icon" href="data:," />
+    <script type="module" src="/src/settings-ui/main.ts"></script>
+  </head>
+  <body>
+    <main class="page">
+      <p id="connecting" class="connecting" role="status">Connecting to Ponkotsu…</p>
+
+      <div id="content" class="content" hidden>
+        <section class="card" aria-labelledby="characters-title">
+          <h2 id="characters-title">Characters</h2>
+          <div class="field">
+            <div class="field-head">
+              <label for="size">Size</label>
+              <output id="size-value" for="size">100%</output>
+            </div>
+            <input id="size" type="range" min="70" max="150" step="5" value="100" aria-describedby="size-hint" />
+            <p id="size-hint" class="hint">Pixel stays crisp at whole sizes</p>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="personality-title">
+          <h2 id="personality-title">Personality</h2>
+          <fieldset class="choice">
+            <legend>Chattiness</legend>
+            <div class="segments">
+              <input id="chattiness-quiet" type="radio" name="chattiness" value="0.6" />
+              <label for="chattiness-quiet">Quiet</label>
+              <input id="chattiness-normal" type="radio" name="chattiness" value="1" />
+              <label for="chattiness-normal">Normal</label>
+              <input id="chattiness-chatty" type="radio" name="chattiness" value="1.4" />
+              <label for="chattiness-chatty">Chatty</label>
+            </div>
+          </fieldset>
+          <fieldset class="choice">
+            <legend>Naps</legend>
+            <div class="segments">
+              <input id="sleepiness-fewer" type="radio" name="sleepiness" value="0.6" />
+              <label for="sleepiness-fewer">Fewer</label>
+              <input id="sleepiness-normal" type="radio" name="sleepiness" value="1" />
+              <label for="sleepiness-normal">Normal</label>
+              <input id="sleepiness-more" type="radio" name="sleepiness" value="1.5" />
+              <label for="sleepiness-more">More</label>
+            </div>
+          </fieldset>
+        </section>
+
+        <section class="card" aria-labelledby="behaviour-title">
+          <h2 id="behaviour-title">Behaviour</h2>
+          <div class="switch-row">
+            <label for="cpuHeadaches">Get headaches when my computer is busy</label>
+            <input id="cpuHeadaches" type="checkbox" role="switch" aria-describedby="cpuHeadaches-hint" />
+            <p id="cpuHeadaches-hint" class="hint">Pokes still give them headaches.</p>
+          </div>
+          <div class="switch-row">
+            <label for="activityAwareness">Notice when I'm away</label>
+            <input
+              id="activityAwareness"
+              type="checkbox"
+              role="switch"
+              aria-describedby="activityAwareness-hint activity-unsupported"
+            />
+            <p id="activityAwareness-hint" class="hint">They nap while you're away and perk up when you're back.</p>
+          </div>
+          <div class="switch-row">
+            <label for="breakReminders">Gentle break reminders</label>
+            <input
+              id="breakReminders"
+              type="checkbox"
+              role="switch"
+              aria-describedby="breakReminders-hint activity-unsupported"
+            />
+            <p id="breakReminders-hint" class="hint">After a long stretch at the computer, as often as you choose.</p>
+          </div>
+          <fieldset id="breakEvery-choice" class="choice sub-choice">
+            <legend>Remind me every</legend>
+            <div class="segments four">
+              <input id="breakEvery-30" type="radio" name="breakEvery" value="30" />
+              <label for="breakEvery-30">30 min</label>
+              <input id="breakEvery-45" type="radio" name="breakEvery" value="45" />
+              <label for="breakEvery-45">45 min</label>
+              <input id="breakEvery-60" type="radio" name="breakEvery" value="60" />
+              <label for="breakEvery-60">60 min</label>
+              <input id="breakEvery-90" type="radio" name="breakEvery" value="90" />
+              <label for="breakEvery-90">90 min</label>
+            </div>
+          </fieldset>
+          <p id="activity-unsupported" class="notice" hidden>Not available on this system.</p>
+          <div class="switch-row">
+            <label for="climbWindows">Climb onto windows by themselves</label>
+            <input
+              id="climbWindows"
+              type="checkbox"
+              role="switch"
+              aria-describedby="climbWindows-hint windows-unsupported"
+            />
+            <p id="climbWindows-hint" class="hint">Now and then one hops up onto a window. Never the one you're using.</p>
+          </div>
+          <p id="windows-unsupported" class="notice" hidden>Not available on this system.</p>
+          <div class="switch-row">
+            <label for="lowPower">Low power mode</label>
+            <input id="lowPower" type="checkbox" role="switch" aria-describedby="lowPower-hint" />
+            <p id="lowPower-hint" class="hint">Slightly less smooth, uses less CPU</p>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="startup-title">
+          <h2 id="startup-title">Startup</h2>
+          <div class="switch-row">
+            <label for="autostart">Start Ponkotsu when I sign in</label>
+            <input id="autostart" type="checkbox" role="switch" aria-describedby="autostart-hint" />
+            <p id="autostart-hint" class="hint problem" hidden></p>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="lines-title">
+          <h2 id="lines-title">Your lines</h2>
+          <p class="hint intro">
+            Give a character more to say. Your lines are added to the ones it already has, and it picks them more often.
+          </p>
+          <div class="pickers">
+            <img id="lines-preview" class="preview" alt="" hidden />
+            <div class="field">
+              <label for="lines-skin">Character</label>
+              <select id="lines-skin"></select>
+            </div>
+            <div class="field">
+              <label for="lines-category">When</label>
+              <select id="lines-category"></select>
+            </div>
+          </div>
+
+          <p id="lines-unavailable" class="notice" role="alert" hidden></p>
+          <p id="lines-error" class="problem" role="alert" hidden></p>
+
+          <h3 id="yours-title">Yours</h3>
+          <ul id="yours" class="line-list" aria-labelledby="yours-title"></ul>
+          <p id="yours-empty" class="empty">None yet.</p>
+          <div class="add-line">
+            <input
+              id="new-line"
+              type="text"
+              maxlength="40"
+              autocomplete="off"
+              aria-label="New line"
+              aria-describedby="new-line-count new-line-help"
+            />
+            <button id="add-line" type="button" class="primary">Add</button>
+          </div>
+          <div class="add-meta">
+            <div id="tokens" class="tokens" role="group" aria-label="Insert a placeholder"></div>
+            <span id="new-line-count" class="count">0/40</span>
+          </div>
+          <p id="new-line-problem" class="problem" role="alert" hidden></p>
+          <p id="new-line-help" class="hint"></p>
+
+          <h3 id="builtin-title">Built in</h3>
+          <p class="hint builtin-hint">Plus some general lines everyone shares.</p>
+          <ul id="builtin" class="line-list readonly" aria-labelledby="builtin-title"></ul>
+          <p id="builtin-empty" class="empty">None of its own for this one.</p>
+        </section>
+
+        <footer class="footer">
+          <div class="footer-actions">
+            <button id="open-skins" type="button">Open skins folder</button>
+            <button id="reset" type="button" aria-expanded="false" aria-controls="reset-confirm">
+              Reset settings to defaults…
+            </button>
+          </div>
+          <div
+            id="reset-confirm"
+            class="confirm"
+            role="alertdialog"
+            aria-labelledby="reset-question"
+            aria-describedby="reset-detail"
+            hidden
+          >
+            <p id="reset-question" class="confirm-question">Reset settings to their defaults?</p>
+            <p id="reset-detail" class="hint">Size, personality, behaviour and startup go back to how they started. Your lines are kept.</p>
+            <div class="confirm-actions">
+              <button id="reset-cancel" type="button">Cancel</button>
+              <button id="reset-yes" type="button" class="danger">Reset</button>
+            </div>
+          </div>
+          <p class="privacy">
+            Ponkotsu only checks how long it's been since you last used the keyboard or mouse, and where your windows
+            are, so the characters can sit on them. It never sees what you type or what's in your windows, and nothing
+            leaves your computer.
+          </p>
+          <p id="version" class="version"></p>
+        </footer>
+      </div>
+
+      <p id="announce" class="visually-hidden" role="status"></p>
+    </main>
+  </body>
+</html>

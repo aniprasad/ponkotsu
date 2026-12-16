@@ -1,0 +1,532 @@
+/* The settings window. Light and dark follow the system; --bg must match the
+   colours painted before the page loads (src-tauri/src/settings_window.rs). */
+:root {
+  color-scheme: light dark;
+  --bg: #f7f5f0;
+  --card: #ffffff;
+  --text: #24211c;
+  --muted: #645e55;
+  --line: #e4dfd5;
+  --field: #ffffff;
+  --field-line: #c4bdb1;
+  /* Edges that show where a control is (switch track, text box): at least 3:1 against the card. */
+  --control-line: #8a8479;
+  --accent: #b45309;
+  --on-accent: #ffffff;
+  --mine: #fdf1de;
+  --danger: #b42318;
+  --on-danger: #ffffff;
+  --focus: #1f6fd0;
+  --radius: 10px;
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1e1e21;
+    --card: #28282d;
+    --text: #ecebe7;
+    --muted: #aaa69e;
+    --line: #3b3b42;
+    --field: #1f1f23;
+    --field-line: #5a5a63;
+    --control-line: #7a7a84;
+    --accent: #f2b24c;
+    --on-accent: #22180a;
+    --mine: #3a3022;
+    --danger: #ff9a8f;
+    --on-danger: #2a0f0c;
+    --focus: #8ab8ff;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.page {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 16px 16px 24px;
+}
+
+.content {
+  display: grid;
+  gap: 12px;
+}
+
+.connecting {
+  color: var(--muted);
+  text-align: center;
+  margin-top: 40vh;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 16px 14px;
+}
+
+h2 {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+
+h3 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 14px 0 6px;
+}
+
+p {
+  margin: 0;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 12.5px;
+  margin-top: 2px;
+}
+
+/* Long words (file paths in messages) wrap instead of widening the page. */
+.hint,
+.notice,
+.problem {
+  overflow-wrap: anywhere;
+}
+
+.intro {
+  margin-bottom: 10px;
+}
+
+.notice {
+  font-size: 12.5px;
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--mine);
+}
+
+.problem {
+  color: var(--danger);
+  font-size: 12.5px;
+  margin-top: 4px;
+}
+
+.empty {
+  color: var(--muted);
+  font-size: 12.5px;
+  font-style: italic;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------- controls */
+
+label,
+legend {
+  font-weight: 500;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+}
+
+.field-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+output {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+input[type="range"] {
+  width: 100%;
+  margin: 4px 0 0;
+  accent-color: var(--accent);
+}
+
+select,
+input[type="text"] {
+  font: inherit;
+  color: var(--text);
+  background: var(--field);
+  border: 1px solid var(--control-line);
+  border-radius: 8px;
+  padding: 6px 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+button {
+  font: inherit;
+  color: var(--text);
+  background: var(--field);
+  border: 1px solid var(--field-line);
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--muted);
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+button.danger {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: var(--on-danger);
+  font-weight: 600;
+}
+
+button:disabled,
+input:disabled,
+select:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Choices shown as a segmented control. The radios stay focusable; arrow keys move between them. */
+.choice {
+  border: 0;
+  padding: 0;
+  margin: 0 0 10px;
+  min-width: 0;
+}
+
+.choice:last-child {
+  margin-bottom: 0;
+}
+
+.choice legend {
+  padding: 0;
+  margin-bottom: 4px;
+}
+
+.segments {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--field-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.segments input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+
+.segments label {
+  text-align: center;
+  padding: 6px 8px;
+  cursor: pointer;
+  font-weight: 400;
+  border-left: 1px solid var(--field-line);
+}
+
+.segments label:first-of-type {
+  border-left: 0;
+}
+
+.segments input:checked + label {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.segments input:focus-visible + label {
+  outline: 2px solid var(--focus);
+  outline-offset: -3px;
+}
+
+.segments.four {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.segments input:disabled + label,
+.choice:disabled legend {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* A choice that belongs to the switch right above it. */
+.sub-choice {
+  margin: 0 0 8px;
+}
+
+/* On/off rows: the label and its hint on the left, the switch on the right. */
+.switch-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 12px;
+  align-items: center;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.switch-row:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.switch-row label {
+  grid-column: 1;
+  grid-row: 1;
+  cursor: pointer;
+}
+
+.switch-row input {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.switch-row .hint {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+input[role="switch"] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 40px;
+  height: 22px;
+  margin: 0;
+  border-radius: 11px;
+  background: var(--control-line);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+input[role="switch"]::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+  transition: transform 0.15s;
+}
+
+input[role="switch"]:checked {
+  background: var(--accent);
+}
+
+/* The knob stands out from the track in both states and themes. */
+input[role="switch"]:checked::before {
+  transform: translateX(18px);
+  background: var(--on-accent);
+}
+
+/* ------------------------------------------------------- your lines */
+
+.pickers {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr;
+  gap: 10px;
+  align-items: end;
+}
+
+.pickers:not(:has(.preview:not([hidden]))) {
+  grid-template-columns: 1fr 1fr;
+}
+
+.preview {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+/* Narrow windows: the picture and the character on one row, the situation below. */
+@media (max-width: 420px) {
+  .pickers,
+  .pickers:not(:has(.preview:not([hidden]))) {
+    grid-template-columns: auto 1fr;
+  }
+  .pickers .field:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.line-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.line-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 4px 10px;
+  border-radius: 8px;
+  background: var(--mine);
+  overflow-wrap: anywhere;
+}
+
+.line-list .text {
+  flex: 1;
+}
+
+.line-list button {
+  padding: 2px 8px;
+  font-size: 12.5px;
+}
+
+.line-list.readonly {
+  max-height: 11em;
+  overflow-y: auto;
+}
+
+.builtin-hint {
+  margin: -2px 0 6px;
+}
+
+.line-list.readonly li {
+  background: transparent;
+  border: 1px dashed var(--line);
+  padding: 3px 10px;
+}
+
+.add-line {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.add-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.tokens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.tokens button {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 12px;
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+
+.count {
+  color: var(--muted);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.count.full {
+  color: var(--danger);
+}
+
+/* ----------------------------------------------------------- footer */
+
+.footer {
+  display: grid;
+  gap: 10px;
+  padding: 2px 2px 0;
+}
+
+.footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.confirm {
+  background: var(--card);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+}
+
+.confirm-question {
+  font-weight: 600;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.privacy,
+.version {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+/* Windows high contrast and other forced colours. */
+@media (forced-colors: active) {
+  input[role="switch"] {
+    border: 1px solid CanvasText;
+    background: Canvas;
+  }
+  input[role="switch"]::before {
+    background: CanvasText;
+  }
+  input[role="switch"]:checked {
+    background: Highlight;
+  }
+  input[role="switch"]:checked::before {
+    background: HighlightText;
+  }
+  .segments input:checked + label {
+    background: Highlight;
+    color: HighlightText;
+  }
+}
