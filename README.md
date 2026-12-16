@@ -185,7 +185,9 @@ cargo test --locked
 
 1. Bump `version` in `src-tauri/tauri.conf.json` and commit.
 2. Tag that commit with the same version and push the tag: `git tag v1.2.3 && git push origin v1.2.3`.
-3. The [Release workflow](.github/workflows/release.yml) builds the Windows installers (`.exe` and `.msi`) into a **draft** release. Try them out, then publish the draft.
+3. The [Release workflow](.github/workflows/release.yml) builds the Windows installers (`.exe` and `.msi`) into a **draft** release. Try them out, then publish the draft. You can also run the workflow by hand from the **Actions** tab to build a draft from a branch; publishing that draft creates the tag.
+
+Only share installers built by the Release workflow. A local `npm run tauri build` is fine for trying things out, but the app it makes contains your computer's file paths (your user name, for example), as Rust programs keep them for their error messages.
 
 ## License
 
