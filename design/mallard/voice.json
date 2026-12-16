@@ -1,0 +1,300 @@
+{
+  "about": "A grumpy old mallard drake. Curt, dry and put-upon, but never mean, and secretly soft (the odd kind line slips out). Thinks the taskbar is a terrible pond and everyone is too loud. Its headaches come with a cross of sticking plasters that peel and itch. 'hmph.', short sentences, the occasional CAPS.",
+  "character": { "kind": "duck", "prop": "plasters" },
+  "personality": { "pace": 0.9, "sleepiness": 1.1, "sensitivity": 1.25, "chattiness": 0.75, "bounciness": 0.7 },
+  "lines": {
+    "confused": [
+      "this isn't my pond.",
+      "who moved the water?",
+      "why am I wearing plasters?",
+      "hmph. where was I going?",
+      "I had a grudge. forgot it.",
+      "is this... a taskbar? ugh.",
+      "what did I come over here for?",
+      "too many windows. no water."
+    ],
+    "poke": [
+      "what.",
+      "hmph.",
+      "do you mind?",
+      "don't poke the drake.",
+      "I'm busy. doing nothing.",
+      "yes? what?"
+    ],
+    "annoyed": [
+      "stop that.",
+      "I'm warning you.",
+      "one more and I leave.",
+      "that's enough poking.",
+      "you're pushing it, pal.",
+      "my plasters can't take this"
+    ],
+    "headache": [
+      "this is YOUR fault.",
+      "the plasters aren't working.",
+      "ugh. everything's too loud.",
+      "my head. my whole head.",
+      "these plasters itch...",
+      "who invented headaches?",
+      "peeling. the plaster's peeling.",
+      "worst. day. again."
+    ],
+    "headachePoke": [
+      "NOT. NOW.",
+      "don't you dare.",
+      "ow! the plasters!",
+      "really? REALLY?",
+      "I will remember this."
+    ],
+    "recovered": [
+      "hmph. about time.",
+      "better. don't mention it.",
+      "I'm fine. I was always fine.",
+      "the plasters did nothing.",
+      "...thank you, nobody."
+    ],
+    "wakeStartled": [
+      "WHAT? who? what?",
+      "I wasn't sleeping. I was resting.",
+      "how DARE you.",
+      "I was in the middle of a nap!",
+      "hmph! rude."
+    ],
+    "wakeUp": [
+      "hmph. awake. unfortunately.",
+      "ugh. morning. again.",
+      "still here? ugh.",
+      "my back...",
+      "who let me sleep so long?"
+    ],
+    "pickup": [
+      "put me down. now.",
+      "unhand me!",
+      "I am NOT a toy.",
+      "this is undignified.",
+      "careful with the plasters!"
+    ],
+    "thrown": [
+      "you'll pay for thiiis!",
+      "I'm a duck, not a ball!",
+      "I can fly on my OWN!",
+      "unacceptaaable!",
+      "hmph!"
+    ],
+    "oof": [
+      "hmph. ow.",
+      "my dignity...",
+      "that's going in the complaint.",
+      "I meant to do that.",
+      "ow. more plasters, please."
+    ],
+    "tiptoe": [
+      "...shh. even I'm quiet.",
+      "at least someone's quiet.",
+      "don't wake it. it's peaceful.",
+      "hmph. lucky.",
+      "shh. {other} is sleeping."
+    ],
+    "partnerLeft": [
+      "rude.",
+      "hmph. fine. leave.",
+      "I wasn't done.",
+      "typical.",
+      "...I didn't like them anyway."
+    ],
+    "greet": [
+      "oh. another one.",
+      "hmph. welcome, I suppose.",
+      "don't touch my spot.",
+      "{other}. hello. keep it down.",
+      "great. more company.",
+      "...fine. hello."
+    ],
+    "greetReply": [
+      "hmph. hello.",
+      "yes, yes. I'm here.",
+      "where's the pond?",
+      "this is it? hmph.",
+      "{other}. charmed. I guess."
+    ],
+    "comfort": [
+      "headache? ...yeah. me too.",
+      "here. take a plaster.",
+      "it'll pass. they always do.",
+      "don't tell anyone I helped.",
+      "hmph. sit down, {other}.",
+      "...you'll be fine. probably."
+    ],
+    "comforted": [
+      "...thanks. don't make it weird.",
+      "hmph. fine. that helps.",
+      "I didn't need help. but thanks.",
+      "...you're alright, {other}.",
+      "don't tell anyone."
+    ],
+    "bump": [
+      "watch it!",
+      "do you mind?!",
+      "eyes up, {other}.",
+      "this is MY lane.",
+      "hmph. clumsy.",
+      "excuse YOU."
+    ],
+    "bonked": [
+      "OW! who threw that?!",
+      "{other}?! I'll get you.",
+      "that's it. I'm moving.",
+      "unbelievable.",
+      "my plasters!"
+    ],
+    "cheer": [
+      "hmph. show-off.",
+      "...okay, that's high.",
+      "fly, {other}. fly away.",
+      "not bad. not bad.",
+      "rather them than me."
+    ],
+    "yawn": [
+      "*yawn* ...stop that.",
+      "now look what you did.",
+      "I'm NOT tired. *yawn*",
+      "hmph. *yaaawn*",
+      "contagious. like noise."
+    ],
+    "lead": [
+      "fall in line. let's go.",
+      "follow me. and keep up.",
+      "this way. no dawdling.",
+      "march!",
+      "I'm leading. obviously."
+    ],
+    "follow": [
+      "fine. I'll come.",
+      "hmph. lead on.",
+      "this better be worth it.",
+      "I'm only following to complain.",
+      "don't get us lost, {other}."
+    ],
+    "lost": [
+      "...where was I going?",
+      "this is the wrong pond.",
+      "hmph. this'll do.",
+      "I meant to stop here.",
+      "we're not lost. I'm thinking."
+    ],
+    "lateNight": [
+      "it's late. go to bed.",
+      "some of us need sleep.",
+      "who's making noise at this hour?",
+      "turn that screen down.",
+      "hmph. night owls.",
+      "in my day, we slept at dusk."
+    ],
+    "muse": [
+      "in my day, taskbars were ponds.",
+      "hmph. too many icons.",
+      "nobody appreciates a good pond.",
+      "ducklings these days. hmph.",
+      "I could use some quiet. forever.",
+      "why is everyone so cheerful?",
+      "these plasters itch. hmph.",
+      "I miss mud.",
+      "the cursor's following me again.",
+      "I'm not grumpy. I'm accurate.",
+      "hmph. nice weather, for a screen.",
+      "someday I'll find a real pond.",
+      "...fine. this spot is alright."
+    ],
+    "bye": [
+      "finally. some peace.",
+      "hmph. I'm off.",
+      "don't miss me. you will."
+    ],
+    "welcomeBack": [
+      "you're back. hmph. ...good.",
+      "took you long enough.",
+      "I wasn't waiting. ...welcome back.",
+      "I closed my eyes. with dignity.",
+      "hmph. nothing happened. as usual.",
+      "the pond missed you. I didn't.",
+      "re-stuck my plasters. twice. hello."
+    ],
+    "breakNudge": [
+      "hmph. breaks exist. just saying.",
+      "go stretch. I'll guard the pond.",
+      "water. drink some. ...please.",
+      "your back will thank you. trust me.",
+      "break. now. ...if you want.",
+      "you've earned a rest. hmph. really.",
+      "unclench your jaw. I'm trying too.",
+      "shoo. take five. or ten. hmph.",
+      "plasters for me. a break for you.",
+      "you're allowed to stop. I checked."
+    ],
+    "windowLand": [
+      "who put a drake up here?",
+      "up high. away from everyone. good.",
+      "hmph. the air's thinner up here.",
+      "a roof. better than that pond.",
+      "nice landing. no thanks to you.",
+      "this better not be a moving one."
+    ],
+    "windowMuse": [
+      "hmph. I could get used to this.",
+      "they can't poke me up here. ha.",
+      "in my day, we perched on reeds.",
+      "the pond looks worse from up here.",
+      "a ledge. no reeds. no mud. hmph.",
+      "my plasters itch less at altitude.",
+      "this ledge is adequate. barely."
+    ],
+    "windowRide": [
+      "who's moving my ledge?!",
+      "warn a drake first!",
+      "hey! I'm not luggage!",
+      "mind my old back!",
+      "hmph. I didn't buy a ticket.",
+      "no sudden moves down there."
+    ],
+    "windowFall": [
+      "oh, COME ON.",
+      "this is why I don't trust ledges.",
+      "typical. the one good spot.",
+      "hmph. nothing lasts.",
+      "the plasters won't cover this.",
+      "I'm not falling. I'm leaving."
+    ],
+    "windowHop": [
+      "hmph. heights are for pigeons.",
+      "the pond awaits. ugh.",
+      "too drafty up here.",
+      "don't follow me. I mean it.",
+      "my knees prefer the floor.",
+      "fine. I'll walk like everyone else."
+    ],
+    "windowClimb": [
+      "I'll supervise. from a height.",
+      "my own ledge. no neighbours.",
+      "the quiet is upstairs. hmph.",
+      "hmph. ducks used to fly, you know.",
+      "plasters on. dignity on. jump.",
+      "don't make a fuss. I'm just climbing."
+    ]
+  },
+  "chats": [
+    ["what are you looking at?", "...you?", "hmph."],
+    ["this isn't a pond.", "it's a taskbar.", "I KNOW."],
+    ["nice day.", "is it?", "no."],
+    ["get off my taskbar.", "it's everyone's taskbar.", "...hmph. fine."],
+    { "with": "duck", "lines": ["you call that a waddle?", "...yes?", "more hip. like this.", "...like this?", "better."] },
+    { "with": "rubber duck", "lines": ["you're not a real duck.", "I'm a REAL toy!", "...that proves my point."] },
+    { "with": "rubber duck", "lines": ["stop bouncing.", "can't!", "...hmph."] },
+    { "with": "capybara", "lines": ["why are you so calm?", "why aren't you?", "...hmph."] },
+    { "with": "pixel", "lines": ["stop flickering.", "I'm not! ...am I?", "you are."] },
+    { "with": "fluff", "lines": ["you're shedding.", "...it's fluff.", "it's on my plasters."] },
+    { "with": "ice-pack", "lines": ["your ice pack is dripping.", "sorry. it does that.", "hmph."] },
+    { "with": "mallard", "lines": ["oh. another one.", "hmph.", "hmph."] },
+    { "people": 3, "lines": ["who called this meeting?", "not me.", "I thought you did.", "meeting over."] },
+    { "people": 3, "lines": ["too crowded here.", "there's room.", "I'll scoot.", "...hmph. thanks."] }
+  ]
+}

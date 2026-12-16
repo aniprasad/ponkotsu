@@ -1,0 +1,329 @@
+{
+  "name": "Capybara",
+  "author": "Ponkotsu",
+  "height": 96,
+  "anchor": [120, 214],
+  "facing": "front",
+  "shadow": true,
+  "states": {
+    "idle": "idle.svg",
+    "blink": "blink.svg",
+    "walk": ["walk-1.svg", "walk-2.svg"],
+    "talk": "talk.svg",
+    "confused": "confused.svg",
+    "headache": ["headache-1.svg", "headache-2.svg", "headache-3.svg", "headache-2.svg"],
+    "held": "held.svg",
+    "sleep": "sleep.svg"
+  },
+  "fps": { "walk": 6, "headache": 6 },
+  "eyes": {
+    "color": "#2A170C",
+    "radius": 5.5,
+    "range": 5,
+    "positions": {
+      "idle": [[80, 82], [160, 82]],
+      "walk": [[80, 82], [160, 82]],
+      "talk": [[80, 82], [160, 82]],
+      "confused": [[65.8, 89.4], [144.8, 76.9]],
+      "held": [[80, 65], [160, 65]]
+    }
+  },
+  "character": { "kind": "capybara", "prop": "yuzu" },
+  "personality": { "pace": 0.6, "sleepiness": 1.4, "sensitivity": 0.35, "chattiness": 0.6, "bounciness": 0.5 },
+  "lines": {
+    "confused": [
+      "hm. where was I going?",
+      "did I walk here? okay.",
+      "...is the yuzu still on? yes.",
+      "I forgot. that's fine.",
+      "hm. a thought. it left.",
+      "was I sitting? I'll sit.",
+      "where's the warm water?"
+    ],
+    "poke": [
+      "hm.",
+      "oh. hello.",
+      "...yes?",
+      "careful. the yuzu.",
+      "a poke. okay.",
+      "no rush."
+    ],
+    "annoyed": [
+      "...that's a lot of poking.",
+      "hm. please stop.",
+      "the yuzu is wobbling.",
+      "I'm calm. still. mostly.",
+      "gently, please."
+    ],
+    "headache": [
+      "the yuzu helps. a little.",
+      "oh. a headache. how unusual.",
+      "I'll just... sit with it.",
+      "even calm has limits.",
+      "this will pass. slowly.",
+      "hm. my head is busy."
+    ],
+    "headachePoke": [
+      "...not now, friend.",
+      "hm. ow.",
+      "please. slowly.",
+      "the yuzu felt that.",
+      "...breathe. breathe."
+    ],
+    "recovered": [
+      "there. it passed.",
+      "hm. better.",
+      "all calm again.",
+      "the yuzu didn't even fall.",
+      "okay. back to sitting."
+    ],
+    "wakeStartled": [
+      "oh. I'm awake. okay.",
+      "...hm? morning?",
+      "no rush. I'm up.",
+      "I was having a nice dream.",
+      "...the yuzu's still here."
+    ],
+    "wakeUp": [
+      "mm. good nap.",
+      "*slow yawn*",
+      "...still here. good.",
+      "hm. one more nap later.",
+      "the yuzu stayed. nice."
+    ],
+    "pickup": [
+      "oh. up we go.",
+      "...I'm lifted. okay.",
+      "mind the yuzu, please.",
+      "hm. nice view.",
+      "no hurry."
+    ],
+    "thrown": [
+      "oh. I'm flying.",
+      "hm. this is new.",
+      "...wheee.",
+      "the yuzu! ...still on.",
+      "okay. okay. okay."
+    ],
+    "oof": [
+      "oof. fine.",
+      "...landed. okay.",
+      "hm. the floor is firm.",
+      "the yuzu stayed on.",
+      "...no harm done."
+    ],
+    "tiptoe": [
+      "rest well, friend.",
+      "hm. a good nap.",
+      "shh. slowly.",
+      "...I'll nap next to them.",
+      "shh. {other} is resting."
+    ],
+    "partnerLeft": [
+      "...okay. bye.",
+      "hm. they'll be back.",
+      "that's fine.",
+      "...quiet is nice too.",
+      "I'll keep the thought."
+    ],
+    "greet": [
+      "hello. welcome.",
+      "come. sit with us.",
+      "hello, {other}. no rush.",
+      "...a new friend. nice.",
+      "there's room for everyone.",
+      "hm. hello there."
+    ],
+    "greetReply": [
+      "...hello.",
+      "hm. hello. nice here.",
+      "thank you. I'll sit.",
+      "oh. hello, {other}.",
+      "hello. is it warm here?"
+    ],
+    "comfort": [
+      "sit with me.",
+      "breathe. slowly.",
+      "it'll pass. it always does.",
+      "want to hold my yuzu?",
+      "I'm here, {other}.",
+      "no rush to feel better."
+    ],
+    "comforted": [
+      "...thank you.",
+      "hm. that helps.",
+      "you're kind, {other}.",
+      "I'll be fine. slowly.",
+      "...nice. thank you."
+    ],
+    "bump": [
+      "oh. sorry, friend.",
+      "hm. we met.",
+      "...after you.",
+      "no harm. go ahead.",
+      "pardon me, {other}."
+    ],
+    "bonked": [
+      "oh. a friend fell on me.",
+      "...hello, {other}.",
+      "hm. that's okay.",
+      "the yuzu held.",
+      "...are you okay?"
+    ],
+    "cheer": [
+      "oh. look at them go.",
+      "hm. very high.",
+      "...wheee, {other}.",
+      "good flying.",
+      "slowly... slowly... yay."
+    ],
+    "yawn": [
+      "*yawn* ...good idea.",
+      "mm. *slow yawn*",
+      "a yawn. a nap soon.",
+      "...that was nice. *yawn*",
+      "hm. naptime, then."
+    ],
+    "lead": [
+      "come. this way. slowly.",
+      "follow me. no rush.",
+      "let's walk. somewhere.",
+      "I know a warm spot.",
+      "...okay. let's go."
+    ],
+    "follow": [
+      "okay. I'll come.",
+      "slowly... coming.",
+      "lead the way, {other}.",
+      "...a walk. nice.",
+      "I'll follow. at my pace."
+    ],
+    "lost": [
+      "hm. I forgot. that's fine.",
+      "this is a nice spot too.",
+      "...let's just sit here.",
+      "hm. no destination. okay.",
+      "the walk was the point."
+    ],
+    "lateNight": [
+      "it's late. rest now.",
+      "the night is quiet. nice.",
+      "...you should sleep too.",
+      "hm. moon time.",
+      "even the yuzu is sleepy."
+    ],
+    "muse": [
+      "hm. warm water would be nice.",
+      "the yuzu and I. we're fine.",
+      "everything passes. slowly.",
+      "...sitting is a kind of walking.",
+      "no rush. for anything.",
+      "hm. birds would like it here.",
+      "the cursor seems busy. hm.",
+      "I could sit here a long time.",
+      "a yuzu bath. someday.",
+      "...nice.",
+      "breathe in. breathe out. hm.",
+      "everyone is welcome. even you."
+    ],
+    "bye": [
+      "bye. no rush.",
+      "...off to a warm bath.",
+      "see you, friends."
+    ],
+    "welcomeBack": [
+      "*slow blink* ...welcome back.",
+      "hm. you're back. no rush.",
+      "hello. the yuzu is pleased.",
+      "we napped. it was nice. hello.",
+      "everything's where you left it. hm.",
+      "...hm? hello, friend.",
+      "it's nicer with you here."
+    ],
+    "breakNudge": [
+      "pause a moment? it'll all wait.",
+      "look out a window. a real one.",
+      "a slow walk? I'll come along.",
+      "slowly is also a speed. hm.",
+      "the yuzu rests. you could too.",
+      "hm. let your shoulders drop. slowly.",
+      "no rush. but a breather sounds nice.",
+      "water a plant. or just admire one.",
+      "somewhere quiet for a minute? hm.",
+      "the day is long. rest in the middle."
+    ],
+    "windowLand": [
+      "hm. up here now. okay.",
+      "oh. a perch. thank you.",
+      "high up. still calm. good.",
+      "a window seat. nice.",
+      "...a roof. sure.",
+      "the yuzu approves."
+    ],
+    "windowMuse": [
+      "sitting up high is still sitting.",
+      "the yuzu has never been this high.",
+      "the cursor visits. hello, cursor.",
+      "the window holds me up. kind of it.",
+      "no rush to come down. no rush at all.",
+      "if this were warm water... hm. nice.",
+      "I'll stay till the yuzu gets bored."
+    ],
+    "windowRide": [
+      "a ride. how kind.",
+      "no rush, window.",
+      "the yuzu doesn't mind. nor do I.",
+      "the scenery changes. I don't.",
+      "I'll hold the yuzu. you steer."
+    ],
+    "windowFall": [
+      "oh. the window had to go. okay.",
+      "no panic. ...no panic.",
+      "I'm falling. I'll allow it.",
+      "the yuzu and I are falling. hm.",
+      "everything passes. even windows.",
+      "hm. gravity. very sure of itself."
+    ],
+    "windowHop": [
+      "...that was a nice visit.",
+      "down. at my own pace.",
+      "I'll sit somewhere lower now.",
+      "I'll be on the floor. visit me.",
+      "the window needs a rest from me.",
+      "hm. a hop. a small one."
+    ],
+    "windowClimb": [
+      "a change of floor. hm. nice.",
+      "breathe in... breathe out... hop.",
+      "even capybaras climb. sometimes.",
+      "someone should keep the window company.",
+      "the floor will wait. it's good at that.",
+      "I'll be back down. eventually."
+    ]
+  },
+  "chats": [
+    ["hello.", "hi.", "...", "this is nice."],
+    ["no rush.", "for what?", "anything."],
+    ["want to sit?", "here?", "anywhere is fine."],
+    ["the yuzu stays on. always.", "how?", "patience."],
+    { "with": "duck", "lines": ["you can sit on me.", "really?", "everyone does."] },
+    { "with": "duck", "lines": ["do you like water?", "...I'm a duck.", "me too. we're the same.", "...okay."] },
+    { "with": "rubber duck", "lines": ["you bounce a lot.", "is that bad?", "no. just a lot."] },
+    { "with": "rubber duck", "lines": ["warm bath later?", "YES!", "...with yuzu.", "YES!!"] },
+    { "with": "mallard", "lines": ["you seem tense.", "I'm fine.", "...sit with me.", "...fine."] },
+    { "with": "pixel", "lines": ["you're shaking.", "I'm processing!", "process slower."] },
+    { "with": "fluff", "lines": ["...nap?", "...nap.", "*dozes off*"] },
+    {
+      "with": "ice-pack",
+      "lines": [
+        "how's the head?",
+        "it hurts.",
+        "mm. mine has a yuzu.",
+        "...does that help?",
+        "no. but it smells nice."
+      ]
+    },
+    { "with": "capybara", "lines": ["...", "...", "nice."] },
+    { "people": 3, "lines": ["let's all just... sit.", "okay.", "okay.", "..."] }
+  ]
+}

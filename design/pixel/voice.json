@@ -1,0 +1,303 @@
+{
+  "about": "A jittery retro sprite. Fast, twitchy and a bit glitchy; talks in game and computer terms (loading, lag, respawn, high score, -1 HP). Proud of being retro, never 'blocky', and very aware of its sharp corners. Grabs an ice bag when its head hurts, so it is the only one besides Ice Pack that mentions ice. Short bursts and lots of exclamation marks.",
+  "character": { "kind": "duck", "prop": "ice bag" },
+  "personality": { "pace": 1.35, "sleepiness": 0.6, "sensitivity": 1.3, "chattiness": 1.3, "bounciness": 1.3 },
+  "lines": {
+    "confused": [
+      "error: thought not found",
+      "loading... loading...",
+      "did I skip a frame?",
+      "where's my save point?",
+      "lag. brain lag.",
+      "which button was walk?",
+      "{name}.exe stopped responding",
+      "am I in the right window?",
+      "is this level one?"
+    ],
+    "poke": [
+      "whoa! glitch!",
+      "input detected!",
+      "hey! that's my hitbox!",
+      "is that the cursor?!",
+      "hit registered!",
+      "!",
+      "!?"
+    ],
+    "annoyed": [
+      "stop! I'll glitch!",
+      "too many inputs!",
+      "error! error!",
+      "my pixels are rattling!",
+      "button mashing detected",
+      "I'm about to crash..."
+    ],
+    "headache": [
+      "8-bit headache...",
+      "ice bag: equipped.",
+      "my pixels hurt...",
+      "frame rate dropping...",
+      "too many sprites on screen",
+      "need more ice. 8 bits of it.",
+      "system overheating...",
+      "lag spike... in my head..."
+    ],
+    "headachePoke": [
+      "critical hit!",
+      "ow! lost a life!",
+      "don't! the ice bag's tilting!",
+      "ERROR. OW. ERROR.",
+      "health bar: low!"
+    ],
+    "recovered": [
+      "reboot complete!",
+      "head: 100% again.",
+      "ice bag: unequipped.",
+      "back online!",
+      "respawned. what happened?",
+      "glitch fixed. probably."
+    ],
+    "wakeStartled": [
+      "I'm up! booting!",
+      "sleep mode off!",
+      "what?! who?! where?!",
+      "wasn't asleep! screensaver!",
+      "I'm loading! wait!"
+    ],
+    "wakeUp": [
+      "boot sequence complete.",
+      "low battery... recharged!",
+      "loading morning...",
+      "did I save before sleeping?",
+      "system ready."
+    ],
+    "pickup": [
+      "new level unlocked!",
+      "whoa! I'm airborne!",
+      "mind my corners!",
+      "out of bounds!",
+      "I can see the pixels!",
+      "!"
+    ],
+    "thrown": [
+      "speed boost!",
+      "wheee! max speed!",
+      "physics glitch!",
+      "I'm off-screen!",
+      "aaa! no save point!"
+    ],
+    "oof": [
+      "-1 HP",
+      "nailed it. 10 points.",
+      "landing: not optimal.",
+      "corner first. ow.",
+      "ow. collision."
+    ],
+    "tiptoe": [
+      "sleep mode. shh...",
+      "stealth mode on.",
+      "quiet steps. quiet bits.",
+      "shh... they're recharging",
+      "don't wake {other}..."
+    ],
+    "partnerLeft": [
+      "connection lost.",
+      "player 2 left the game.",
+      "hello? lag?",
+      "...talking to a void.",
+      "error 404: friend not found"
+    ],
+    "greet": [
+      "new player joined!",
+      "hi! hi! welcome!",
+      "a new sprite! hi, {other}!",
+      "player 2! finally!",
+      "welcome! mind the corners.",
+      "you loaded in! nice!"
+    ],
+    "greetReply": [
+      "hi! loading in...",
+      "player joined! that's me!",
+      "hi! am I rendered yet?",
+      "hello! did I spawn right?",
+      "hi, {other}! nice graphics!"
+    ],
+    "comfort": [
+      "want my ice bag? +1 ice.",
+      "reboot your head. it works.",
+      "you'll respawn. I promise.",
+      "{other}, hang in there!",
+      "it's just lag. it passes.",
+      "low health? rest a bit."
+    ],
+    "comforted": [
+      "thanks! +1 health.",
+      "buffering... better.",
+      "you're a good player 2.",
+      "thanks, {other}. +1 friend.",
+      "recovering... slowly..."
+    ],
+    "bump": [
+      "collision!",
+      "sorry! hitbox too big!",
+      "oops! clipped you!",
+      "my corners! sorry!",
+      "bump! -1 HP. sorry!",
+      "pardon me, {other}!"
+    ],
+    "bonked": [
+      "incoming! -1 HP!",
+      "hit by a flying sprite!",
+      "{other}?! from above?!",
+      "ow! friendly fire!",
+      "who threw that?! report!"
+    ],
+    "cheer": [
+      "high score!",
+      "go, {other}! fly!",
+      "new record!",
+      "so much air time!",
+      "combo! combo!",
+      "achievement unlocked!"
+    ],
+    "yawn": [
+      "*yawn* ...low battery.",
+      "yawn detected. copying.",
+      "*yaaawn* ...powering down.",
+      "power saving mode...",
+      "that's contagious! *yawn*"
+    ],
+    "lead": [
+      "follow me! new quest!",
+      "press start! this way!",
+      "player 1, ready! go!",
+      "line up! speed run!",
+      "I know a shortcut!"
+    ],
+    "follow": [
+      "player 2 ready!",
+      "following! stay in line!",
+      "lead on, {other}!",
+      "wait! I'm lagging!",
+      "joining the quest!"
+    ],
+    "lost": [
+      "map not found.",
+      "quest... forgotten.",
+      "we're out of bounds?",
+      "error: destination missing",
+      "wrong level! I think."
+    ],
+    "lateNight": [
+      "it's late! power saving...",
+      "screen time's too high!",
+      "battery at 2%...",
+      "go to sleep mode, human!",
+      "night mode: on.",
+      "who's still playing?"
+    ],
+    "muse": [
+      "what if I'm a sprite in a sprite?",
+      "I wonder what my high score is.",
+      "is the cursor a player too?",
+      "16 colours. that's plenty.",
+      "anti-aliasing is cheating.",
+      "I'm not square. I'm iconic.",
+      "running a quick self-check...",
+      "sometimes I hear the fan...",
+      "what's past the screen edge?",
+      "need a save point. just in case.",
+      "my corners are extra sharp today",
+      "a glitch. ...nobody saw that.",
+      "they want me in HD. never."
+    ],
+    "bye": [
+      "logging off!",
+      "player 1 has left the game.",
+      "saving... saved! bye!"
+    ],
+    "welcomeBack": [
+      "player 1 is back! resuming!",
+      "welcome back! did you get loot?",
+      "unpaused! ...wait, was I paused?",
+      "continue? YES! you're back!",
+      "reconnected! hi! hi!",
+      "my idle animation ran out! hi!",
+      "*yawn* ...ready! totally ready!"
+    ],
+    "breakNudge": [
+      "you've been grinding! break time?",
+      "side quest: get some water!",
+      "stamina check! need a refill?",
+      "checkpoint reached! rest here?",
+      "the pause button is a power-up!",
+      "TIP: stand up between levels!",
+      "grab a snack! +10 HP!",
+      "recharge your battery! I'll wait!",
+      "achievement: 5-min rest! claim it!",
+      "brain cooldown! ice bag optional!"
+    ],
+    "windowLand": [
+      "platform reached! +100!",
+      "bonus stage!",
+      "secret area found!",
+      "loading window-top level...",
+      "I'm a platformer now!",
+      "landed! no fall damage!"
+    ],
+    "windowMuse": [
+      "the parallax up here is great.",
+      "any coins up here? no? okay.",
+      "if I fall, do I respawn?",
+      "minimap: unnecessary up here!",
+      "finally, an edge as sharp as mine.",
+      "level 2: the window tops.",
+      "no enemies up here. suspicious."
+    ],
+    "windowRide": [
+      "moving platform! classic!",
+      "auto-scroll level!",
+      "free ride! no button needed!",
+      "riding! ice bag secured!",
+      "this is a cutscene, right?!"
+    ],
+    "windowFall": [
+      "platform despawned!",
+      "my ledge got unloaded!",
+      "noooo! my winning streak!",
+      "ice bag first! save the ice bag!",
+      "trap door! didn't see it!",
+      "falling! rewind! rewind!"
+    ],
+    "windowHop": [
+      "jumping down! level complete!",
+      "exit located! descending!",
+      "speedrun strat: jump!",
+      "level 1, here I come!",
+      "dropping in 3... 2... 1... go!",
+      "fast travel: floor!"
+    ],
+    "windowClimb": [
+      "charging jump... full power! go!",
+      "vertical scrolling time!",
+      "wall jump! ...there's no wall. jump!",
+      "boss fight? no. just a window.",
+      "launching sprite! stand back!",
+      "testing the window's hitbox! hop!"
+    ]
+  },
+  "chats": [
+    ["do I look blocky?", "a little.", "it's retro. it's a style."],
+    ["you're so smooth.", "thanks?", "show-off."],
+    ["my edges are sharp.", "...okay?", "just so you know."],
+    ["loading conversation...", "...", "...still loading.", "take your time."],
+    { "with": "duck", "lines": ["are you a duck too?", "...yes?", "same! but in pixels.", "...nice."] },
+    { "with": "rubber duck", "lines": ["you're so round. how?", "I'm a toy!", "I'm a sprite. same thing?", "...sure!"] },
+    { "with": "capybara", "lines": ["you're so slow!", "and you're so fast.", "...is that bad?", "no. just fast."] },
+    { "with": "ice-pack", "lines": ["your ice pack is so smooth.", "...thanks?", "mine's pixelated."] },
+    { "with": "mallard", "lines": ["you have so many colours!", "and?", "I have sixteen."] },
+    { "with": "fluff", "lines": ["you're fuzzy! how?", "I just am...", "my fuzz is squares."] },
+    { "with": "pixel", "lines": ["you look familiar.", "same sprite.", "copy-paste?", "copy-paste."] },
+    { "people": 3, "lines": ["system check! heads?", "hurts.", "hurts.", "...all normal, then."] },
+    { "people": 3, "lines": ["press start to chat!", "start?", "start.", "...game over."] }
+  ]
+}

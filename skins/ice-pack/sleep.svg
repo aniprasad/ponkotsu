@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="240" viewBox="0 0 220 240">
+  <!-- Ponkotsu - Ice Pack skin - sleep: slumped asleep, ice pack slipped -->
+  <!-- wings (drooping) -->
+  <g fill="#D39500" stroke="#D39500" stroke-width="8" stroke-linejoin="round">
+    <ellipse rx="14" ry="30" transform="translate(44 184) rotate(42)"/>
+    <ellipse rx="14" ry="30" transform="translate(176 184) rotate(-42)"/>
+  </g>
+  <g fill="#FFD84D">
+    <ellipse rx="14" ry="30" transform="translate(44 184) rotate(42)"/>
+    <ellipse rx="14" ry="30" transform="translate(176 184) rotate(-42)"/>
+  </g>
+  <!-- body + head -->
+  <g fill="#D39500" stroke="#D39500" stroke-width="8" stroke-linejoin="round">
+    <ellipse cx="110" cy="174" rx="68" ry="45"/>
+    <circle cx="110" cy="116" r="62"/>
+  </g>
+  <g fill="#FFD84D">
+    <ellipse cx="110" cy="174" rx="68" ry="45"/>
+    <circle cx="110" cy="116" r="62"/>
+  </g>
+  <!-- belly -->
+  <ellipse cx="110" cy="187" rx="43" ry="26" fill="#FFEFAE"/>
+  <!-- feet (sitting, poking out in front) -->
+  <g fill="#BD6200" stroke="#BD6200" stroke-width="6" stroke-linejoin="round">
+    <ellipse rx="18" ry="8.5" transform="translate(80 215.67) rotate(-14)"/>
+    <ellipse rx="18" ry="8.5" transform="translate(140 215.67) rotate(14)"/>
+  </g>
+  <g fill="#FFA22E">
+    <ellipse rx="18" ry="8.5" transform="translate(80 215.67) rotate(-14)"/>
+    <ellipse rx="18" ry="8.5" transform="translate(140 215.67) rotate(14)"/>
+  </g>
+  <!-- cheeks -->
+  <g fill="#FFAE9E" opacity=".7">
+    <ellipse cx="74" cy="134" rx="10" ry="6"/>
+    <ellipse cx="146" cy="134" rx="10" ry="6"/>
+  </g>
+  <!-- brows (relaxed) -->
+  <path d="M79 95 L96 95 M124 95 L141 95" fill="none" stroke="#33240F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- eyes closed -->
+  <path d="M79 112 Q87 118 95 112 M125 112 Q133 118 141 112" fill="none" stroke="#33240F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- lower bill -->
+  <g fill="#BD6200" stroke="#BD6200" stroke-width="5" stroke-linejoin="round">
+    <ellipse cx="110" cy="142" rx="11" ry="5"/>
+  </g>
+  <g fill="#E2780A">
+    <ellipse cx="110" cy="142" rx="11" ry="5"/>
+  </g>
+  <!-- bill -->
+  <g fill="#BD6200" stroke="#BD6200" stroke-width="6" stroke-linejoin="round">
+    <ellipse cx="110" cy="134" rx="23" ry="10"/>
+  </g>
+  <g fill="#FFA22E">
+    <ellipse cx="110" cy="134" rx="23" ry="10"/>
+  </g>
+  <!-- nostrils -->
+  <g fill="#BD6200">
+    <circle cx="104" cy="131" r="1.6"/>
+    <circle cx="116" cy="131" r="1.6"/>
+  </g>
+  <!-- ice pack -->
+  <g transform="translate(93 68) rotate(-34)">
+    <!-- bag -->
+    <g fill="#2E7FC0" stroke="#2E7FC0" stroke-width="7" stroke-linejoin="round">
+      <ellipse rx="38" ry="15"/>
+    </g>
+    <g fill="#8FD0F8">
+      <ellipse rx="38" ry="15"/>
+    </g>
+    <path d="M-27 -2 Q-9 7 9 -1 M-14 7 Q4 12 24 4" fill="none" stroke="#2E7FC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/>
+    <!-- cap -->
+    <g fill="#6B7785" stroke="#6B7785" stroke-width="5" stroke-linejoin="round">
+      <rect x="-10" y="-25" width="20" height="13" rx="3"/>
+    </g>
+    <g fill="#C9D2DB">
+      <rect x="-10" y="-25" width="20" height="13" rx="3"/>
+    </g>
+  </g>
+</svg>

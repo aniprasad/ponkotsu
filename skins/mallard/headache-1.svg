@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="240" viewBox="0 0 220 240">
+  <!-- Ponkotsu - Mallard skin - headache-1: clutching its head, plaster end peeling -->
+  <defs>
+    <clipPath id="body-clip">
+      <path d="M110 126 C140.6 126 167.8 141.66 175.96 165.15 C183.44 191.25 167.8 213 110 213 C52.2 213 36.56 191.25 44.04 165.15 C52.2 141.66 79.4 126 110 126 Z"/>
+    </clipPath>
+    <clipPath id="wing-clip">
+      <path d="M0 -6 C13 -6 16 8 15.5 22 C15 36 8 47 0 56 C-8 47 -15 36 -15.5 22 C-16 8 -13 -6 0 -6 Z"/>
+    </clipPath>
+  </defs>
+  <!-- webbed feet -->
+  <g fill="#BF570A" stroke="#BF570A" stroke-width="6" stroke-linejoin="round">
+    <path d="M-4 -8 Q-15 -5 -20 5 C-20 12 -8 13 -6.7 8 C-5 14.5 5 14.5 6.7 8 C8 13 20 12 20 5 Q15 -5 4 -8 Z" transform="translate(88 212.17) rotate(7)"/>
+    <path d="M-4 -8 Q-15 -5 -20 5 C-20 12 -8 13 -6.7 8 C-5 14.5 5 14.5 6.7 8 C8 13 20 12 20 5 Q15 -5 4 -8 Z" transform="translate(132 212.17) rotate(-7)"/>
+  </g>
+  <g fill="#FF8F2E">
+    <path d="M-4 -8 Q-15 -5 -20 5 C-20 12 -8 13 -6.7 8 C-5 14.5 5 14.5 6.7 8 C8 13 20 12 20 5 Q15 -5 4 -8 Z" transform="translate(88 212.17) rotate(7)"/>
+    <path d="M-4 -8 Q-15 -5 -20 5 C-20 12 -8 13 -6.7 8 C-5 14.5 5 14.5 6.7 8 C8 13 20 12 20 5 Q15 -5 4 -8 Z" transform="translate(132 212.17) rotate(-7)"/>
+  </g>
+  <!-- grey body -->
+  <g fill="#665C51" stroke="#665C51" stroke-width="8" stroke-linejoin="round">
+    <path d="M110 126 C140.6 126 167.8 141.66 175.96 165.15 C183.44 191.25 167.8 213 110 213 C52.2 213 36.56 191.25 44.04 165.15 C52.2 141.66 79.4 126 110 126 Z"/>
+  </g>
+  <g fill="#C9C3B8">
+    <path d="M110 126 C140.6 126 167.8 141.66 175.96 165.15 C183.44 191.25 167.8 213 110 213 C52.2 213 36.56 191.25 44.04 165.15 C52.2 141.66 79.4 126 110 126 Z"/>
+  </g>
+  <g clip-path="url(#body-clip)">
+    <!-- pale belly -->
+    <ellipse cx="110" cy="209" rx="42.16" ry="22" fill="#EEEAE3"/>
+    <!-- chestnut chest -->
+    <ellipse cx="110" cy="164" rx="46.24" ry="28" fill="#A9583A"/>
+    <!-- white neck ring -->
+    <ellipse cx="110" cy="107" rx="63" ry="61" fill="#FFFFFF" stroke="#98A29C" stroke-width="2.5"/>
+  </g>
+  <!-- glossy green head -->
+  <g fill="#17502F" stroke="#17502F" stroke-width="8" stroke-linejoin="round">
+    <ellipse cx="110" cy="100" rx="60" ry="56"/>
+  </g>
+  <g fill="#3AA864">
+    <ellipse cx="110" cy="100" rx="60" ry="56"/>
+  </g>
+  <!-- gloss -->
+  <path d="M64.35 86.16 A48 44.8 0 0 1 84.56 62.01" fill="none" stroke="#93E2A9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="93.58" cy="57.9" r="3.6" fill="#F3FFF6"/>
+  <!-- brows (pained) -->
+  <path d="M78 84 Q86 78 96 78 M124 78 Q134 78 142 84" fill="none" stroke="#173B26" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- eyes squeezed shut -->
+  <path d="M80 91 L95 99 L80 107 M140 91 L125 99 L140 107" fill="none" stroke="#1D150C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- lower bill -->
+  <g fill="#A3760B" stroke="#A3760B" stroke-width="5" stroke-linejoin="round">
+    <ellipse cx="110" cy="141" rx="18" ry="6"/>
+  </g>
+  <g fill="#F8CB47">
+    <ellipse cx="110" cy="141" rx="18" ry="6"/>
+  </g>
+  <!-- wincing open bill -->
+  <g fill="#A3760B" stroke="#A3760B" stroke-width="5" stroke-linejoin="round">
+    <ellipse cx="110" cy="134" rx="16" ry="9"/>
+  </g>
+  <g fill="#7B2A17">
+    <ellipse cx="110" cy="134" rx="16" ry="9"/>
+  </g>
+  <!-- yellow bill -->
+  <g fill="#A3760B" stroke="#A3760B" stroke-width="6" stroke-linejoin="round">
+    <path d="M85 118 C85 110.5 135 110.5 135 118 C136 128 125 132 110 132 C95 132 84 128 85 118 Z"/>
+  </g>
+  <g fill="#F8CB47">
+    <path d="M85 118 C85 110.5 135 110.5 135 118 C136 128 125 132 110 132 C95 132 84 128 85 118 Z"/>
+  </g>
+  <!-- nostrils -->
+  <g fill="#8F690B">
+    <ellipse cx="103" cy="117" rx="1.9" ry="1.4"/>
+    <ellipse cx="117" cy="117" rx="1.9" ry="1.4"/>
+  </g>
+  <!-- crossed sticking plasters on the crown -->
+  <g transform="translate(122 56) rotate(32)">
+    <!-- strip -->
+    <g fill="#9F683A" stroke="#9F683A" stroke-width="4" stroke-linejoin="round">
+      <rect x="-23" y="-6.5" width="46" height="13" rx="6.5"/>
+    </g>
+    <g fill="#F1BF8B">
+      <rect x="-23" y="-6.5" width="46" height="13" rx="6.5"/>
+    </g>
+    <rect x="-7.5" y="-4.1" width="15" height="8.2" rx="2" fill="#FCE6C9"/>
+    <g fill="#D19B66">
+      <circle cx="-17.5" cy="-2.4" r="1"/>
+      <circle cx="-17.5" cy="2.4" r="1"/>
+      <circle cx="-12.5" cy="-2.4" r="1"/>
+      <circle cx="-12.5" cy="2.4" r="1"/>
+      <circle cx="12.5" cy="-2.4" r="1"/>
+      <circle cx="12.5" cy="2.4" r="1"/>
+      <circle cx="17.5" cy="-2.4" r="1"/>
+      <circle cx="17.5" cy="2.4" r="1"/>
+    </g>
+  </g>
+  <g transform="translate(122 56) rotate(-32)">
+    <!-- strip -->
+    <g fill="#9F683A" stroke="#9F683A" stroke-width="4" stroke-linejoin="round">
+      <path d="M7 -6.5 L-16.5 -6.5 A6.5 6.5 0 0 0 -16.5 6.5 L7 6.5 Z"/>
+    </g>
+    <g fill="#F1BF8B">
+      <path d="M7 -6.5 L-16.5 -6.5 A6.5 6.5 0 0 0 -16.5 6.5 L7 6.5 Z"/>
+    </g>
+    <rect x="-7.5" y="-4.1" width="15" height="8.2" rx="2" fill="#FCE6C9"/>
+    <g fill="#D19B66">
+      <circle cx="-17.5" cy="-2.4" r="1"/>
+      <circle cx="-17.5" cy="2.4" r="1"/>
+      <circle cx="-12.5" cy="-2.4" r="1"/>
+      <circle cx="-12.5" cy="2.4" r="1"/>
+    </g>
+    <g transform="translate(7 0)">
+      <!-- peeled end -->
+      <g fill="#9F683A" stroke="#9F683A" stroke-width="4" stroke-linejoin="round">
+        <path d="M0 -6.5 L0.66 -6.51 L1.33 -6.53 L1.99 -6.56 L2.65 -6.61 L3.31 -6.67 L3.97 -6.75 L4.63 -6.84 L5.29 -6.94 L5.94 -7.06 L6.59 -7.19 L7.24 -7.34 L7.88 -7.5 L8.52 -7.67 L9.16 -7.85 L9.79 -8.05 L10.42 -8.26 L11.05 -8.49 L11.67 -8.73 L12.28 -8.98 L12.89 -9.24 L12.89 -9.24 L15.37 -9.8 L17.87 -9.37 L20.01 -8.02 L21.47 -5.95 L22.03 -3.47 L21.6 -0.97 L20.25 1.17 L18.18 2.64 L18.18 2.64 L17.32 3.01 L16.45 3.36 L15.58 3.7 L14.7 4.01 L13.81 4.31 L12.92 4.59 L12.02 4.85 L11.12 5.1 L10.21 5.32 L9.29 5.52 L8.38 5.71 L7.45 5.87 L6.53 6.02 L5.6 6.15 L4.67 6.26 L3.74 6.34 L2.81 6.41 L1.87 6.46 L0.94 6.49 L0 6.5 Z"/>
+      </g>
+      <g fill="#F1BF8B">
+        <path d="M0 -6.5 L0.66 -6.51 L1.33 -6.53 L1.99 -6.56 L2.65 -6.61 L3.31 -6.67 L3.97 -6.75 L4.63 -6.84 L5.29 -6.94 L5.94 -7.06 L6.59 -7.19 L7.24 -7.34 L7.88 -7.5 L8.52 -7.67 L9.16 -7.85 L9.79 -8.05 L10.42 -8.26 L11.05 -8.49 L11.67 -8.73 L12.28 -8.98 L12.89 -9.24 L12.89 -9.24 L15.37 -9.8 L17.87 -9.37 L20.01 -8.02 L21.47 -5.95 L22.03 -3.47 L21.6 -0.97 L20.25 1.17 L18.18 2.64 L18.18 2.64 L17.32 3.01 L16.45 3.36 L15.58 3.7 L14.7 4.01 L13.81 4.31 L12.92 4.59 L12.02 4.85 L11.12 5.1 L10.21 5.32 L9.29 5.52 L8.38 5.71 L7.45 5.87 L6.53 6.02 L5.6 6.15 L4.67 6.26 L3.74 6.34 L2.81 6.41 L1.87 6.46 L0.94 6.49 L0 6.5 Z"/>
+      </g>
+    </g>
+  </g>
+  <!-- wings clutching the head -->
+  <g fill="#574A3E" stroke="#574A3E" stroke-width="8" stroke-linejoin="round">
+    <path d="M0 -6 C13 -6 16 8 15.5 22 C15 36 8 47 0 56 C-8 47 -15 36 -15.5 22 C-16 8 -13 -6 0 -6 Z" transform="translate(57 150) rotate(-172)"/>
+    <path d="M0 -6 C13 -6 16 8 15.5 22 C15 36 8 47 0 56 C-8 47 -15 36 -15.5 22 C-16 8 -13 -6 0 -6 Z" transform="translate(163 150) rotate(172) scale(-1 1)"/>
+  </g>
+  <g fill="#9A8A78">
+    <path d="M0 -6 C13 -6 16 8 15.5 22 C15 36 8 47 0 56 C-8 47 -15 36 -15.5 22 C-16 8 -13 -6 0 -6 Z" transform="translate(57 150) rotate(-172)"/>
+    <path d="M0 -6 C13 -6 16 8 15.5 22 C15 36 8 47 0 56 C-8 47 -15 36 -15.5 22 C-16 8 -13 -6 0 -6 Z" transform="translate(163 150) rotate(172) scale(-1 1)"/>
+  </g>
+  <!-- blue wing patches and dark wing tips -->
+  <g transform="translate(57 150) rotate(-172)">
+    <g clip-path="url(#wing-clip)">
+      <path d="M-18 42 L18 37.5 L18 60 L-18 60 Z" fill="#706255"/>
+      <path d="M-18 30 L18 25.5 L18 38.5 L-18 43 Z" fill="#FFFFFF"/>
+      <path d="M-18 32.7 L18 28.2 L18 35.8 L-18 40.3 Z" fill="#3D5BD6"/>
+    </g>
+  </g>
+  <g transform="translate(163 150) rotate(172) scale(-1 1)">
+    <g clip-path="url(#wing-clip)">
+      <path d="M-18 42 L18 37.5 L18 60 L-18 60 Z" fill="#706255"/>
+      <path d="M-18 30 L18 25.5 L18 38.5 L-18 43 Z" fill="#FFFFFF"/>
+      <path d="M-18 32.7 L18 28.2 L18 35.8 L-18 40.3 Z" fill="#3D5BD6"/>
+    </g>
+  </g>
+</svg>

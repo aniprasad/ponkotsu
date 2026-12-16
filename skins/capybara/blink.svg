@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="220" viewBox="0 0 240 220">
+  <!-- Ponkotsu - Capybara skin - blink: eyes closed -->
+  <g transform="translate(0 6)">
+    <!-- hind legs -->
+    <g fill="#4A2914" stroke="#4A2914" stroke-width="7" stroke-linejoin="round">
+      <rect x="49" y="168.5" width="26" height="36" rx="13"/>
+      <rect x="165" y="168.5" width="26" height="36" rx="13"/>
+    </g>
+    <g fill="#A9693A">
+      <rect x="49" y="168.5" width="26" height="36" rx="13"/>
+      <rect x="165" y="168.5" width="26" height="36" rx="13"/>
+    </g>
+    <!-- hind legs: toes -->
+    <path d="M58 203.5L58 199.5M66 203.5L66 199.5" fill="none" stroke="#4A2914" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/>
+    <path d="M174 203.5L174 199.5M182 203.5L182 199.5" fill="none" stroke="#4A2914" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/>
+    <!-- body -->
+    <g fill="#4A2914" stroke="#4A2914" stroke-width="8" stroke-linejoin="round">
+      <path d="M120 98C168.16 98 206 121.76 206 152C206 187.2 188.8 196 120 196C51.2 196 34 187.2 34 152C34 121.76 71.84 98 120 98Z"/>
+    </g>
+    <g fill="#C4844B">
+      <path d="M120 98C168.16 98 206 121.76 206 152C206 187.2 188.8 196 120 196C51.2 196 34 187.2 34 152C34 121.76 71.84 98 120 98Z"/>
+    </g>
+    <!-- front legs -->
+    <g fill="#4A2914" stroke="#4A2914" stroke-width="7" stroke-linejoin="round">
+      <rect x="86" y="168.5" width="24" height="36" rx="12"/>
+      <rect x="130" y="168.5" width="24" height="36" rx="12"/>
+    </g>
+    <g fill="#A9693A">
+      <rect x="86" y="168.5" width="24" height="36" rx="12"/>
+      <rect x="130" y="168.5" width="24" height="36" rx="12"/>
+    </g>
+    <!-- front legs: toes -->
+    <path d="M94 203.5L94 199.5M102 203.5L102 199.5" fill="none" stroke="#4A2914" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/>
+    <path d="M138 203.5L138 199.5M146 203.5L146 199.5" fill="none" stroke="#4A2914" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/>
+    <!-- ears, set back on the corners of the head -->
+    <g transform="translate(72 47) rotate(-16)">
+      <!-- ear -->
+      <g fill="#4A2914" stroke="#4A2914" stroke-width="7" stroke-linejoin="round">
+        <ellipse rx="10.5" ry="9"/>
+      </g>
+      <g fill="#C4844B">
+        <ellipse rx="10.5" ry="9"/>
+      </g>
+      <ellipse cx="0" cy="-2" rx="6" ry="4.5" fill="#8A4E2E"/>
+    </g>
+    <g transform="translate(168 47) rotate(16)">
+      <!-- ear -->
+      <g fill="#4A2914" stroke="#4A2914" stroke-width="7" stroke-linejoin="round">
+        <ellipse rx="10.5" ry="9"/>
+      </g>
+      <g fill="#C4844B">
+        <ellipse rx="10.5" ry="9"/>
+      </g>
+      <ellipse cx="0" cy="-2" rx="6" ry="4.5" fill="#8A4E2E"/>
+    </g>
+    <!-- head -->
+    <g fill="#4A2914" stroke="#4A2914" stroke-width="8" stroke-linejoin="round">
+      <path d="M120 44C171.6 44 180 50.72 180 92C180 120 162 132 120 132C78 132 60 120 60 92C60 50.72 68.4 44 120 44Z"/>
+      <path d="M120 104C154.32 104 172 116.24 172 140C172 168.56 163.68 174 120 174C76.32 174 68 168.56 68 140C68 116.24 85.68 104 120 104Z"/>
+    </g>
+    <g fill="#C4844B">
+      <path d="M120 44C171.6 44 180 50.72 180 92C180 120 162 132 120 132C78 132 60 120 60 92C60 50.72 68.4 44 120 44Z"/>
+      <path d="M120 104C154.32 104 172 116.24 172 140C172 168.56 163.68 174 120 174C76.32 174 68 168.56 68 140C68 116.24 85.68 104 120 104Z"/>
+    </g>
+    <!-- snout -->
+    <path d="M120 104C154.32 104 172 116.24 172 140C172 168.56 163.68 174 120 174C76.32 174 68 168.56 68 140C68 116.24 85.68 104 120 104Z" fill="#DCA56E"/>
+    <path d="M68 140C68 116.24 85.68 104 120 104C154.32 104 172 116.24 172 140" fill="none" stroke="#4A2914" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- cheeks -->
+    <g fill="#F2987C" opacity=".45">
+      <ellipse cx="70" cy="97" rx="7.5" ry="4.5"/>
+      <ellipse cx="170" cy="97" rx="7.5" ry="4.5"/>
+    </g>
+    <!-- whisker spots -->
+    <g fill="#4A2914" opacity=".4">
+      <circle cx="86" cy="137" r="1.3"/>
+      <circle cx="154" cy="137" r="1.3"/>
+      <circle cx="80.5" cy="143" r="1.3"/>
+      <circle cx="159.5" cy="143" r="1.3"/>
+      <circle cx="88" cy="147" r="1.3"/>
+      <circle cx="152" cy="147" r="1.3"/>
+    </g>
+    <!-- nostrils, high on the front of the snout -->
+    <g fill="#2A170C">
+      <ellipse cx="107" cy="120" rx="5" ry="2.9" transform="rotate(24 107 120)"/>
+      <ellipse cx="133" cy="120" rx="5" ry="2.9" transform="rotate(-24 133 120)"/>
+    </g>
+    <!-- mouth -->
+    <path d="M120 127L120 150M109 149Q114.5 155 120 150Q125.5 155 131 149" fill="none" stroke="#4A2914" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- eyes closed -->
+    <path d="M70 75Q80 83 90 75M150 75Q160 83 170 75" fill="none" stroke="#2A170C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- yuzu -->
+    <g transform="translate(121 29) rotate(-5)">
+      <!-- fruit -->
+      <g fill="#A06D05" stroke="#A06D05" stroke-width="5.6" stroke-linejoin="round">
+        <path d="M0 -14.01C1.48 -13.94 2.87 -14.14 4.37 -14.04C5.87 -13.94 7.57 -13.9 8.99 -13.41C10.42 -12.92 11.83 -12.07 12.9 -11.11C13.97 -10.15 14.69 -8.85 15.41 -7.66C16.14 -6.47 16.77 -5.26 17.25 -3.98C17.72 -2.7 18.25 -1.33 18.28 0C18.3 1.33 17.88 2.74 17.39 4.01C16.9 5.28 16.11 6.46 15.35 7.63C14.59 8.8 13.87 10.06 12.83 11.05C11.79 12.04 10.48 12.96 9.1 13.58C7.73 14.2 6.11 14.46 4.59 14.77C3.08 15.07 1.55 15.36 0 15.43C-1.55 15.51 -3.24 15.56 -4.73 15.21C-6.23 14.87 -7.66 14.1 -8.96 13.37C-10.27 12.64 -11.42 11.73 -12.55 10.81C-13.68 9.89 -14.93 8.96 -15.76 7.84C-16.59 6.71 -17.2 5.35 -17.53 4.04C-17.85 2.74 -17.75 1.34 -17.72 0C-17.7 -1.34 -17.7 -2.7 -17.38 -4.01C-17.07 -5.32 -16.62 -6.73 -15.83 -7.87C-15.04 -9.01 -13.79 -9.98 -12.63 -10.87C-11.46 -11.76 -10.21 -12.61 -8.85 -13.21C-7.5 -13.81 -5.98 -14.34 -4.5 -14.47C-3.03 -14.6 -1.48 -14.08 0 -14.01Z"/>
+      </g>
+      <g fill="#FFCE3A">
+        <path d="M0 -14.01C1.48 -13.94 2.87 -14.14 4.37 -14.04C5.87 -13.94 7.57 -13.9 8.99 -13.41C10.42 -12.92 11.83 -12.07 12.9 -11.11C13.97 -10.15 14.69 -8.85 15.41 -7.66C16.14 -6.47 16.77 -5.26 17.25 -3.98C17.72 -2.7 18.25 -1.33 18.28 0C18.3 1.33 17.88 2.74 17.39 4.01C16.9 5.28 16.11 6.46 15.35 7.63C14.59 8.8 13.87 10.06 12.83 11.05C11.79 12.04 10.48 12.96 9.1 13.58C7.73 14.2 6.11 14.46 4.59 14.77C3.08 15.07 1.55 15.36 0 15.43C-1.55 15.51 -3.24 15.56 -4.73 15.21C-6.23 14.87 -7.66 14.1 -8.96 13.37C-10.27 12.64 -11.42 11.73 -12.55 10.81C-13.68 9.89 -14.93 8.96 -15.76 7.84C-16.59 6.71 -17.2 5.35 -17.53 4.04C-17.85 2.74 -17.75 1.34 -17.72 0C-17.7 -1.34 -17.7 -2.7 -17.38 -4.01C-17.07 -5.32 -16.62 -6.73 -15.83 -7.87C-15.04 -9.01 -13.79 -9.98 -12.63 -10.87C-11.46 -11.76 -10.21 -12.61 -8.85 -13.21C-7.5 -13.81 -5.98 -14.34 -4.5 -14.47C-3.03 -14.6 -1.48 -14.08 0 -14.01Z"/>
+      </g>
+      <path d="M-13 6.5Q-2 15.5 13 8Q7 12.8 -2 13Q-9.5 12.4 -13 6.5Z" fill="#F3B023"/>
+      <g fill="#DD9C14">
+        <circle cx="-10.5" cy="3.5" r="0.85"/>
+        <circle cx="-5" cy="9.5" r="0.85"/>
+        <circle cx="2.5" cy="5" r="0.85"/>
+        <circle cx="8.5" cy="10.5" r="0.85"/>
+        <circle cx="3.5" cy="-4.5" r="0.85"/>
+        <circle cx="11.5" cy="-1.5" r="0.85"/>
+        <circle cx="7" cy="-9.5" r="0.85"/>
+        <circle cx="-1.5" cy="11.5" r="0.85"/>
+        <circle cx="13.5" cy="5" r="0.85"/>
+      </g>
+      <ellipse cx="-7.5" cy="-6" rx="5.2" ry="2.6" fill="#FFF3BC" transform="rotate(-32 -7.5 -6)"/>
+      <rect x="-1.7" y="-18.5" width="3.4" height="5.5" rx="1.5" fill="#6E4A20"/>
+      <!-- leaf -->
+      <g fill="#3F7C25" stroke="#3F7C25" stroke-width="3" stroke-linejoin="round">
+        <path d="M1.5 -15.5C5.5 -23 14 -25.5 22 -21.5C16 -15 8.5 -13.5 1.5 -15.5Z"/>
+      </g>
+      <g fill="#7DBE48">
+        <path d="M1.5 -15.5C5.5 -23 14 -25.5 22 -21.5C16 -15 8.5 -13.5 1.5 -15.5Z"/>
+      </g>
+      <path d="M2.5 -16.4Q10.5 -19.4 18.5 -20.2" fill="none" stroke="#3F7C25" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

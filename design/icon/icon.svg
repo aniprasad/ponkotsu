@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="28 15.5 164 164">
+  <!-- Ponkotsu app icon: the Ice Pack duck -->
+  <!-- head -->
+  <g fill="#D39500" stroke="#D39500" stroke-width="9" stroke-linejoin="round">
+    <circle cx="110" cy="106" r="62"/>
+  </g>
+  <g fill="#FFD84D">
+    <circle cx="110" cy="106" r="62"/>
+  </g>
+  <!-- cheeks -->
+  <g fill="#FFAE9E" opacity=".7">
+    <ellipse cx="74" cy="124" rx="10" ry="6"/>
+    <ellipse cx="146" cy="124" rx="10" ry="6"/>
+  </g>
+  <!-- eyes -->
+  <g fill="#33240F">
+    <circle cx="88" cy="102" r="7.5"/>
+    <circle cx="132" cy="102" r="7.5"/>
+  </g>
+  <!-- lower bill -->
+  <g fill="#BD6200" stroke="#BD6200" stroke-width="5" stroke-linejoin="round">
+    <ellipse cx="110" cy="130" rx="11" ry="5"/>
+  </g>
+  <g fill="#E2780A">
+    <ellipse cx="110" cy="130" rx="11" ry="5"/>
+  </g>
+  <!-- bill -->
+  <g fill="#BD6200" stroke="#BD6200" stroke-width="6" stroke-linejoin="round">
+    <ellipse cx="110" cy="122" rx="23" ry="10"/>
+  </g>
+  <g fill="#FFA22E">
+    <ellipse cx="110" cy="122" rx="23" ry="10"/>
+  </g>
+  <!-- nostrils -->
+  <g fill="#BD6200">
+    <circle cx="104" cy="119" r="1.6"/>
+    <circle cx="116" cy="119" r="1.6"/>
+  </g>
+  <!-- ice pack -->
+  <g transform="translate(116 52) rotate(-14)">
+    <!-- bag -->
+    <g fill="#2E7FC0" stroke="#2E7FC0" stroke-width="7" stroke-linejoin="round">
+      <ellipse rx="38" ry="15"/>
+    </g>
+    <g fill="#8FD0F8">
+      <ellipse rx="38" ry="15"/>
+    </g>
+    <path d="M-27 -2 Q-9 7 9 -1 M-14 7 Q4 12 24 4" fill="none" stroke="#2E7FC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/>
+    <!-- cap -->
+    <g fill="#6B7785" stroke="#6B7785" stroke-width="5" stroke-linejoin="round">
+      <rect x="-10" y="-25" width="20" height="13" rx="3"/>
+    </g>
+    <g fill="#C9D2DB">
+      <rect x="-10" y="-25" width="20" height="13" rx="3"/>
+    </g>
+  </g>
+</svg>

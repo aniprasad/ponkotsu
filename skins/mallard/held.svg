@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="240" viewBox="0 0 220 240">
+  <!-- Ponkotsu - Mallard skin - held: dangling while picked up, surprised -->
+  <defs>
+    <clipPath id="wing-clip">
+      <path d="M0 -6 C13 -6 16 8 15.5 22 C15 36 8 47 0 56 C-8 47 -15 36 -15.5 22 C-16 8 -13 -6 0 -6 Z"/>
+    </clipPath>
+    <clipPath id="body-clip">
+      <path d="M110 118 C138.8 118 164.4 134.02 172.08 158.05 C179.12 184.75 164.4 207 110 207 C55.6 207 40.88 184.75 47.92 158.05 C55.6 134.02 81.2 118 110 118 Z"/>
+    </clipPath>
+  </defs>
+  <!-- feet (dangling) -->
+  <g fill="#BF570A" stroke="#BF570A" stroke-width="6" stroke-linejoin="round">
+    <path d="M-3 -2 Q-12 5 -15 17 C-16 25 -8 27 -5.4 22 C-4 30 4 30 5.4 22 C8 27 16 25 15 17 Q12 5 3 -2 Z" transform="translate(95 197.36) rotate(10)"/>
+    <path d="M-3 -2 Q-12 5 -15 17 C-16 25 -8 27 -5.4 22 C-4 30 4 30 5.4 22 C8 27 16 25 15 17 Q12 5 3 -2 Z" transform="translate(125 197.36) rotate(-10)"/>
+  </g>
+  <g fill="#FF8F2E">
+    <path d="M-3 -2 Q-12 5 -15 17 C-16 25 -8 27 -5.4 22 C-4 30 4 30 5.4 22 C8 27 16 25 15 17 Q12 5 3 -2 Z" transform="translate(95 197.36) rotate(10)"/>
+    <path d="M-3 -2 Q-12 5 -15 17 C-16 25 -8 27 -5.4 22 C-4 30 4 30 5.4 22 C8 27 16 25 15 17 Q12 5 3 -2 Z" transform="translate(125 197.36) rotate(-10)"/>
+  </g>
+  <!-- wings flung out -->
+  <g fill="#574A3E" stroke="#574A3E" stroke-width="8" stroke-linejoin="round">
+    <path d="M0 -6 C13 -6 16 8 15.5 22 C15 36 8 47 0 56 C-8 47 -15 36 -15.5 22 C-16 8 -13 -6 0 -6 Z" transform="translate(66 140) rotate(108)"/>
+    <path d="M0 -6 C13 -6 16 8 15.5 22 C15 36 8 47 0 56 C-8 47 -15 36 -15.5 22 C-16 8 -13 -6 0 -6 Z" transform="translate(154 140) rotate(-108) scale(-1 1)"/>
+  </g>
+  <g fill="#9A8A78">
+    <path d="M0 -6 C13 -6 16 8 15.5 22 C15 36 8 47 0 56 C-8 47 -15 36 -15.5 22 C-16 8 -13 -6 0 -6 Z" transform="translate(66 140) rotate(108)"/>
+    <path d="M0 -6 C13 -6 16 8 15.5 22 C15 36 8 47 0 56 C-8 47 -15 36 -15.5 22 C-16 8 -13 -6 0 -6 Z" transform="translate(154 140) rotate(-108) scale(-1 1)"/>
+  </g>
+  <!-- blue wing patches and dark wing tips -->
+  <g transform="translate(66 140) rotate(108)">
+    <g clip-path="url(#wing-clip)">
+      <path d="M-18 42 L18 37.5 L18 60 L-18 60 Z" fill="#706255"/>
+      <path d="M-18 30 L18 25.5 L18 38.5 L-18 43 Z" fill="#FFFFFF"/>
+      <path d="M-18 32.7 L18 28.2 L18 35.8 L-18 40.3 Z" fill="#3D5BD6"/>
+    </g>
+  </g>
+  <g transform="translate(154 140) rotate(-108) scale(-1 1)">
+    <g clip-path="url(#wing-clip)">
+      <path d="M-18 42 L18 37.5 L18 60 L-18 60 Z" fill="#706255"/>
+      <path d="M-18 30 L18 25.5 L18 38.5 L-18 43 Z" fill="#FFFFFF"/>
+      <path d="M-18 32.7 L18 28.2 L18 35.8 L-18 40.3 Z" fill="#3D5BD6"/>
+    </g>
+  </g>
+  <!-- grey body -->
+  <g fill="#665C51" stroke="#665C51" stroke-width="8" stroke-linejoin="round">
+    <path d="M110 118 C138.8 118 164.4 134.02 172.08 158.05 C179.12 184.75 164.4 207 110 207 C55.6 207 40.88 184.75 47.92 158.05 C55.6 134.02 81.2 118 110 118 Z"/>
+  </g>
+  <g fill="#C9C3B8">
+    <path d="M110 118 C138.8 118 164.4 134.02 172.08 158.05 C179.12 184.75 164.4 207 110 207 C55.6 207 40.88 184.75 47.92 158.05 C55.6 134.02 81.2 118 110 118 Z"/>
+  </g>
+  <g clip-path="url(#body-clip)">
+    <!-- pale belly -->
+    <ellipse cx="110" cy="203" rx="39.68" ry="22" fill="#EEEAE3"/>
+    <!-- chestnut chest -->
+    <ellipse cx="110" cy="156" rx="43.52" ry="28" fill="#A9583A"/>
+    <!-- white neck ring -->
+    <ellipse cx="110" cy="99" rx="63" ry="61" fill="#FFFFFF" stroke="#98A29C" stroke-width="2.5"/>
+  </g>
+  <!-- glossy green head -->
+  <g fill="#17502F" stroke="#17502F" stroke-width="8" stroke-linejoin="round">
+    <ellipse cx="110" cy="92" rx="60" ry="56"/>
+  </g>
+  <g fill="#3AA864">
+    <ellipse cx="110" cy="92" rx="60" ry="56"/>
+  </g>
+  <!-- gloss -->
+  <path d="M64.35 78.16 A48 44.8 0 0 1 84.56 54.01" fill="none" stroke="#93E2A9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="93.58" cy="49.9" r="3.6" fill="#F3FFF6"/>
+  <!-- brows (raised, alarmed) -->
+  <path d="M78 73 Q86 66 96 64 M124 64 Q134 66 142 73" fill="none" stroke="#173B26" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- eyes (wide open) -->
+  <g fill="#1D150C">
+    <circle cx="88" cy="90" r="7"/>
+    <circle cx="132" cy="90" r="7"/>
+  </g>
+  <!-- lower bill -->
+  <g fill="#A3760B" stroke="#A3760B" stroke-width="5" stroke-linejoin="round">
+    <ellipse cx="110" cy="135" rx="11.5" ry="6"/>
+  </g>
+  <g fill="#F8CB47">
+    <ellipse cx="110" cy="135" rx="11.5" ry="6"/>
+  </g>
+  <!-- gasping open bill -->
+  <g fill="#A3760B" stroke="#A3760B" stroke-width="5" stroke-linejoin="round">
+    <ellipse cx="110" cy="127" rx="9" ry="10.5"/>
+  </g>
+  <g fill="#7B2A17">
+    <ellipse cx="110" cy="127" rx="9" ry="10.5"/>
+  </g>
+  <!-- yellow bill -->
+  <g fill="#A3760B" stroke="#A3760B" stroke-width="6" stroke-linejoin="round">
+    <path d="M85 110 C85 102.5 135 102.5 135 110 C136 120 125 124 110 124 C95 124 84 120 85 110 Z"/>
+  </g>
+  <g fill="#F8CB47">
+    <path d="M85 110 C85 102.5 135 102.5 135 110 C136 120 125 124 110 124 C95 124 84 120 85 110 Z"/>
+  </g>
+  <!-- nostrils -->
+  <g fill="#8F690B">
+    <ellipse cx="103" cy="109" rx="1.9" ry="1.4"/>
+    <ellipse cx="117" cy="109" rx="1.9" ry="1.4"/>
+  </g>
+  <!-- crossed sticking plasters on the crown -->
+  <g transform="translate(122 48) rotate(32)">
+    <!-- strip -->
+    <g fill="#9F683A" stroke="#9F683A" stroke-width="4" stroke-linejoin="round">
+      <rect x="-23" y="-6.5" width="46" height="13" rx="6.5"/>
+    </g>
+    <g fill="#F1BF8B">
+      <rect x="-23" y="-6.5" width="46" height="13" rx="6.5"/>
+    </g>
+    <rect x="-7.5" y="-4.1" width="15" height="8.2" rx="2" fill="#FCE6C9"/>
+    <g fill="#D19B66">
+      <circle cx="-17.5" cy="-2.4" r="1"/>
+      <circle cx="-17.5" cy="2.4" r="1"/>
+      <circle cx="-12.5" cy="-2.4" r="1"/>
+      <circle cx="-12.5" cy="2.4" r="1"/>
+      <circle cx="12.5" cy="-2.4" r="1"/>
+      <circle cx="12.5" cy="2.4" r="1"/>
+      <circle cx="17.5" cy="-2.4" r="1"/>
+      <circle cx="17.5" cy="2.4" r="1"/>
+    </g>
+  </g>
+  <g transform="translate(122 48) rotate(-32)">
+    <!-- strip -->
+    <g fill="#9F683A" stroke="#9F683A" stroke-width="4" stroke-linejoin="round">
+      <rect x="-23" y="-6.5" width="46" height="13" rx="6.5"/>
+    </g>
+    <g fill="#F1BF8B">
+      <rect x="-23" y="-6.5" width="46" height="13" rx="6.5"/>
+    </g>
+    <rect x="-7.5" y="-4.1" width="15" height="8.2" rx="2" fill="#FCE6C9"/>
+    <g fill="#D19B66">
+      <circle cx="-17.5" cy="-2.4" r="1"/>
+      <circle cx="-17.5" cy="2.4" r="1"/>
+      <circle cx="-12.5" cy="-2.4" r="1"/>
+      <circle cx="-12.5" cy="2.4" r="1"/>
+      <circle cx="12.5" cy="-2.4" r="1"/>
+      <circle cx="12.5" cy="2.4" r="1"/>
+      <circle cx="17.5" cy="-2.4" r="1"/>
+      <circle cx="17.5" cy="2.4" r="1"/>
+    </g>
+  </g>
+</svg>

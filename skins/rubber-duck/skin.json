@@ -1,0 +1,324 @@
+{
+  "name": "Rubber Duck",
+  "author": "Ponkotsu",
+  "height": 96,
+  "anchor": [110, 228],
+  "facing": "right",
+  "shadow": true,
+  "states": {
+    "idle": "idle.svg",
+    "blink": "blink.svg",
+    "walk": ["walk-1.svg", "walk-2.svg", "walk-1.svg", "walk-3.svg"],
+    "talk": "talk.svg",
+    "confused": "confused.svg",
+    "headache": ["headache-1.svg", "headache-2.svg"],
+    "held": "held.svg",
+    "sleep": "sleep.svg"
+  },
+  "fps": { "walk": 6, "headache": 4 },
+  "eyes": {
+    "color": "#2B1C0B",
+    "radius": 5.5,
+    "range": 5,
+    "positions": {
+      "idle": [[92, 97], [128, 97]],
+      "talk": [[92, 97], [128, 97]],
+      "confused": [[81, 101.9], [116.2, 94.5]]
+    }
+  },
+  "character": { "kind": "rubber duck", "prop": "washcloth" },
+  "personality": { "pace": 1.1, "sleepiness": 0.8, "sensitivity": 0.8, "chattiness": 1.5, "bounciness": 2.2 },
+  "lines": {
+    "confused": [
+      "is this the bath?",
+      "where's the water? hm?",
+      "why is everything so dry?",
+      "I forgot! ...what was it?",
+      "my head's hollow. echo!",
+      "which way is the tub?",
+      "was I bouncing somewhere?",
+      "am I upside down? no! good!"
+    ],
+    "poke": [
+      "hee hee!",
+      "that tickles!",
+      "poke! hi!",
+      "again! again!",
+      "I wobble when you do that!",
+      "!"
+    ],
+    "annoyed": [
+      "hey... hey...",
+      "okay! that's enough pokes!",
+      "I'm wobbling too much!",
+      "too much squeezing!",
+      "I'm a toy, but still!",
+      "gentle! gentle!"
+    ],
+    "headache": [
+      "my hollow head hurts...",
+      "the room won't stop bobbing...",
+      "need a warm bath...",
+      "the washcloth's helping! ...ish",
+      "echo... echo... ow...",
+      "even my bubbles hurt",
+      "I need to float it off..."
+    ],
+    "headachePoke": [
+      "ow! no pokes!",
+      "not the washcloth!",
+      "ow! I'm all wobbly!",
+      "please! I'm deflating!",
+      "too squeezy!"
+    ],
+    "recovered": [
+      "all better! BOUNCE!",
+      "I'm back! I'm bouncy!",
+      "washcloth power!",
+      "that's gone! yay!",
+      "best feeling ever!"
+    ],
+    "wakeStartled": [
+      "WHOA! I'm up!",
+      "bath time?! is it?!",
+      "I'm awake! wheee!",
+      "huh?! I was floating!",
+      "who squeezed me?!"
+    ],
+    "wakeUp": [
+      "good morning, everyone!",
+      "*wobble* ...I'm up!",
+      "I dreamed of bubbles!",
+      "rested and bouncy!",
+      "what a nap! hi!"
+    ],
+    "pickup": [
+      "up up UP!",
+      "wheee! up I go!",
+      "are we going to the bath?!",
+      "I'm light! I'm hollow!",
+      "I can see everything!"
+    ],
+    "thrown": [
+      "wheeeee!",
+      "I'm flyiiing!",
+      "best day EVER!",
+      "do it again!",
+      "I'm a flying toy!"
+    ],
+    "oof": [
+      "*wobble wobble*",
+      "bounced! again!",
+      "I'm fine! I'm rubber!",
+      "landed! sort of!",
+      "ten out of ten!"
+    ],
+    "tiptoe": [
+      "shh! no bouncing!",
+      "whisper mode! shh!",
+      "night night...",
+      "rocking quietly...",
+      "shh, {other} is dreaming!"
+    ],
+    "partnerLeft": [
+      "oh! bye! see you!",
+      "they'll be back! probably!",
+      "I'll tell you later!",
+      "aw... I'll float alone.",
+      "more fun for me!"
+    ],
+    "greet": [
+      "a NEW FRIEND!",
+      "hi hi hi! welcome!",
+      "{other}! you're here!",
+      "ooh, nice {otherProp}!",
+      "welcome! do you like baths?",
+      "yay! more friends!"
+    ],
+    "greetReply": [
+      "hi! I'm here! I'm a toy!",
+      "hello! is there a bath?",
+      "hi, {other}! I bounced in!",
+      "wow! so many friends!",
+      "hi hi! I float, by the way!"
+    ],
+    "comfort": [
+      "want my washcloth? it's cold!",
+      "think of bubbles! it helps!",
+      "a warm bath fixes everything!",
+      "you're doing great, {other}!",
+      "squeeze me! it's calming!",
+      "it'll pass! I promise!"
+    ],
+    "comforted": [
+      "thanks! you're the best!",
+      "aww... thank you!",
+      "better already! kind of!",
+      "thank you, {other}! *wobble*",
+      "hug? ...I can't hug. wobble?"
+    ],
+    "bump": [
+      "bounce! sorry!",
+      "oops! hi!",
+      "bumper ducks!",
+      "sorry, {other}! I bounce!",
+      "I'm rubber! no harm done!"
+    ],
+    "bonked": [
+      "ow! I'm wobbling!",
+      "{other}! you flew!",
+      "a flying friend! ow! hi!",
+      "I bounced off a friend!",
+      "I'm fine! I bounce!"
+    ],
+    "cheer": [
+      "WHEEE! go, {other}!",
+      "so high! so good!",
+      "me next! me next!",
+      "flying! FLYING!",
+      "what a throw!",
+      "yaaay!"
+    ],
+    "yawn": [
+      "*big floaty yawn*",
+      "*yawn* ...oh! me too!",
+      "yawns are fun! *yawn*",
+      "now I'm sleepy! yay?",
+      "*yaaawn* ...still bouncy!"
+    ],
+    "lead": [
+      "follow me! adventure!",
+      "bath parade! this way!",
+      "everybody bounce!",
+      "let's go! let's go!",
+      "I'll lead! I'm the bounciest!"
+    ],
+    "follow": [
+      "parade! I love parades!",
+      "wait for me! I rock slow!",
+      "following {other}! yay!",
+      "bounce bounce bounce!",
+      "where are we going? yay!"
+    ],
+    "lost": [
+      "we're lost! fun!",
+      "oops! no idea!",
+      "this is a great spot anyway!",
+      "adventure over! that was fun!",
+      "I forgot! let's bounce here!"
+    ],
+    "lateNight": [
+      "it's late! bath and bed?",
+      "night bounce! ...quietly.",
+      "too tired to bounce...",
+      "past my bathtime...",
+      "night night, human!"
+    ],
+    "muse": [
+      "I float! I'm so good at it!",
+      "what if the desktop was a bath?",
+      "I'm hollow. so many thoughts fit!",
+      "bubbles are just tiny friends!",
+      "I'm the bounciest thing here!",
+      "I wonder if the cursor floats.",
+      "rubber is the best material!",
+      "legs are overrated! I rock!",
+      "today is the best day! again!",
+      "is it bath time? probably!",
+      "counting my bounces! 1... 2...",
+      "everyone needs a washcloth hat!",
+      "what's a wave? I want one!"
+    ],
+    "bye": [
+      "bye bye! *bounce*",
+      "off to the bath!",
+      "see you soon!!"
+    ],
+    "welcomeBack": [
+      "YOU'RE BACK!!",
+      "*happy wobble* you're back!",
+      "welcome back! I practised bouncing!",
+      "were you in the bath?! was it nice?",
+      "nap complete! EXTRA bouncy now!",
+      "I missed you SO much! hi!",
+      "hi! hi! I saved you a bubble!"
+    ],
+    "breakNudge": [
+      "busy busy busy! bounce break?",
+      "stretch time! I'll wobble along!",
+      "pretend you're floating! so relaxing!",
+      "sip some water! water is the BEST!",
+      "you're doing great! rest a sec?",
+      "feet up! ...I don't have feet. you do!",
+      "do something silly! ...like me!",
+      "no bath? okay! rest is almost as good!",
+      "big breath in! like blowing a bubble!",
+      "go say hi to someone! they'll LOVE it!"
+    ],
+    "windowLand": [
+      "I'm on the tub's edge! ...a window!",
+      "landed! best landing EVER!",
+      "a window! I LOVE windows!",
+      "high up! hi, everyone down there!",
+      "*wobble* ...and I'm UP here!",
+      "my favourite spot now! (sorry, bath)"
+    ],
+    "windowMuse": [
+      "I'm a lookout duck! all clear!",
+      "I'm the tallest duck now! hee hee!",
+      "the washcloth is my cape now!",
+      "I can rock up here! carefully!",
+      "best seat in the house!",
+      "if I float this high, is it flying?",
+      "next time: bubbles! lots of them!"
+    ],
+    "windowRide": [
+      "it's a BOAT! all aboard!",
+      "faster! FASTER!",
+      "I'm surfing! I'm SURFING!",
+      "rocking AND rolling!",
+      "full speed ahead, captain!",
+      "the washcloth's flapping! wheee!"
+    ],
+    "windowFall": [
+      "the window burst like a bubble!",
+      "wheee! free fall!",
+      "surprise drop! I LOVE surprises!",
+      "catch me, floor!",
+      "new adventure: the floor!",
+      "falling is just floating DOWN!"
+    ],
+    "windowHop": [
+      "cannonball! ...no water. oh well!",
+      "bouncing down! BOUNCE!",
+      "rocking... rocking... JUMP!",
+      "I miss everyone! coming down!",
+      "bye, window! you were great!",
+      "watch me! WATCH ME!"
+    ],
+    "windowClimb": [
+      "GREAT idea! to the window!",
+      "no legs, no problem! UP!",
+      "washcloth ready! bounce ready!",
+      "if bubbles can, I can!",
+      "time for a SUPER bounce!",
+      "hi, window! coming up!"
+    ]
+  },
+  "chats": [
+    ["hi hi hi!", "...hi?", "hi!"],
+    ["is this the bath?", "it's a taskbar.", "a dry bath! neat!"],
+    ["wanna bounce?", "...not really.", "I'll bounce for both of us!"],
+    { "with": "duck", "lines": ["can you bounce?", "...no?", "I'll teach you!", "please don't."] },
+    { "with": "duck", "lines": ["you're a REAL duck!", "...yes?", "can you float?!", "...I think so?"] },
+    { "with": "capybara", "lines": ["do you like baths?", "very much.", "BEST FRIENDS!", "...okay."] },
+    { "with": "capybara", "lines": ["can I ride on you?", "...slowly.", "yay!"] },
+    { "with": "mallard", "lines": ["wanna be friends?", "no.", "later?", "...maybe later."] },
+    { "with": "pixel", "lines": ["you're all squares!", "and you're all curves!", "we match!", "...do we?"] },
+    { "with": "fluff", "lines": ["you look so soft!", "mm... thank you...", "can I squeeze you?", "...no."] },
+    { "with": "ice-pack", "lines": ["we both have cold heads!", "...is yours ice?", "it's a washcloth!", "fancy."] },
+    { "with": "rubber duck", "lines": ["twins!", "TWINS!", "same washcloth!", "same bounce!"] },
+    { "people": 3, "lines": ["group bounce!", "...what?", "no.", "*bounces alone*"] },
+    { "people": 3, "lines": ["let's make a bubble bath!", "where?", "with what?", "...details!"] }
+  ]
+}

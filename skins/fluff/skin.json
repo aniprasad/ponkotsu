@@ -1,0 +1,313 @@
+{
+  "name": "Fluff",
+  "author": "Ponkotsu",
+  "height": 96,
+  "anchor": [110, 228],
+  "facing": "front",
+  "shadow": true,
+  "states": {
+    "idle": "idle.svg",
+    "blink": "blink.svg",
+    "walk": ["walk-1.svg", "walk-2.svg"],
+    "talk": "talk.svg",
+    "confused": "confused.svg",
+    "headache": ["headache-1.svg", "headache-2.svg", "headache-3.svg", "headache-4.svg"],
+    "held": "held.svg",
+    "sleep": "sleep.svg"
+  },
+  "fps": { "walk": 6, "headache": 5 },
+  "character": { "kind": "duck", "prop": null },
+  "personality": { "pace": 0.8, "sleepiness": 1.9, "sensitivity": 1, "chattiness": 0.8, "bounciness": 1.3 },
+  "lines": {
+    "confused": [
+      "was I napping? ...am I now?",
+      "mm... where's the warm spot?",
+      "is it nap o'clock?",
+      "I forgot what I forgot...",
+      "why is my tuft pointing that way?",
+      "was that a dream? ...this?",
+      "my fluff is thinking for me",
+      "mm... which way is the nap?"
+    ],
+    "poke": [
+      "mm?",
+      "oh... hi...",
+      "that tickles...",
+      "my fluff! ...it's fine.",
+      "is it morning...?",
+      "my fluff went all puffy...",
+      "?"
+    ],
+    "annoyed": [
+      "you're messing up my fluff...",
+      "too pokey... too awake...",
+      "mm... stop... sleepy...",
+      "I'm getting staticky...",
+      "my tuft is standing up...",
+      "gentle... I'm mostly fluff"
+    ],
+    "headache": [
+      "everything's spinning...",
+      "the room is doing loops...",
+      "so swirly...",
+      "my tuft hurts. somehow.",
+      "too dizzy to nap...",
+      "the floor won't hold still...",
+      "spinny... spinny..."
+    ],
+    "headachePoke": [
+      "ow... the swirls...",
+      "please... it's spinning...",
+      "not the tuft...",
+      "no pokes... only naps...",
+      "ow... fluff hurts too..."
+    ],
+    "recovered": [
+      "the room stopped spinning...",
+      "mm... better...",
+      "phew... nap time?",
+      "my eyes un-swirled.",
+      "the floor is a floor again."
+    ],
+    "wakeStartled": [
+      "I wasn't asleep! ...mostly.",
+      "five more... hours...",
+      "mm?! oh. it's you.",
+      "I was dreaming of pillows...",
+      "why... the poke..."
+    ],
+    "wakeUp": [
+      "mm... nice nap.",
+      "*big yawn*",
+      "...is it time for another?",
+      "my tuft is all flat...",
+      "so cozy... still cozy..."
+    ],
+    "pickup": [
+      "wheee... I'm floating...",
+      "oh! up high...",
+      "careful, I shed...",
+      "mm... carry me to bed?",
+      "you're holding my tuft...",
+      "!"
+    ],
+    "thrown": [
+      "wheee... *dozes off*",
+      "I'm a dandelion!",
+      "fluff... in flight...",
+      "aaa... aaa?",
+      "floaty!"
+    ],
+    "oof": [
+      "landed... softly... mostly.",
+      "soft landing... I'm fluffy",
+      "fluff absorbed it.",
+      "mm... ow...",
+      "the floor is so hard..."
+    ],
+    "tiptoe": [
+      "shh... napping looks nice...",
+      "can I nap too...?",
+      "so jealous... shh...",
+      "...sleep tight.",
+      "shh... {other}'s dreaming..."
+    ],
+    "partnerLeft": [
+      "...they left? okay... nap.",
+      "mm? where'd they go...",
+      "I was going to... *nods off*",
+      "oh... more quiet then.",
+      "..."
+    ],
+    "greet": [
+      "oh... hi... you're new...",
+      "welcome... are you warm?",
+      "hi, {other}... nap later?",
+      "mm... hello, friend.",
+      "you dropped in... so loud...",
+      "there's a warm spot here..."
+    ],
+    "greetReply": [
+      "hi... is it nap time here?",
+      "mm... hello...",
+      "hi! ...I'm sleepy.",
+      "oh... is it warm here?",
+      "hello, {other}... *yawn*"
+    ],
+    "comfort": [
+      "want to nap it off...?",
+      "lean on my fluff...",
+      "shh... soft thoughts...",
+      "it'll stop spinning. I promise.",
+      "{other}... I'm right here...",
+      "naps fix everything..."
+    ],
+    "comforted": [
+      "thank you... *sniff*",
+      "mm... that helps...",
+      "can we nap after...?",
+      "you're nice, {other}...",
+      "...less spinny now."
+    ],
+    "bump": [
+      "oops... soft collision...",
+      "sorry... I was sleepwalking",
+      "mm... sorry, didn't see...",
+      "oh... hi... pardon me...",
+      "my fluff saved us."
+    ],
+    "bonked": [
+      "ow... I was almost asleep...",
+      "oh... hi, {other}. ow.",
+      "fluff everywhere now...",
+      "the sky threw a friend...",
+      "mm... ow... why..."
+    ],
+    "cheer": [
+      "wheee... for them...",
+      "so high... so brave...",
+      "go, {other}... go...",
+      "flying looks tiring...",
+      "yay... *yawn*"
+    ],
+    "yawn": [
+      "*yawn* ...oh, too easy.",
+      "you yawned... now I have to...",
+      "*yaaawn* ...mm.",
+      "a yawn! ...nap?",
+      "don't mind if I do... *yawn*"
+    ],
+    "lead": [
+      "follow me... to a nap spot...",
+      "this way... I think... mm...",
+      "let's find somewhere warm...",
+      "come on... slowly...",
+      "I know a cozy place..."
+    ],
+    "follow": [
+      "wait... I'm slow...",
+      "coming... *yawn*...",
+      "okay, {other}... lead...",
+      "is it a nap parade?",
+      "mm... right behind..."
+    ],
+    "lost": [
+      "where... was the nap spot...?",
+      "I fell asleep walking...",
+      "mm... this spot is fine.",
+      "we're... somewhere warm?",
+      "I forgot. let's nap here."
+    ],
+    "lateNight": [
+      "it's so late... bedtime...",
+      "why is everyone awake...?",
+      "the night is so cozy...",
+      "you should sleep too...",
+      "mm... lights off, please...",
+      "too late for being awake..."
+    ],
+    "muse": [
+      "clouds are just sky fluff...",
+      "what if pillows dream of me?",
+      "mm... warm taskbar... warm...",
+      "I'm 90% fluff. 10% nap.",
+      "is my tuft taller today?",
+      "naps are like tiny holidays...",
+      "if I blink slowly, is it a nap?",
+      "I could fall asleep right... *nods*",
+      "the cursor looks so cozy...",
+      "do ducklings grow up? not me.",
+      "fluffy thoughts... floaty...",
+      "one more nap. then another."
+    ],
+    "bye": [
+      "nap time... bye...",
+      "*yawn* goodnight, everyone...",
+      "off to find a pillow..."
+    ],
+    "welcomeBack": [
+      "mm...? oh... welcome back... *yawn*",
+      "you're back... already...?",
+      "I dreamed you came back... oh, you did.",
+      "you left? ...I was busy napping...",
+      "hi... did you nap too...?",
+      "*stretches* ...hello again...",
+      "hi... I'm still half asleep..."
+    ],
+    "breakNudge": [
+      "mm... so busy... nap break?",
+      "a warm drink, maybe...?",
+      "stretch your wings... I mean arms...",
+      "you could take a little... *nods off*",
+      "a tiny rest helps... I'm an expert...",
+      "want to borrow a pillow...? mm...",
+      "find a sunny spot... sit in it...",
+      "*yawn*... your turn...",
+      "go cuddle something soft... mm...",
+      "is your neck stiff...? mine's fluffy..."
+    ],
+    "windowLand": [
+      "oh... a warm ledge... nice...",
+      "mm... a balcony... how fancy...",
+      "mm... the floor moved down...",
+      "I floated up here... I think...",
+      "a high nap spot... perfect...",
+      "my tuft is in the clouds..."
+    ],
+    "windowMuse": [
+      "windows are just tall pillows...",
+      "don't fall asleep... or off...",
+      "shh... the window is sleeping too...",
+      "mm... a little breeze... cozy...",
+      "the floor looks so far... and comfy...",
+      "high up... my fluff feels lighter...",
+      "counting windows instead of sheep..."
+    ],
+    "windowRide": [
+      "oh... we're drifting...",
+      "a ride...? like a cradle... mm...",
+      "is it moving... or am I dizzy...?",
+      "mm... my tuft is windswept now...",
+      "are we... sleepwalking...?",
+      "mm... wake me when we get there..."
+    ],
+    "windowFall": [
+      "mm...? the bed's gone...",
+      "oh... falling... like a feather...",
+      "whoa... too sleepy to hold on...",
+      "down... down... softly, please...",
+      "is this a dream...? a falling one...?",
+      "the window fell asleep... me too..."
+    ],
+    "windowHop": [
+      "the floor was warmer... mm...",
+      "*hop* ...gently... gently...",
+      "too high to dream properly...",
+      "mm... nap downstairs...",
+      "heights make me sleepy... down...",
+      "my tuft wants solid ground..."
+    ],
+    "windowClimb": [
+      "a dream told me to go up...",
+      "*yawn*... stretch... hop...",
+      "my fluff is my parachute...",
+      "can't nap here... maybe higher...",
+      "brave little fluff... go...",
+      "is it cozy up high...? let's see..."
+    ]
+  },
+  "chats": [
+    ["you're warm...", "am I?", "mm. stay there...", "..."],
+    ["is it nap time?", "...now?", "mm... always."],
+    ["I had a dream...", "about what?", "...I forgot. it was fluffy."],
+    { "with": "duck", "lines": ["do ducks nap on water...?", "...sometimes?", "mm... a water bed..."] },
+    { "with": "capybara", "lines": ["can I nap on you...?", "...go ahead.", "*dozes off*"] },
+    { "with": "rubber duck", "lines": ["you're so shiny...", "and bouncy!", "...too awake for me..."] },
+    { "with": "pixel", "lines": ["your fluff is pointy...", "they're pixels!", "...soft pixels?", "no!"] },
+    { "with": "mallard", "lines": ["you look grumpy...", "I'm awake. same thing.", "...want a nap?", "...maybe."] },
+    { "with": "ice-pack", "lines": ["isn't your head cold...?", "always.", "I could be your hat...", "...please no."] },
+    { "with": "fluff", "lines": ["you're fluffy too...", "we're a pillow now...", "*dozes off*", "*dozes off too*"] },
+    { "people": 3, "lines": ["let's all nap...", "now?", "here?", "*dozes off*"] },
+    { "people": 3, "lines": ["who's the warmest?", "not me.", "not me.", "...I'll check. *flop*"] }
+  ]
+}

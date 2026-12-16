@@ -1,0 +1,342 @@
+{
+  "name": "Ice Pack",
+  "author": "Ponkotsu",
+  "height": 96,
+  "anchor": [110, 228],
+  "facing": "front",
+  "shadow": true,
+  "states": {
+    "idle": "idle.svg",
+    "blink": "blink.svg",
+    "walk": ["walk-1.svg", "walk-2.svg"],
+    "talk": "talk.svg",
+    "confused": "confused.svg",
+    "headache": ["headache-1.svg", "headache-2.svg"],
+    "held": "held.svg",
+    "sleep": "sleep.svg"
+  },
+  "fps": { "walk": 6, "headache": 4 },
+  "eyes": {
+    "color": "#33240F",
+    "radius": 6,
+    "range": 5,
+    "positions": {
+      "idle": [[87, 102], [133, 102]],
+      "walk": [[87, 102], [133, 102]],
+      "talk": [[87, 102], [133, 102]],
+      "confused": [[77.3, 106.9], [122.6, 98.9]]
+    }
+  },
+  "character": { "kind": "duck", "prop": "ice pack" },
+  "personality": { "pace": 1, "sleepiness": 1, "sensitivity": 1.4, "chattiness": 1, "bounciness": 1 },
+  "lines": {
+    "confused": [
+      "why is my head cold? ...oh. right.",
+      "was I going left or right?",
+      "I came here for... something.",
+      "is the ice pack still on? ...yes.",
+      "what was I thinking about?",
+      "I had a plan. it melted.",
+      "which way is forward again?",
+      "did I leave the ice somewhere?",
+      "how long have I been standing?",
+      "the ice pack would know."
+    ],
+    "poke": [
+      "hm?",
+      "oh. hello.",
+      "careful. ice pack.",
+      "I felt that. I think.",
+      "...was that you?",
+      "did someone knock?",
+      "!"
+    ],
+    "annoyed": [
+      "the ice is sloshing...",
+      "please. my head.",
+      "easy... easy...",
+      "you're making it melt faster",
+      "the ice pack can only do so much",
+      "I'm fragile. every day."
+    ],
+    "headache": [
+      "need more ice...",
+      "the ice pack is losing...",
+      "colder. need colder.",
+      "it's melting. I'm melting.",
+      "pressing harder. not helping.",
+      "my thoughts are too loud",
+      "a two-ice-pack kind of day",
+      "who turned up my head?"
+    ],
+    "headachePoke": [
+      "not the ice pack...",
+      "you'll crack the ice...",
+      "ow. ow. cold. ow.",
+      "please, it's barely frozen",
+      "I'm holding my head on..."
+    ],
+    "recovered": [
+      "the ice pack wins again.",
+      "oh. my head's quiet.",
+      "...that was a lot.",
+      "cold head, clear head.",
+      "I can think again. about what?",
+      "huh. it stopped."
+    ],
+    "wakeStartled": [
+      "I'm awake! the ice pack's awake!",
+      "I was resting my eyes.",
+      "huh?! is it morning?",
+      "who's there? ...me?",
+      "my ice pack fell off! ...no it didn't."
+    ],
+    "wakeUp": [
+      "*yawn* ...cold.",
+      "where was I?",
+      "the ice pack slipped...",
+      "mm. was I asleep?",
+      "did I dream about ice?"
+    ],
+    "pickup": [
+      "my ice pack!",
+      "careful, I slosh.",
+      "where are we going?",
+      "the ice pack's slipping!",
+      "whoa. it's high up here.",
+      "!"
+    ],
+    "thrown": [
+      "my ice paaack!",
+      "hold on, ice pack!",
+      "whooaaa!",
+      "not the ice!",
+      "I can see the whole desktop!"
+    ],
+    "oof": [
+      "the ice pack held.",
+      "...landed. I think.",
+      "oof. still cold.",
+      "ow. the ice moved.",
+      "that's a two-ice-pack bump."
+    ],
+    "tiptoe": [
+      "tiptoe, tiptoe...",
+      "don't wake them...",
+      "quiet feet. quiet feet.",
+      "...sleep well.",
+      "shh, {other} is napping."
+    ],
+    "partnerLeft": [
+      "...I was mid-sentence.",
+      "oh. okay then.",
+      "was it the ice pack talk?",
+      "...where did they go?",
+      "I'll finish it later."
+    ],
+    "greet": [
+      "oh! hello there.",
+      "welcome! the floor's warm.",
+      "hi, {other}. need ice?",
+      "a new friend! ...I think.",
+      "hello! did I know you?",
+      "there's room on the taskbar."
+    ],
+    "greetReply": [
+      "hi. is this the taskbar?",
+      "hello. why is it so bright?",
+      "hi! I brought my ice pack.",
+      "oh. hi. where am I?",
+      "hello... I think I fell.",
+      "hi, {other}! ...right?"
+    ],
+    "comfort": [
+      "want my ice pack? ...no, wait.",
+      "headache? me too. always.",
+      "deep breaths. cold thoughts.",
+      "it passes. usually.",
+      "{other}, I'm here.",
+      "I'd share my ice, but it melted."
+    ],
+    "comforted": [
+      "thanks. the ice is trying too.",
+      "that helps. a little.",
+      "you're kind. and blurry.",
+      "...okay. okay.",
+      "thank you, {other}."
+    ],
+    "bump": [
+      "oops. sorry.",
+      "didn't see you. ice in my eyes.",
+      "oh! you're solid.",
+      "pardon me, {other}.",
+      "my fault. probably.",
+      "...was that a wall? no. you."
+    ],
+    "bonked": [
+      "ow! my ice pack!",
+      "who threw that?!",
+      "incoming... oof.",
+      "{other}?! from the sky?",
+      "good thing I have ice."
+    ],
+    "cheer": [
+      "fly, {other}!",
+      "wheee! for them!",
+      "so high!",
+      "...should we catch them?",
+      "go go go!",
+      "they're flying! I'm dizzy."
+    ],
+    "yawn": [
+      "*yawn* ...that's catching.",
+      "*yawn* oh no, me too.",
+      "now I'm sleepy. thanks.",
+      "*yaaawn* ...cold yawn.",
+      "don't yawn at me... *yawn*"
+    ],
+    "lead": [
+      "follow me! I know the way.",
+      "this way, everyone!",
+      "I have a plan. come on.",
+      "to the... over there!",
+      "let's go somewhere. anywhere."
+    ],
+    "follow": [
+      "wait for me!",
+      "I'm coming!",
+      "lead on, {other}.",
+      "where are we going? okay!",
+      "right behind you."
+    ],
+    "lost": [
+      "where was I going?",
+      "...I forgot the plan.",
+      "the plan melted.",
+      "uh. this is... somewhere.",
+      "we're here! wherever here is.",
+      "I had a destination. once."
+    ],
+    "lateNight": [
+      "it's late. my ice is warm.",
+      "why are we still up?",
+      "the screen is so bright...",
+      "night head. heavy head.",
+      "shouldn't you be asleep?",
+      "even the ice pack is tired."
+    ],
+    "muse": [
+      "is the ice pack thinking too?",
+      "what if I'm the ice pack's hat?",
+      "cold head. warm feet. balance.",
+      "do clouds get headaches?",
+      "I wonder what's in the bin.",
+      "how many windows is too many?",
+      "the ice pack is my best friend.",
+      "if I stand still, I'm resting.",
+      "where does the ice go when it melts?",
+      "drink more water. or freeze it.",
+      "what was the last thing I knew?",
+      "the cursor looks busy today.",
+      "what if the ice pack IS the headache?"
+    ],
+    "bye": [
+      "bye... I'll take the ice pack.",
+      "off to refreeze. bye.",
+      "see you. I think."
+    ],
+    "welcomeBack": [
+      "...oh. it's you. welcome back.",
+      "you're back! I kept the ice cold.",
+      "how long was I out? ...hi.",
+      "hi. I told the ice pack you'd be back.",
+      "I waited. then I forgot. hi!",
+      "oh. hello. was I saying something?",
+      "I dozed off. the ice pack kept watch."
+    ],
+    "breakNudge": [
+      "busy, huh? how's your head?",
+      "the ice pack votes for a break.",
+      "maybe rest your eyes? I do. a lot.",
+      "I forgot what I'd say. ...oh. break?",
+      "a short pause? my head likes those.",
+      "a cold drink? ...not from the ice pack.",
+      "I took a break once. highly recommend.",
+      "go see the sky. I've heard it's big.",
+      "let's both do nothing. I'll start.",
+      "sit back. let your thoughts melt."
+    ],
+    "windowLand": [
+      "I'm up high. ...when did that happen?",
+      "oh. hello, window. sorry.",
+      "landed. on a roof. somehow.",
+      "holding the ice pack extra tight.",
+      "is this up? it feels up.",
+      "I'll just... stay very still."
+    ],
+    "windowMuse": [
+      "I hope this window doesn't mind.",
+      "windows have roofs. ...who knew.",
+      "if I drop the ice pack... no.",
+      "the ice melts slower up here. maybe.",
+      "there's my usual spot. hi, spot.",
+      "what if I'm the window's hat now?",
+      "I should write down how I got here."
+    ],
+    "windowRide": [
+      "the ledge is moving. is that normal?",
+      "whoa. the window has legs?",
+      "I didn't do that. ...did I?",
+      "a moving roof. my head can't keep up.",
+      "my ice pack is seasick."
+    ],
+    "windowFall": [
+      "...oh. the roof left.",
+      "the window's gone. ...so am I.",
+      "not the ice pack! ...not me either!",
+      "oh. the floor is coming back.",
+      "falling. politely.",
+      "this is a fast way down."
+    ],
+    "windowHop": [
+      "I'll go back to being short.",
+      "I forgot why I'm up here. so... down.",
+      "the floor misses me. probably.",
+      "hop. ...ice pack, still with me?",
+      "is down this way? ...yes.",
+      "up was nice. down is home."
+    ],
+    "windowClimb": [
+      "plan: go up. that's the whole plan.",
+      "maybe the headache can't jump.",
+      "a window. I'll... go sit on it.",
+      "my head needs higher thoughts.",
+      "cold head. high hopes.",
+      "feet, please cooperate. ...hop!"
+    ]
+  },
+  "chats": [
+    ["seen my ice pack?", "it's on your head", "...oh."],
+    { "with": "ice-pack", "lines": ["nice ice pack", "thanks. it's cold."] },
+    { "with": "ice-pack", "lines": ["how's the ice?", "melting.", "same."] },
+    {
+      "with": "duck",
+      "lines": [
+        "do all ducks get headaches?",
+        "only the thinking ones.",
+        "...I'll stop thinking, then."
+      ]
+    },
+    { "with": "capybara", "lines": ["you're not a duck.", "...I'm aware."] },
+    { "with": "capybara", "lines": ["is that a lemon?", "it's a yuzu.", "does it help?", "it helps me sit still."] },
+    { "with": "rubber duck", "lines": ["are you a duck?", "I float! so yes!", "...is that how it works?"] },
+    { "with": "rubber duck", "lines": ["where are your legs?", "don't need 'em! I rock!", "...fair."] },
+    { "with": "pixel", "lines": ["you look... crunchy.", "it's called retro.", "oh. sorry."] },
+    { "with": "pixel", "lines": ["you get ice too?", "only on bad days.", "so... always?", "...yeah."] },
+    { "with": "mallard", "lines": ["nice plasters.", "don't.", "...okay."] },
+    { "with": "fluff", "lines": ["you look cozy.", "mm... I'm always cozy...", "how?", "...nap more."] },
+    ["I forgot what I came to say.", "that's okay.", "...hi?", "hi."],
+    { "people": 3, "lines": ["does anyone know where we're going?", "no.", "no.", "great. let's go."] },
+    { "people": 3, "lines": ["is everyone's head okay?", "no.", "a little.", "...group ice pack?"] }
+  ]
+}
