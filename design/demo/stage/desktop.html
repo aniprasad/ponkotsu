@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Demo stage</title>
+<!--
+  The pretend desktop the demo GIF is recorded on (see ../build.mjs): a wallpaper, one plain
+  app window, a plain taskbar and a drawn cursor, with the real app page in an iframe the size
+  of the work area on top, as the overlay window would be. Nothing on it is from a real desktop.
+  Sizes come from scene.mjs.
+-->
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+  body {
+    position: relative;
+    background:
+      radial-gradient(70% 90% at 14% 108%, rgba(255, 196, 214, .45), rgba(255, 196, 214, 0) 62%),
+      radial-gradient(60% 80% at 92% -10%, rgba(255, 255, 255, .34), rgba(255, 255, 255, 0) 60%),
+      linear-gradient(180deg, #ABA4EC 0%, #8F87D9 100%);
+  }
+
+  /* A plain app window: a title bar with caption buttons, and placeholder content. */
+  #window {
+    position: absolute; box-sizing: border-box; overflow: hidden;
+    border: 1px solid rgba(40, 30, 90, .22); border-radius: 8px; background: #FBFBFE;
+    box-shadow: 0 10px 28px rgba(30, 20, 80, .26), 0 2px 6px rgba(30, 20, 80, .14);
+  }
+  #window .titlebar { position: absolute; left: 0; right: 0; top: 0; height: 30px; background: #EFEEF7; }
+  #window .caption { position: absolute; top: 0; right: 0; display: flex; height: 30px; }
+  #window .caption i { position: relative; display: block; width: 40px; height: 30px; }
+  #window .caption i::before, #window .caption i::after {
+    content: ""; position: absolute; left: 50%; top: 50%; box-sizing: border-box;
+  }
+  #window .caption .min::before { width: 10px; height: 1.5px; margin: -.75px 0 0 -5px; background: #5B5872; }
+  #window .caption .max::before { width: 10px; height: 10px; margin: -5px 0 0 -5px; border: 1.5px solid #5B5872; border-radius: 2px; }
+  #window .caption .close::before, #window .caption .close::after {
+    width: 12px; height: 1.5px; margin: -.75px 0 0 -6px; background: #5B5872;
+  }
+  #window .caption .close::before { transform: rotate(45deg); }
+  #window .caption .close::after { transform: rotate(-45deg); }
+  #window .dot { position: absolute; left: 12px; top: 9px; width: 12px; height: 12px; border-radius: 4px; background: #8F87D9; }
+  #window .bar { position: absolute; left: 32px; top: 12px; width: 84px; height: 6px; border-radius: 3px; background: #D9D6EA; }
+  #window .side { position: absolute; left: 0; top: 30px; bottom: 0; width: 64px; background: #F4F3FA; }
+  #window .side b { position: absolute; left: 14px; width: 36px; height: 6px; border-radius: 3px; background: #DCD9EC; }
+  #window .line { position: absolute; left: 82px; height: 7px; border-radius: 3.5px; background: #E6E4F1; }
+  #window .line.head { height: 10px; border-radius: 5px; background: #D3CFE8; }
+  #window .card { position: absolute; left: 82px; border-radius: 6px; background: #EEEAFB; }
+
+  /* A plain taskbar: a few blank app tiles and tray dots, no logos and no clock. */
+  #taskbar {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    background: #2C2A3A; box-shadow: inset 0 1px rgba(255, 255, 255, .12);
+  }
+  #taskbar .apps { position: absolute; left: 50%; top: 50%; display: flex; gap: 10px; transform: translate(-50%, -50%); }
+  #taskbar .apps i { position: relative; display: block; width: 26px; height: 26px; border-radius: 7px; opacity: .9; }
+  #taskbar .apps i.on::after {
+    content: ""; position: absolute; left: 50%; bottom: -7px; width: 10px; height: 3px; margin-left: -5px;
+    border-radius: 2px; background: #C9C3FF;
+  }
+  #taskbar .tray { position: absolute; right: 16px; top: 50%; display: flex; gap: 8px; transform: translateY(-50%); }
+  #taskbar .tray i { display: block; width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, .45); }
+
+  #app { position: absolute; left: 0; top: 0; border: 0; background: transparent; }
+
+  /* The cursor, drawn because a headless browser shows none. Its tip is the hotspot. */
+  #cursor { position: absolute; left: 0; top: 0; width: 0; height: 0; display: none; }
+  #cursor svg { position: absolute; left: -1px; top: -1px; width: 15px; height: 22px; transform-origin: 1px 1px; overflow: visible; }
+  #cursor .ring {
+    position: absolute; left: 0; top: 0; box-sizing: border-box; border: 2px solid rgba(255, 255, 255, .95);
+    border-radius: 50%; box-shadow: 0 0 0 1px rgba(44, 42, 58, .35); opacity: 0;
+  }
+</style>
+</head>
+<body>
+<div id="window">
+  <div class="titlebar"><div class="dot"></div><div class="bar"></div>
+    <div class="caption"><i class="min"></i><i class="max"></i><i class="close"></i></div>
+  </div>
+  <div class="side"><b style="top:16px"></b><b style="top:32px"></b><b style="top:48px"></b><b style="top:64px"></b></div>
+  <div class="line head" style="top:46px;width:42%"></div>
+  <div class="line" style="top:66px;width:62%"></div>
+  <div class="line" style="top:80px;width:55%"></div>
+  <div class="line" style="top:94px;width:59%"></div>
+  <div class="card" style="top:114px;width:40%;height:42px"></div>
+  <div class="line" style="top:168px;width:50%"></div>
+  <div class="line" style="top:182px;width:57%"></div>
+</div>
+<iframe id="app" title="app" scrolling="no"></iframe>
+<div id="taskbar">
+  <div class="apps">
+    <i style="background:#7E9BE8"></i><i class="on" style="background:#B6ADF5"></i><i style="background:#E9B872"></i>
+    <i style="background:#7CC7A9"></i><i style="background:#E79AB4"></i>
+  </div>
+  <div class="tray"><i></i><i></i><i></i></div>
+</div>
+<div id="cursor">
+  <div class="ring"></div>
+  <svg viewBox="0 0 15 22" aria-hidden="true">
+    <path d="M1 1 L1 17.2 L5.1 13.4 L7.9 20.2 L10.6 19.1 L7.9 12.5 L13.4 12.5 Z"
+      fill="#fff" stroke="#1E1C2A" stroke-width="1.3" stroke-linejoin="round"/>
+  </svg>
+</div>
+<script type="module">
+  import config from "virtual:demo-config";
+
+  const { overlay, taskbar, windows, seed } = config;
+  const px = (v) => `${v}px`;
+  document.body.style.width = px(overlay.width);
+  document.body.style.height = px(overlay.height + taskbar);
+  Object.assign(document.getElementById("taskbar").style, { height: px(taskbar) });
+
+  const box = windows[0].rect;
+  Object.assign(document.getElementById("window").style, {
+    left: px(box.x), top: px(box.y), width: px(box.width), height: px(box.height),
+  });
+
+  const app = document.getElementById("app");
+  Object.assign(app.style, { width: px(overlay.width), height: px(overlay.height) });
+  app.src = `/index.html?seed=${seed}`;
+
+  const cursor = document.getElementById("cursor");
+  const arrow = cursor.querySelector("svg");
+  const ring = cursor.querySelector(".ring");
+  window.__desktop = {
+    /** Where the drawn cursor is (null: hidden), how far it's pressed in (0-1), and a click ring (0-1, null: none). */
+    cursor(state) {
+      if (!state) {
+        cursor.style.display = "none";
+        return;
+      }
+      cursor.style.display = "block";
+      cursor.style.transform = `translate(${state.x}px, ${state.y}px)`;
+      arrow.style.transform = `scale(${1 - 0.12 * (state.press ?? 0)})`;
+      const k = state.ring;
+      if (k === null || k === undefined) {
+        ring.style.opacity = "0";
+        return;
+      }
+      const r = 5 + 11 * k;
+      Object.assign(ring.style, {
+        width: px(2 * r), height: px(2 * r), left: px(-r), top: px(-r), opacity: String(0.9 * (1 - k)),
+      });
+    },
+  };
+</script>
+</body>
+</html>

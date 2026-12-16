@@ -1,0 +1,9 @@
+/*
+ * Added to the app page for the recording only (see ../recorder.mjs). `will-change` makes the
+ * browser draw the characters and bubbles as layers that it re-rasterises on its own schedule,
+ * so a screenshot could depend on timing. Without it, every frame is painted exactly as styled.
+ * It changes nothing else.
+ */
+* {
+  will-change: auto !important;
+}
