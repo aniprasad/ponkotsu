@@ -57,7 +57,7 @@
     "license": "MIT",
     "category": "Entertainment",
     "shortDescription": "Little cartoon characters with a permanent headache who live along the top of your taskbar.",
-    "longDescription": "Up to five of 17 original cartoon characters, each with a permanent headache, live along the top of your taskbar. They wander, nap, chat with each other, sit on your windows and give gentle break reminders. Poke one, or keep your CPU busy, and its headache gets worse. You can add your own skins and lines.",
+    "longDescription": "Up to five of 17 cartoon characters, each with a permanent headache, live along the top of your taskbar. They wander, nap, chat with each other, sit on your windows and give gentle break reminders. Poke one, or keep your CPU busy, and its headache gets worse. You can add your own skins and lines.",
     "resources": {
       "../skins/": "skins/"
     },

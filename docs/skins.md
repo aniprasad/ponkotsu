@@ -407,8 +407,7 @@ folder name: it becomes a new skin in the menus.
 
 ## Sharing skins
 
-Skins are just folders: zip yours and share it. Only use art you made or have
-the rights to. Please don't publish skins of characters owned by someone else.
+Skins are just folders: zip yours and share it.
 
 ## Adding a bundled character
 
@@ -474,8 +473,6 @@ rules are checked automatically.
   point near the top of the head, straight above the anchor; see `grab`), so
   the held pose has to look right hanging from there.
 - **Light and dark:** check the preview on both a light and a dark taskbar.
-- **Original designs only:** nothing that resembles an existing character or
-  mascot, in shape or in colour scheme.
 
 ### Voice rules
 
