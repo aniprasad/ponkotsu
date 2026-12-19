@@ -183,7 +183,7 @@ cargo test --locked
 
 ### Making a release
 
-1. Bump `version` in `src-tauri/tauri.conf.json` and commit.
+1. Bump the version everywhere it lives: run `npm version 1.2.3 --no-git-tag-version` (updates `package.json` and `package-lock.json`), set the same number in `src-tauri/tauri.conf.json` (the one the app and the installers use) and `src-tauri/Cargo.toml`, then run `cargo check` in `src-tauri` so `Cargo.lock` follows. Commit.
 2. Tag that commit with the same version and push the tag: `git tag v1.2.3 && git push origin v1.2.3`.
 3. The [Release workflow](.github/workflows/release.yml) builds the Windows installers (`.exe` and `.msi`) into a **draft** release. Try them out, then publish the draft. You can also run the workflow by hand from the **Actions** tab to build a draft from a branch; publishing that draft creates the tag.
 
