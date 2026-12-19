@@ -62,7 +62,7 @@ flowchart LR
 | `src-tauri/tauri.conf.json` | Overlay window flags, CSP, asset-protocol scope, bundled `skins/`. |
 | `src-tauri/capabilities/default.json` | The overlay's permissions: `core:default`, set-ignore-cursor-events, and `core:menu:default` for the right-click menu. |
 | `src-tauri/capabilities/settings.json` | The settings window's permissions: just `core:default` (events, app version). Its app commands, such as `set_autostart`, are always allowed. |
-| `src/ipc.ts` | **The only file that talks to Rust.** Typed wrappers for every command and event, including the events between the settings window and the overlay. |
+| `src/ipc.ts` | **The app's own Rust commands and events all go through here.** Typed wrappers for every command and event, including the events between the settings window and the overlay. (A few files also use Tauri's own JS APIs directly: the window in `overlay/index.ts`, the menu in `duckMenu.ts`, file URLs in `skins/loader.ts` and the app version in `settings-ui/main.ts`.) |
 | `src/overlay/` | The `Overlay` API (`types.ts`: the window, its screens and the desktop's windows) and the debounced click-through controller. |
 | `src/skins/` | Skin types, `skin.json` validation (including each character's voice and personality), image loading, state fallbacks, and the user's own lines (`customLines.ts`: checks, and adding them to a skin's lines). |
 | `src/engine/` | The characters: behaviour, group life, physics and drawing. `types.ts` is its public interface; see [Engine](#engine-srcengine). |
