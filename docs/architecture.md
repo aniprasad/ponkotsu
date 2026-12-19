@@ -71,7 +71,7 @@ flowchart LR
 | `src/settings.ts` | The saved settings: which characters are out (one skin id each) and the options (localStorage). |
 | `settings.html`, `src/settings-ui/` | The settings window: a second Vite page. |
 | `skins/` | Bundled skins, shipped as app resources. Format: [skins.md](skins.md). |
-| `design/` | The bundled characters' sources: each `design/<id>/build.mjs` draws its poses and writes `skins/<id>/`, with its lines from `design/<id>/voice.json` (checked by `design/voice.mjs`), and `design/lineup/` makes the README's lineup image; `design/demo/` records the README's demo GIF ([how](../design/demo/README.md)). Not shipped. See [skins.md](skins.md#adding-a-bundled-character). |
+| `design/` | The bundled characters' sources: each `design/<id>/build.mjs` draws its poses and writes `skins/<id>/`, with its lines from `design/<id>/voice.json` (checked by `design/voice.mjs`), and `design/lineup/` makes the README's lineup image; `design/installer/` makes the pictures in the Windows installers ([how](../design/installer/README.md)); `design/demo/` records the README's demo GIF ([how](../design/demo/README.md)). Not shipped. See [skins.md](skins.md#adding-a-bundled-character). |
 | `tools/` | Developer tools: the engine simulator (`tools/sim/`), the lockfile check, and a CDP client for the running app (`tools/cdp.mjs`). See [testing.md](testing.md). |
 
 ## Coordinates

@@ -424,6 +424,7 @@ rules are checked automatically.
 | Preview image | `node design/<id>/build.mjs --render` | also `design/<id>/preview.png` (headless Edge, or Chrome via `BROWSER=<path>`); it's for checking the art locally and isn't committed (`.gitignore`) |
 | Check every voice | `node design/voice.mjs` | nothing: prints a summary per character and fails on any problem |
 | README lineup | `node design/lineup/build.mjs` | `docs/images/skins-lineup.png` (add the new id to `SKINS` in that script first) |
+| Installer pictures | `node design/installer/build.mjs` | `src-tauri/installer/*.bmp`: the pictures in the Windows installers, with Ice Pack, Capybara, Night Owl and Tree Frog ([how](../design/installer/README.md)) |
 
 - **`design/<id>/build.mjs`** draws every pose with small SVG helpers
   (outlined shapes, limbs along Bézier curves, tilts around the neck), writes
