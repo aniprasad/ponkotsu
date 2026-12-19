@@ -169,6 +169,8 @@ Bug reports, ideas, fixes and new skins are all welcome! Open an issue or a pull
 - **[docs/skins.md](docs/skins.md#adding-a-bundled-character)**: the skin format, and how the bundled characters are drawn and written.
 - **[docs/ROADMAP.md](docs/ROADMAP.md)**: what's next, known issues and ideas.
 
+For a quick orientation on one page (where things live, the commands and the project's conventions), see **[AGENTS.md](AGENTS.md)**.
+
 CI checks every pull request on Windows. To run the same checks locally:
 
 ```sh
