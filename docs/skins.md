@@ -15,16 +15,20 @@ one-image skin can still do everything. Add more poses whenever you like.
 The app data folder is `%APPDATA%\dev.ponkotsu.desktop\`, so your skins go in
 `%APPDATA%\dev.ponkotsu.desktop\skins\<skin-id>\`.
 
-The easiest way to get there is **tray menu → Open skins folder** (or the
-button at the bottom of **Settings**), which creates the folder if needed.
+Choose **Settings → Characters → Skins folder** or **tray menu → Open skins
+folder**. Both create the folder if needed.
 
 - The folder name is the skin's **id**.
 - A skin of yours with the same id as a bundled skin replaces it. To tweak the
   default duck, copy `ice-pack` into your skins folder and edit the copy (see
   [Customise what a character says](#customise-what-a-character-says)).
-- After adding or editing files, choose **tray menu → Change everyone to →
-  Reload skins**. Then pick its portrait in **Settings → Characters → Add…**,
+- After adding or editing files, choose **Reload skins** under **Characters**
+  or **tray menu → Change everyone to**. Pick the portrait in the library,
   use **tray menu → Add**, or right-click a character and pick **Change to**.
+- **Yours** shows custom skins by default. A local pack can use
+  `"library": "built-in"` to appear alongside the bundled cast in **Built-in**.
+  This is just a filter: the files stay local, the same checks apply and
+  nothing is added to an installer.
 
 ## Files
 
@@ -84,6 +88,7 @@ my-duck/
 |---|---|---|---|
 | `name` | no | folder name | Shown in the tray and right-click menus, and as `{name}` in lines. |
 | `author` | no | | Credit. |
+| `library` | no | based on folder | `"built-in"` groups an installed pack with the bundled cast in Settings. No effect on loading or overrides. |
 | `height` | no | `96` | On-screen height of the image canvas in screen points (CSS px), 16 to 512. The width follows from the canvas's aspect ratio. |
 | `anchor` | no | bottom centre | `[x, y]` in image pixels: the point between the duck's feet. It is placed on the floor (the top edge of the taskbar). |
 | `grab` | no | estimated | `[x, y]` in image pixels: where a picked-up character hangs from the cursor. It must be inside the canvas, or it is ignored. By default Ponkotsu picks a point near the top of the head, straight above the anchor. |
@@ -215,7 +220,7 @@ range), and a missing or invalid one is `1`. Two are different:
 | `sensitivity` | How much pokes and CPU load fill its headache meter. |
 | `chattiness` | How often it talks and starts chats. |
 | `bounciness` | Bounce and squash when it lands and hops. |
-| `heights` | How much it likes being up high: how often it climbs onto windows by itself (with **Climb onto windows by themselves** on) and how long it stays up there. |
+| `heights` | How much it likes being up high: how often it climbs onto windows by itself (with **Climb onto windows** on) and how long it stays up there. |
 | `comforting` | How often, and from how far, it goes to keep a friend with a headache company (it goes first). |
 | `leading` | How often it starts follow-the-leader. |
 | `clumsiness` | Now and then it trips while walking or stumbles when it lands. Harmless. `0` to `3`, `0` by default (never). |
@@ -237,7 +242,7 @@ ignored with a warning.
 - Lines are trimmed and empty ones are ignored. Lines can use
   [placeholders](#placeholders).
 - Players can add lines of their own without touching `skin.json`, in
-  **Settings → Your lines** ([below](#customise-what-a-character-says)).
+  **Settings → Dialogue** ([below](#customise-what-a-character-says)).
   They're added to these.
 
 ### Chats
@@ -327,7 +332,7 @@ column says who `{other}` is; in categories without one, lines that use
 | `windowRide` | The window it sits on starts moving (you're dragging it). | |
 | `windowFall` | Its spot on a window vanished: the window closed, was minimized, maximized or covered, or there's no room above it any more. | |
 | `windowHop` | It hops down from a window by itself, after a few minutes up there. | |
-| `windowClimb` | It decides to climb onto a window by itself ("Climb onto windows by themselves" is on). | |
+| `windowClimb` | It decides to climb onto a window by itself ("Climb onto windows" is on). | |
 
 - **How often:** `chattiness` scales how often a character says things.
   Unprompted lines (musings, waking up, headache grumbles, late-night grumbles,
@@ -345,10 +350,11 @@ column says who `{other}` is; in categories without one, lines that use
 The easy way is the settings window:
 
 1. **Tray menu → Settings…** (or right-click a character → **Settings…**).
-2. Under **Your lines**, pick a character and a situation, such as
-   "Thinking to itself" or "When poked". The lines it already has for that
-   situation are listed under **Built in**.
-3. Type a line and choose **Add** (or press Enter). It's saved and used at
+2. Under **Dialogue**, pick a character and a situation, such as
+   "Thinking to itself" or "When poked". Select an existing line to see
+   how it looks, or type a new one. The bubble previews placeholders with
+   a character from the line-up or library.
+3. Choose **Add** (or press Enter). It's saved and used at
    once, by every character wearing that skin. **Delete** removes it again.
 
 - Your lines are added to the character's own lines and to Ponkotsu's default
@@ -372,7 +378,7 @@ The easy way is the settings window:
   choose **tray menu → Change everyone to → Reload skins**. If the file can't
   be read, Ponkotsu leaves it alone (your lines are left out until it's
   fixed) and the settings window says what's wrong.
-- **Reset settings to defaults** keeps your lines.
+- **Reset preferences** keeps your lines.
 
 ### With your own copy of a skin
 
@@ -391,7 +397,7 @@ comes with), make your own copy of the character:
    now uses your lines.
 
 The lines in your copy are added to Ponkotsu's default lines; the defaults
-themselves can't be removed. Lines from **Settings → Your lines** are added
+themselves can't be removed. Lines from **Settings → Dialogue** are added
 too (they belong to the skin id). To undo your changes, delete your copy and
 reload the skins. To keep the original as well, give your copy a different
 folder name: it becomes a new skin in the menus.

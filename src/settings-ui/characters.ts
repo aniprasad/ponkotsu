@@ -1,30 +1,39 @@
 import { DUCK_LIMITS, type DuckInfo } from "../engine/types";
-import type { SettingsChange, SettingsSkin, SettingsState } from "../ipc";
-import { byId } from "./dom";
+import type { CharacterChange, SettingsChange, SettingsSkin, SettingsState } from "../ipc";
+import { byId, icon } from "./dom";
+import { portrait, setUpPreviews } from "./portrait";
 
-const BLURBS: Record<string, string> = {
-  axolotl: "Calm and caring",
-  "baby-elephant": "First to comfort a friend",
-  capybara: "Sleepy and unflappable",
-  cat: "Loves a nap up high",
-  "corgi-pup": "Born to lead a parade",
-  fluff: "Bouncy little sleepyhead",
-  "gel-blob": "Gives very bouncy hugs",
-  "ice-pack": "Curious with a tender head",
-  mallard: "Quiet and easily rattled",
-  "night-owl": "Chatty after dark",
-  peacock: "A talkative show-off",
-  penguin: "Warm heart, cold feet",
-  pixel: "Quick feet, short naps",
-  "red-panda": "A curious, clumsy climber",
-  "rubber-duck": "All bounce and chatter",
-  "shy-hedgehog": "Soft-spoken and sensitive",
-  "tree-frog": "Leaps for high places",
-};
+/** The bundled characters in library order. A user's replacement has its own personality. */
+const PROFILES = new Map([
+  ["red-panda", "Lovably clumsy"],
+  ["axolotl", "Gentle soul"],
+  ["corgi-pup", "Parade leader"],
+  ["fluff", "Sleepyhead"],
+  ["cat", "A little aloof"],
+  ["penguin", "Always chilly"],
+  ["shy-hedgehog", "Quiet & shy"],
+  ["pixel", "Quick thinker"],
+  ["gel-blob", "Extra bouncy"],
+  ["rubber-duck", "Chatterbox"],
+  ["ice-pack", "Easily puzzled"],
+  ["tree-frog", "Loves heights"],
+  ["baby-elephant", "Big softie"],
+  ["peacock", "The show-off"],
+  ["night-owl", "Night thinker"],
+  ["capybara", "Unbothered"],
+  ["mallard", "Very serious"],
+]);
+const ORDER = [...PROFILES.keys()];
 
-/** A user's version of a bundled skin can have a completely different personality. */
-function blurb({ id, source, personality: p }: SettingsSkin): string {
-  if (source === "bundled" && BLURBS[id]) return BLURBS[id];
+function rank(skin: SettingsSkin): number {
+  if (!skin.builtIn) return ORDER.length + 1;
+  const index = skin.source === "bundled" ? ORDER.indexOf(skin.id) : -1;
+  return index < 0 ? ORDER.length : index;
+}
+
+function profile({ id, source, personality: p }: SettingsSkin): string {
+  const bundled = source === "bundled" && PROFILES.get(id);
+  if (bundled) return bundled;
   const traits = [
     p.nightOwl && "Night owl",
     p.clumsiness > 0 && "Clumsy",
@@ -37,158 +46,382 @@ function blurb({ id, source, personality: p }: SettingsSkin): string {
     p.bounciness > 1 && "Bouncy",
     p.sensitivity > 1 && "Sensitive",
     p.sensitivity < 1 && "Unflappable",
-    p.heights < 1 && "Prefers the ground",
+    p.heights < 1 && "Grounded",
     p.leading < 1 && "Happy to follow",
     p.comforting < 1 && "Independent",
     p.bounciness < 1 && "Soft landings",
   ];
-  return traits.filter(Boolean).slice(0, 2).join(" · ") || "A bit of everything";
+  return traits.find(Boolean) || "Easygoing";
 }
 
-/** Keep the initial if the idle image is missing or won't load. */
-export function portrait(skin?: SettingsSkin): HTMLElement {
-  const box = document.createElement("span");
-  box.className = "portrait";
-  box.setAttribute("aria-hidden", "true");
-  box.textContent = Array.from(skin?.name ?? "")[0] ?? "?";
-  if (!skin?.image) return box;
-
-  const image = new Image();
-  image.onload = () => {
-    const canvas = document.createElement("canvas");
-    canvas.width = canvas.height = 96;
-    const ctx = canvas.getContext("2d");
-    const { naturalWidth: w, naturalHeight: h } = image;
-    if (!ctx || !w || !h) return;
-
-    // Fit the whole pose, then draw the missing pupils in the same image coordinates.
-    const scale = canvas.width / Math.max(w, h);
-    ctx.translate((canvas.width - w * scale) / 2, (canvas.height - h * scale) / 2);
-    ctx.scale(scale, scale);
-    ctx.imageSmoothingEnabled = !skin.pixelArt;
-    if (skin.pixelArt) canvas.style.imageRendering = "pixelated";
-    ctx.drawImage(image, 0, 0);
-    if (skin.eyes) {
-      ctx.fillStyle = skin.eyes.color;
-      for (const [x, y] of skin.eyes.positions) {
-        ctx.beginPath();
-        ctx.arc(x, y, skin.eyes.radius, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-    box.replaceChildren(canvas);
-  };
-  image.src = skin.image;
-  return box;
+function element<K extends keyof HTMLElementTagNameMap>(tag: K, css = "", text = "") {
+  const node = document.createElement(tag);
+  if (css) node.className = css;
+  if (text) node.textContent = text;
+  return node;
 }
 
-function profile(container: HTMLElement, name: string, description: string, skin?: SettingsSkin): void {
-  container.className = "character";
-  const label = document.createElement("span");
-  label.className = "character-name";
-  label.textContent = label.title = name;
-  const hint = document.createElement("span");
-  hint.className = "hint";
-  hint.textContent = description;
-  container.append(portrait(skin), label, hint);
+function button(css: string, label: string, click: () => void, glyph?: string): HTMLButtonElement {
+  const node = element("button", css);
+  node.type = "button";
+  if (glyph) node.append(icon(glyph));
+  if (label) node.append(label);
+  node.addEventListener("click", click);
+  return node;
 }
 
-export function setUpCharacters(send: (change: SettingsChange) => void) {
+export function setUpCharacters(
+  send: (change: SettingsChange) => void,
+  editDialogue: (skinId: string) => void,
+  notify: (message: string) => void,
+) {
+  const page = byId("characters");
+  const main = byId("main");
   const lineup = byId("lineup");
   const count = byId("character-count");
-  const add = byId<HTMLButtonElement>("add-character");
+  const surprise = byId<HTMLButtonElement>("surprise-me");
   const failure = byId("character-error");
   const picker = byId<HTMLDialogElement>("character-picker");
-  const title = byId("picker-title");
-  const choices = byId("skin-choices");
+  const search = byId<HTMLInputElement>("skin-search");
+  const mode = byId("pick-mode");
+  const filters = byId("skin-filters");
+  const gallery = byId("skin-choices");
+  const hint = element("span", "hint");
   let skins: readonly SettingsSkin[] = [];
-  let lineupShown = "";
+  let ducks: readonly DuckInfo[] = [];
+  let seats: HTMLButtonElement[] = [];
+  let cards: ReturnType<typeof card>[] = [];
+  let shown = "";
+  let paused = false;
+  let filter = "all";
+  let picking: DuckInfo | "add" | null = null;
+  let pending: CharacterChange | null = null;
+  const previews = setUpPreviews(page, () => !paused && !page.hidden && !picker.open);
+  const full = () => ducks.length >= DUCK_LIMITS.max;
+  const skinOf = (duck: DuckInfo) => skins.find((skin) => skin.id === duck.skinId);
 
-  add.addEventListener("click", () => openPicker());
-  byId("picker-cancel").addEventListener("click", () => picker.close());
-
-  function openPicker(duck?: DuckInfo, name?: string): void {
-    title.textContent = duck ? `Change ${name} to…` : "Add a character";
-    const options = duck ? skins : [null, ...skins];
-    const buttons = options.map((skin) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      const current = skin && duck?.skinId === skin.id;
-      if (skin) {
-        button.dataset.skinId = skin.id;
-        if (current) button.setAttribute("aria-current", "true");
-        const label = skin.source === "user" ? `${skin.name} (yours)` : skin.name;
-        profile(button, current ? `✓ ${label}` : label, blurb(skin), skin);
-      } else {
-        button.id = "surprise-me";
-        profile(button, "Surprise me", "Someone new if possible");
-      }
-      button.addEventListener("click", () => {
-        picker.close();
-        if (!duck) send({ type: "add-duck", skinId: skin?.id ?? null });
-        else if (skin && !current) send({ type: "change-duck", duckId: duck.id, skinId: skin.id });
-      });
-      return button;
-    });
-    choices.replaceChildren(...buttons);
-    picker.showModal();
-    choices.scrollTop = 0;
-  }
-
-  function rowFor(duck: DuckInfo, ducks: readonly DuckInfo[]): HTMLLIElement {
+  function nameOf(duck: DuckInfo): string {
     const matches = ducks.filter((other) => other.name === duck.name);
-    const name = matches.length > 1 ? `${duck.name} ${matches.indexOf(duck) + 1}` : duck.name;
-    const skin = skins.find((s) => s.id === duck.skinId);
-    const row = document.createElement("li");
-    row.dataset.duckId = String(duck.id);
-    profile(row, name, skin ? blurb(skin) : "Skin unavailable", skin);
-
-    const change = document.createElement("button");
-    change.type = "button";
-    change.textContent = "Change…";
-    change.setAttribute("aria-label", `Change ${name}`);
-    change.setAttribute("aria-haspopup", "dialog");
-    change.disabled = skins.length === 0;
-    change.addEventListener("click", () => openPicker(duck, name));
-
-    const remove = document.createElement("button");
-    remove.type = "button";
-    remove.className = "remove-character";
-    remove.textContent = "Remove";
-    remove.setAttribute("aria-label", `Remove ${name}`);
-    remove.disabled = ducks.length <= DUCK_LIMITS.min;
-    remove.addEventListener("click", () => send({ type: "remove-duck", duckId: duck.id }));
-    row.append(change, remove);
-    return row;
+    return matches.length > 1 ? `${duck.name} ${matches.indexOf(duck) + 1}` : duck.name;
   }
 
-  function render({ ducks, characterError }: SettingsState, nextSkins: readonly SettingsSkin[]): void {
-    failure.hidden = characterError === null;
-    failure.textContent = characterError ?? "";
+  function request(change: CharacterChange): void {
+    picker.close();
+    previews.stop();
+    pending = change;
+    send(change);
+  }
 
-    // Leave focus, portraits and an open picker alone during unrelated settings changes.
-    const key = JSON.stringify(ducks);
-    if (key === lineupShown && skins === nextSkins) return;
-    lineupShown = key;
-    skins = nextSkins;
-    if (picker.open) picker.close();
-    const active = document.activeElement;
-    const previous = active?.closest<HTMLElement>("#lineup li");
-    const index = previous ? [...lineup.children].indexOf(previous) : ducks.length - 1;
-    count.textContent = `${ducks.length} of ${DUCK_LIMITS.max}`;
-    add.disabled = ducks.length >= DUCK_LIMITS.max || skins.length === 0;
-    const rows = ducks.map((duck) => rowFor(duck, ducks));
-    lineup.replaceChildren(...rows);
+  function seat(duck: DuckInfo): HTMLButtonElement {
+    const name = nameOf(duck);
+    const node = button("seat", "", () => manage(duck));
+    node.dataset.duckId = String(duck.id);
+    node.title = `Change or remove ${name}`;
+    node.setAttribute("aria-label", `Manage ${name}`);
+    node.setAttribute("aria-haspopup", "dialog");
+    const label = element("span", "name");
+    label.append(element("span", "", name), icon("chevron"));
+    node.append(element("span", "stand"), label);
+    return node;
+  }
 
-    if (previous || (active === add && add.disabled)) {
-      const same = rows.find((row) => row.dataset.duckId === previous?.dataset.duckId);
-      const next = same ?? rows[Math.min(index, rows.length - 1)];
-      const remove = active?.matches(".remove-character")
-        ? next?.querySelector<HTMLButtonElement>(".remove-character:not(:disabled)")
-        : null;
-      (remove ?? next?.querySelector<HTMLButtonElement>("button:not(:disabled)"))?.focus();
+  function invitation(): HTMLButtonElement {
+    const node = button("seat empty", "", () => browse("add"));
+    node.disabled = !skins.length;
+    const stand = element("span", "stand");
+    const invite = element("span", "invite");
+    invite.append(icon("plus"));
+    stand.append(invite);
+    const label = element("span", "name");
+    label.append(element("span", "", "Add friend"));
+    node.append(stand, label);
+    return node;
+  }
+
+  function drawScene(newLineup: boolean): void {
+    ducks.forEach((duck, i) => {
+      const skin = skinOf(duck);
+      const canNap = i > 0 && skin?.personality.nightOwl && skin.states.sleep;
+      const stand = seats[i].firstElementChild!;
+      if (!newLineup) seats[i].classList.remove("is-new");
+      if (newLineup || canNap) {
+        stand.replaceChildren(previews.attach(seats[i], skin, !paused && canNap ? "sleep" : "idle"));
+      }
+      if (i === 0) {
+        const fits = (line: string) => line.length <= 18 && !line.includes("{");
+        const greeting = skin?.lines.greet?.find(fits) ?? skin?.lines.muse?.find(fits) ?? "...hi there.";
+        if (newLineup) stand.prepend(element("span", "bubble"));
+        stand.firstElementChild!.textContent = paused ? "taking five..." : greeting;
+      } else if (!paused && canNap) {
+        const doze = element("span", "doze", "z");
+        doze.append(element("b", "", "z"));
+        stand.prepend(doze);
+      }
+    });
+  }
+
+  function popup(title: string, sub: string, actions: HTMLButtonElement[], duck?: DuckInfo): void {
+    previews.stop();
+    const close = button("ic x", "", () => picker.close(), "close");
+    close.setAttribute("aria-label", "Close");
+    const header = element("div");
+    const heading = element("h2", "", title);
+    heading.id = "modal-title";
+    if (duck) {
+      header.style.textAlign = "center";
+      heading.style.margin = "0";
+      header.append(portrait(skinOf(duck)));
+    }
+    header.append(heading, element("p", "sub", sub));
+    const choices = element("div", "choices");
+    choices.append(...actions);
+    picker.replaceChildren(close, header, choices);
+    if (duck && ducks.length <= DUCK_LIMITS.min) {
+      picker.append(element("p", "sub", "At least one character stays on your taskbar."));
+    }
+    picker.showModal();
+  }
+
+  function manage(duck: DuckInfo): void {
+    const skin = skinOf(duck);
+    const change = button("btn primary", "Change character", () => browse(duck), "swap");
+    change.disabled = !skins.length;
+    const edit = button("btn", "Edit dialogue", () => {
+      picker.close();
+      editDialogue(duck.skinId);
+    }, "chat");
+    edit.disabled = !skin;
+    const add = button("btn", "Add another", () => request({ type: "add-duck", skinId: duck.skinId }), "plus");
+    add.disabled = !skin || full();
+    const remove = button("btn danger", "Send home", () => {
+      request({ type: "remove-duck", duckId: duck.id });
+    }, "close");
+    remove.disabled = ducks.length <= DUCK_LIMITS.min;
+    popup(nameOf(duck), skin ? profile(skin) : "Skin unavailable", [change, edit, add, remove], duck);
+  }
+
+  function choose(skin: SettingsSkin): void {
+    const current = ducks.find((duck) => duck.skinId === skin.id);
+    if (!picking && current) return manage(current);
+    if (picking && picking !== "add") {
+      if (picking.skinId === skin.id) return cancelPick();
+      return request({ type: "change-duck", duckId: picking.id, skinId: skin.id });
+    }
+    if (!full()) return request({ type: "add-duck", skinId: skin.id });
+    const choices = ducks.map((duck) => {
+      const swap = button("choice", "", () => request({ type: "change-duck", duckId: duck.id, skinId: skin.id }));
+      swap.dataset.duckId = String(duck.id);
+      swap.setAttribute("aria-label", `Replace ${nameOf(duck)} with ${skin.name}`);
+      swap.append(portrait(skinOf(duck)), nameOf(duck), element("span", "spacer"), icon("swap"));
+      return swap;
+    });
+    popup(`Make room for ${skin.name}`, "All five spots are taken. Who should go home?", choices);
+  }
+
+  function card(skin: SettingsSkin) {
+    const tile = button("card tile", "", () => choose(skin));
+    tile.dataset.skinId = skin.id;
+    const badge = element("span", "badge");
+    const description = profile(skin);
+    tile.append(
+      badge,
+      previews.attach(tile, skin),
+      element("strong", "", skin.name),
+      element("small", "", description),
+    );
+    return { tile, badge, skin, description };
+  }
+
+  function buildLibrary(): void {
+    const builtIn = skins.filter((skin) => skin.builtIn).length;
+    function pill(key: string, label: string, total: number) {
+      const node = button("pill", label, () => {
+        filter = key;
+        applyFilter();
+      });
+      node.dataset.filter = key;
+      node.append(element("span", "", String(total)));
+      return node;
+    }
+    filters.replaceChildren(
+      pill("all", "All", skins.length),
+      pill("bundled", "Built-in", builtIn),
+      pill("mine", "Yours", skins.length - builtIn),
+      element("span", "spacer"),
+      hint,
+    );
+    cards = [...skins].sort((a, b) => rank(a) - rank(b)).map(card);
+    applyFilter();
+  }
+
+  function applyFilter(): void {
+    previews.stop();
+    for (const pill of filters.querySelectorAll("button")) {
+      pill.setAttribute("aria-pressed", String(filter === pill.dataset.filter));
+    }
+    const query = search.value.trim().toLowerCase();
+    const matches = cards.filter(({ skin, description }) =>
+      (filter === "all" || skin.builtIn === (filter === "bundled")) &&
+      `${skin.name} ${description}`.toLowerCase().includes(query),
+    );
+    gallery.replaceChildren(...matches.map(({ tile }) => tile));
+    if (matches.length) return;
+    const empty = element("div", "none");
+    empty.append(icon("searchIcon"), skins.length ? "No matching characters." : "No characters available.");
+    if (skins.length) empty.append(button("btn", "Clear search", clearSearch));
+    gallery.append(empty);
+  }
+
+  function clearSearch(): void {
+    filter = "all";
+    search.value = "";
+    applyFilter();
+    search.focus({ preventScroll: true });
+  }
+
+  function updateHint(): void {
+    if (full()) hint.textContent = "Line-up full · choose one to swap";
+    else hint.textContent = paused ? "Previews paused" : previews.reduced.matches ? "" : "Hover to preview";
+  }
+
+  function updateActions(): void {
+    mode.replaceChildren();
+    if (picking) {
+      const banner = element("div", "pick-mode");
+      const text = picking === "add"
+        ? "Choose a friend to join your taskbar"
+        : `Choose a replacement for ${nameOf(picking)}`;
+      banner.append(element("span", "", text), button("quiet", "Cancel", cancelPick));
+      mode.append(banner);
+      search.setAttribute("aria-describedby", mode.id);
+    } else search.removeAttribute("aria-describedby");
+    const swap = full() || (picking && picking !== "add");
+    for (const { tile, skin, description, badge } of cards) {
+      const active = !picking && ducks.find((duck) => duck.skinId === skin.id);
+      const action = active ? "On your taskbar · manage" : swap ? "Swap in" : "Add";
+      tile.title = `${action} ${active ? nameOf(active) : skin.name}`;
+      tile.setAttribute("aria-label", `${tile.title} · ${description}`);
+      if (active || (full() && !picking)) tile.setAttribute("aria-haspopup", "dialog");
+      else tile.removeAttribute("aria-haspopup");
+      const glyph = active ? "check" : swap ? "swap" : "plus";
+      if (!badge.firstElementChild?.classList.contains(glyph)) {
+        badge.classList.toggle("checked", !!active);
+        badge.replaceChildren(icon(glyph));
+      }
     }
   }
+
+  function browse(target: DuckInfo | "add"): void {
+    picker.close();
+    picking = target;
+    updateActions();
+    clearSearch();
+    if (main.clientHeight < 530) {
+      const behavior = previews.reduced.matches ? "auto" : "smooth";
+      search.closest(".library")?.scrollIntoView({ block: "start", behavior });
+    } else main.scrollTop = 0;
+  }
+
+  function cancelPick(): void {
+    if (!picking) return;
+    const target = picking === "add" ? seats[ducks.length] : seats[ducks.indexOf(picking)];
+    picking = null;
+    updateActions();
+    if (!page.hidden) target?.focus();
+  }
+
+  // Don't announce an action until the overlay confirms it, and never on score or option updates.
+  function result(next: readonly DuckInfo[]) {
+    const action = pending;
+    if (!action) return;
+    if (action.type === "add-duck") {
+      const index = next.findIndex((duck) =>
+        (action.skinId === null || duck.skinId === action.skinId) && !ducks.some((old) => old.id === duck.id),
+      );
+      if (index >= 0) return { index, message: `${next[index].name} joined your taskbar` };
+    } else {
+      const index = ducks.findIndex((duck) => duck.id === action.duckId);
+      if (index < 0) return;
+      const before = nameOf(ducks[index]);
+      const after = next.find((duck) => duck.id === action.duckId);
+      if (!after && action.type === "remove-duck") {
+        return { index: Math.min(index, next.length - 1), message: `${before} went home` };
+      }
+      if (after && action.type === "change-duck" && after.skinId === action.skinId) {
+        return { index: next.indexOf(after), message: `${after.name} took ${before}’s spot` };
+      }
+    }
+  }
+
+  function render(state: SettingsState, nextSkins: readonly SettingsSkin[]): void {
+    const { characterError, ducks: next } = state;
+    if (failure.textContent !== (characterError ?? "")) {
+      failure.hidden = !characterError;
+      failure.textContent = characterError ?? "";
+      if (characterError && pending && !page.hidden) failure.scrollIntoView({ block: "nearest" });
+    }
+    if (characterError) pending = null;
+    const key = JSON.stringify(next);
+    const changed = shown !== key || skins !== nextSkins;
+    if (!changed && paused === state.paused) return;
+    paused = state.paused;
+    if (changed && picker.open) picker.close();
+    previews.stop();
+    if (changed) {
+      const active = document.activeElement;
+      const previous = seats.findIndex((node) => node === active);
+      const outcome = result(next);
+      picking = null;
+      shown = key;
+      ducks = next;
+      if (skins !== nextSkins) {
+        skins = nextSkins;
+        buildLibrary();
+      }
+      count.textContent = `${ducks.length} of ${DUCK_LIMITS.max}`;
+      surprise.disabled = full() || !skins.length;
+      surprise.title = full()
+        ? "All five places are taken"
+        : skins.length ? "Someone new if possible" : "No skins available";
+      seats = ducks.map(seat);
+      if (!full()) seats.push(invitation());
+      lineup.replaceChildren(...seats);
+      updateActions();
+      if (outcome && !page.hidden) {
+        if (!paused && pending?.type !== "remove-duck") seats[outcome.index].classList.add("is-new");
+        main.scrollTop = 0;
+        seats[outcome.index]?.focus({ preventScroll: true });
+        notify(outcome.message);
+      } else if (previous >= 0 || (active === surprise && surprise.disabled)) {
+        const same = seats.find((node) => node.dataset.duckId === active?.getAttribute("data-duck-id"));
+        const index = previous < 0 ? ducks.length - 1 : Math.min(previous, ducks.length - 1);
+        (same ?? seats[index])?.focus();
+      }
+      pending = null;
+    }
+    drawScene(changed);
+    updateHint();
+  }
+
+  surprise.addEventListener("click", () => request({ type: "add-duck", skinId: null }));
+  search.addEventListener("input", applyFilter);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && picking && !picker.open && !page.hidden && !event.isComposing) {
+      event.preventDefault();
+      cancelPick();
+    }
+  });
+  picker.addEventListener("click", (event) => {
+    if (event.target !== picker) return;
+    const { left, right, top, bottom } = picker.getBoundingClientRect();
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) picker.close();
+  });
+  previews.reduced.addEventListener("change", updateHint);
+  new MutationObserver(() => {
+    if (!page.hidden) return;
+    previews.stop();
+    cancelPick();
+  }).observe(page, { attributes: true, attributeFilter: ["hidden"] });
 
   return { render };
 }

@@ -36,13 +36,13 @@ Ponkotsu is a free, open-source desktop pet for **Windows 10 and 11**. Its 17 ch
 - 👑 **Crown Tag.** Poke the character wearing the golden crown before it jumps to someone else. How long a streak can you keep?
 - ⚽ **Penalty Shootout.** Five shots, one keeper. Watch which way it looks and land your pet on the other side of the goal.
 - 🖥️ **All your screens.** Every screen gets its own floor along the bottom, on top of its taskbar if it has one. New characters drop in on your main screen unless a friend invites them over. Drag or throw one to another screen and it lives there. Now and then they walk across to the next screen if its floor is at the same height, or hop down if it's lower. A higher one makes them turn back. Unplug a screen and its characters come back to the main one.
-- 🪟 **Sits on your windows.** Drop or throw a character onto the top of a window and it sits, naps, muses or strolls along up there. Most app windows work, as long as they aren't maximised or full-screen and have some room above them. Drag the window and the character rides along. It falls off if the window is closed, minimised, maximised or covered, and after a few minutes it hops down by itself. It keeps clear of the minimise, maximise and close buttons. Turn on **Climb onto windows by themselves** in [Settings](#settings) and now and then one hops up by itself, never onto the window you're using.
+- 🪟 **Sits on your windows.** Drop or throw a character onto the top of a window and it sits, naps, muses or strolls along up there. Most app windows work, as long as they aren't maximised or full-screen and have some room above them. Drag the window and the character rides along. It falls off if the window is closed, minimised, maximised or covered, and after a few minutes it hops down by itself. It keeps clear of the minimise, maximise and close buttons. Turn on **Climb onto windows** in [Settings](#settings) and now and then one hops up by itself, never onto the window you're using.
 - 👀 **Keeps an eye on you.** Eyes follow your cursor when you get close.
 - 💤 **Notices when you're away.** After about 5 minutes without keyboard or mouse input, the characters doze off one by one. When you're back, they wake up one by one, and one or two say hello (at most once every 10 minutes). After a long stretch at the computer without a break, one of them gently suggests taking one, at most once every 90 minutes (or every 30, 45 or 60 minutes, if you choose). Noticing when you're away and break reminders each have their own switch in [Settings](#settings).
 - 🔒 **Private.** To notice when you're away, Ponkotsu only asks the OS for the number of seconds since your last keyboard or mouse input. To let characters sit on your windows, it only looks at where they are: their position and size, plus a few facts such as whether one is maximised or the one you're using. It never sees which keys you press or what you type, never hooks the keyboard, never reads window titles or what's in your windows, and nothing leaves your computer.
 - 🎨 **17 characters, or your own.** Pick from [17 bundled characters](#bundled-skins), from the original Ice Pack duck to a penguin, a peacock and an axolotl, or make your own: every behaviour works even with a single idle image, and a skin can bring its own lines and personality.
 - 🧊 **Tray and right-click menus.** Add, remove, change and pause characters from the tray, or right-click one to change or remove just that one.
-- ⚙️ **Settings window.** Choose **Settings…** in the tray or a character's right-click menu. Make the characters bigger or smaller, quieter or chattier, and nap more or less. Turn busy-computer headaches, noticing when you're away, break reminders and climbing onto windows on or off. Save some CPU with low power mode, or have Ponkotsu start when you sign in. Under **Your lines**, give any character [new things to say](#your-own-lines). Everything applies right away and is remembered.
+- ⚙️ **Settings window.** See your line-up against a sunset or moonlit skyline, search the character library, start a game, preview [new lines](#your-own-lines) in a speech bubble or change how your pets behave. **Pause** and **Resume** are always at the top.
 
 **What's next:** see the [roadmap](docs/ROADMAP.md).
 
@@ -104,24 +104,25 @@ You get five attempts. The keeper borrows a pet’s look, not its place in your 
 
 ### Settings
 
-Choose **Settings…** in the tray menu or a character's right-click menu. Under **Characters**, choose **Add…** or **Change…** to see the portraits and a little about each character. **Surprise me** prefers someone who isn't out yet. **Remove** sends one home. Every change applies right away and is remembered. Closing the window doesn't quit Ponkotsu.
+Choose **Settings…** in the tray menu or a character's right-click menu. Changes apply straight away. Closing Settings leaves your pets and any game running. The moon or sun in the header switches the window between light and dark.
+
+- **Characters:** hover over a portrait to see a walk, or choose it to add a friend. Select a pet on the skyline to change it, add another of the same kind, edit its dialogue or send it home. If all five spots are taken, choose who to swap. **Skins folder** and **Reload skins** are at the bottom.
+- **Games:** start, switch or stop games and see your scores and personal bests. After the fifth penalty, choose **Play again** for another round.
+- **Dialogue:** pick a character and a situation. Select a line to preview it, or type [one of your own](#your-own-lines).
+- **Preferences:** adjust the options below. **Reset preferences…** asks first, follows the system theme again and turns off startup at sign-in. It keeps your line-up, custom lines and personal bests.
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| **Size** | 100% | 70% to 150%. Pixel snaps to whole sizes, so it stays crisp. |
+| **Character size** | 100% | 70% to 150%. Pixel snaps to whole sizes, so it stays crisp. |
 | **Chattiness** | Normal | **Quiet**, **Normal** or **Chatty** |
 | **Naps** | Normal | **Fewer**, **Normal** or **More** |
-| **Get headaches when my computer is busy** | On | When it's off, only pokes give them headaches. |
+| **Busy computer headaches** | On | Turn off to stop CPU load from giving them headaches. Pokes still can. |
 | **Notice when I'm away** | On | They nap while you're away and perk up when you're back. |
 | **Gentle break reminders** | On | After a long stretch at the computer, one of them suggests a break, as often as you choose. |
 | **Remind me every** | 90 min | **30 min**, **45 min**, **60 min** or **90 min** at the computer before each reminder. Stepping away for 5 minutes or more starts the count over. |
-| **Climb onto windows by themselves** | Off | Now and then one hops up onto a window. Never the one you're using. |
+| **Climb onto windows** | Off | Now and then one hops up onto a window. Never the one you're using. |
 | **Low power mode** | Off | Slightly less smooth, uses less CPU |
 | **Start Ponkotsu when I sign in** | Off | Starts Ponkotsu when you sign in to your computer |
-
-Under **Your lines**, you can give any character new things to say: see [Your own lines](#your-own-lines).
-
-At the bottom, **Reset settings to defaults…** asks first, then puts the settings in the table back to their defaults (so starting at sign-in turns off too). Your lines are kept.
 
 ### Good to know
 
@@ -159,7 +160,7 @@ Ponkotsu comes with 17 characters. Pick one in **Settings → Characters** or fr
 
 ### Your own lines
 
-To give a character new things to say, choose **Settings…**, then under **Your lines** pick a character and a situation (such as "When poked") and add your lines. Only that character says them, and in that situation about 3 lines in 10 will be yours. Nothing it already says is removed. The **On windows** situations (climbing onto a window, landing on one, sitting up there, riding along, falling off and hopping down) come up while characters are on your windows, and climbing only when **Climb onto windows by themselves** is on. Your lines are saved in `custom-lines.json` in Ponkotsu's data folder, next to the `skins` folder. See [Customise what a character says](docs/skins.md#customise-what-a-character-says) for more.
+In **Settings → Dialogue**, pick a character and a situation (such as "When poked"). The bubble shows your line as you type, including an example of how names fill in. Choose **Add** to save it. Only that character says it, and in that situation about 3 lines in 10 will be yours. Nothing it already says is removed. The **On windows** situations come up while characters are on your windows, and climbing only when **Climb onto windows** is on. Your lines are saved in `custom-lines.json` in Ponkotsu's data folder, next to the `skins` folder. See [Customise what a character says](docs/skins.md#customise-what-a-character-says) for more.
 
 For more than new lines (a new look, chats or a personality), make a [custom skin](#custom-skins) with its own `skin.json`.
 
@@ -167,9 +168,9 @@ For more than new lines (a new look, chats or a personality), make a [custom ski
 
 Want a different duck, or not a duck at all? A skin is a folder with a `skin.json` file and some images (SVG, PNG, WebP or GIF). Only the idle pose is required: Ponkotsu adds the walking bob, sweat drops and "?" and "Zzz" bubbles itself, so even a one-image skin can do everything.
 
-1. Choose **Open skins folder** from the tray menu.
+1. Choose **Skins folder** in **Settings → Characters**, or **Open skins folder** from the tray menu.
 2. Copy your skin's folder into it. Not sure where to start? Copy one of the bundled skins from [`skins/`](skins) and edit it.
-3. Choose **Change everyone to → Reload skins** in the tray menu. Then add your character with **Add**, or right-click a character and pick yours under **Change to**.
+3. Choose **Reload skins** in **Characters**. Look under **Yours**, or find the character by name. The tray's **Change everyone to → Reload skins** also works.
 
 Pixel-art skins can stay crisp with `pixelArt`, and `grab` sets where a picked-up character hangs from ([skin.json fields](docs/skins.md#skinjson)).
 

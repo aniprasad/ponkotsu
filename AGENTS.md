@@ -13,7 +13,7 @@ Ponkotsu is a free, open-source desktop pet for Windows 10 and 11: up to five of
 | `src/engine/` | The characters: behaviour, group life, physics and drawing. `types.ts` is its API, `tuning.ts` holds every tunable, `phrases.ts` every default line. |
 | `src/overlay/` | The `Overlay` interface (window, screens, desktop windows, cursor, idle time) and the click-through controller. |
 | `src/skins/` | Skin types, `skin.json` validation, loading, state fallbacks and the user's own lines. |
-| `src/settings-ui/`, `settings.html` | The settings window, a second Vite page. |
+| `src/settings-ui/`, `settings.html` | The settings window, a second Vite page: Characters, Games, Dialogue and Preferences. |
 | `src/main.ts`, `src/ipc.ts`, `src/settings.ts` | Wiring; typed wrappers for the app's Rust commands and events; the saved settings. |
 | `src-tauri/src/` | Rust: overlay window and screens, window tracking (Windows), tray, settings window, CPU and idle sampling, skin folders, the user's lines file, autostart. |
 | `src-tauri/tauri.conf.json` | Identifier, version, window flags, CSP, bundled resources. |

@@ -6,10 +6,11 @@
  */
 import { invoke } from "@tauri-apps/api/core";
 import { emitTo, listen, type UnlistenFn } from "@tauri-apps/api/event";
-import type { DuckInfo, EngineOptions, GameId } from "./engine/types";
+import type { DuckInfo, EngineOptions, GameId, GameState } from "./engine/types";
 import type { Rect } from "./geometry";
 import type { ScreenLayout, WindowSnapshot, WindowTracking } from "./overlay/types";
-import type { Character, LineCategory, Personality, SkinSource, Vec2 } from "./skins/types";
+import type { Settings, Theme } from "./settings";
+import type { LineCategory, Skin } from "./skins/types";
 
 /** A skin folder found by the backend (`list_skins`, see `skins.rs`). */
 export interface SkinFolder {
@@ -226,6 +227,8 @@ export const SETTINGS_EVENTS = {
   set: "settings:set",
   /** Overlay → settings window: a `SettingsState`, after every change. */
   state: "settings:state",
+  /** Only the scores change during a game; don't resend custom lines with each hit. */
+  game: "settings:game",
 } as const;
 
 export type CharacterChange =
@@ -235,6 +238,9 @@ export type CharacterChange =
 /** A change asked for by the settings window. */
 export type SettingsChange =
   | CharacterChange
+  | Extract<TrayAction, { type: "set-paused" | "reload-skins" }>
+  | { type: "set-game"; game: GameId | null }
+  | { type: "theme"; theme: Theme }
   /** Some options; the others keep their value. */
   | { type: "options"; options: Partial<EngineOptions> }
   /** Every option back to its default. The user's lines are kept. */
@@ -242,8 +248,17 @@ export type SettingsChange =
   /** Replaces the user's lines for one character and category (an empty list removes them). */
   | { type: "lines"; skinId: string; category: LineCategory; lines: string[] };
 
+export interface GameSummary {
+  game: GameState | null;
+  bests: Settings["bests"];
+}
+
 /** What the settings window shows. */
-export interface SettingsState {
+export interface SettingsState extends GameSummary {
+  paused: boolean;
+  theme: Theme;
+  /** Acknowledgement of a skin reload, including any skipped skins. */
+  reloadMessage?: string;
   /** The current line-up, including separate ids for duplicates. */
   ducks: DuckInfo[];
   characterError: string | null;
@@ -263,19 +278,10 @@ export interface SettingsState {
   skins?: SettingsSkin[];
 }
 
-/** A skin in the character picker and "Your lines". */
-export interface SettingsSkin {
-  id: string;
-  name: string;
-  source: SkinSource;
-  character: Character;
-  personality: Personality;
-  pixelArt: boolean;
-  eyes: { color: string; radius: number; positions: Vec2[] } | null;
-  /** The skin's own lines from `skin.json`, by category (shown read-only). */
-  lines: Partial<Record<LineCategory, string[]>>;
-  /** URL of its idle image, for a small picture. */
-  image: string | null;
+/** The character library and dialogue editor only need the preview poses, not the full skin. */
+export interface SettingsSkin
+  extends Pick<Skin, "id" | "name" | "source" | "character" | "personality" | "pixelArt" | "eyes" | "states" | "lines"> {
+  builtIn: boolean;
 }
 
 /** Typed wrappers for the settings events. */
@@ -287,9 +293,12 @@ export const settingsBus = {
   /** Settings window: receives the state. */
   onState: (handler: (state: SettingsState) => void): Promise<UnlistenFn> =>
     listen<SettingsState>(SETTINGS_EVENTS.state, (event) => handler(event.payload)),
+  onGame: (handler: (summary: GameSummary) => void): Promise<UnlistenFn> =>
+    listen<GameSummary>(SETTINGS_EVENTS.game, (event) => handler(event.payload)),
 
   /** Overlay: sends the state to the settings window (a no-op when it isn't open). */
   publish: (state: SettingsState): Promise<void> => emitTo(SETTINGS_WINDOW, SETTINGS_EVENTS.state, state),
+  publishGame: (summary: GameSummary): Promise<void> => emitTo(SETTINGS_WINDOW, SETTINGS_EVENTS.game, summary),
   /** Overlay: the settings window asks for the state. */
   onRequest: (handler: () => void): Promise<UnlistenFn> => listen(SETTINGS_EVENTS.get, () => handler()),
   /** Overlay: the settings window asks for a change. */

@@ -199,6 +199,8 @@ export interface SkinManifest {
   /** Display name (tray menu). Defaults to the folder name. */
   name?: string;
   author?: string;
+  /** Optional grouping in the character library. Does not change the skin's source. */
+  library?: "built-in";
   /** On-screen height of the image canvas in CSS px. Default 96. */
   height?: number;
   /** The point between the feet, in image px; placed on the floor. Default: bottom centre. */
@@ -322,7 +324,7 @@ export interface Skin {
   /** This character's own lines, added to the default lines; most categories are usually missing. */
   lines: Partial<Record<LineCategory, string[]>>;
   /**
-   * The user's own lines for this skin (Settings → Your lines), by category.
+   * The user's own lines for this skin (Settings → Dialogue), by category.
    * They're also in `lines`; listed here so the engine can pick them more
    * often. Empty when the user has none.
    */

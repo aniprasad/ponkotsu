@@ -2,8 +2,8 @@
  * Small persisted preferences, kept in the webview's localStorage.
  *
  * v3: `{ version: 3, ducks: ["ice-pack", "capybara", ...], options: { sizeScale: 1, ... } }`:
- * one skin id per character, in order, and the settings window's options
- * (`EngineOptions`). v2 (`{ version: 2, ducks }`) gets the default options.
+ * one skin id per character, the options (`EngineOptions`), theme and personal bests.
+ * v2 (`{ version: 2, ducks }`) gets the default options.
  * v1 stored `{ skinId, ducks: count }` and is migrated to `count` copies of
  * `skinId`. Fields this code doesn't know are kept as they are, in `options`
  * too. Only `main.ts` reads and writes them.
@@ -13,12 +13,15 @@ import { DEFAULT_ENGINE_OPTIONS, type EngineOptions, type GameId, type GameState
 /** The default character, also used in place of skins that no longer exist. */
 export const DEFAULT_SKIN_ID = "ice-pack";
 
+export type Theme = "system" | "light" | "dark";
+
 export interface Settings {
   version: 3;
   /** The skin id of each character that is out, in order. */
   ducks: string[];
   /** The settings window's options. Options from newer versions are kept too. */
   options: SavedOptions;
+  theme: Theme;
   /** Best cups in one throw, crown streak and goals in one shootout. Never save an active game. */
   bests: Record<GameId, number>;
   [field: string]: unknown;
@@ -60,6 +63,7 @@ export function loadSettings(limits: Limits): Settings {
     version: 3,
     ducks: fit(ids, limits),
     options: readOptions(options),
+    theme: rest.theme === "light" || rest.theme === "dark" ? rest.theme : "system",
     bests: {
       ...saved,
       toss: best(saved.toss, 6),

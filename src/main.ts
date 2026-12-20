@@ -17,9 +17,8 @@ import {
   DEFAULT_PERSONALITY,
   LINE_CATEGORIES,
   loadSkin,
-  previewImage,
+  previewArt,
   scanSkins,
-  SKIN_DEFAULTS,
   withCustomLines,
   type LinesByCategory,
   type Skin,
@@ -151,6 +150,9 @@ async function main(): Promise<void> {
       options: engineOptions(settings.options),
       onGameChange(game) {
         if (game) recordBest(settings, game);
+        settingsBus
+          .publishGame({ game, bests: settings.bests })
+          .catch((err) => console.error("[ponkotsu] could not update game scores", err));
       },
     });
     engine = started;
@@ -193,7 +195,7 @@ async function main(): Promise<void> {
     // On a running engine onChange saves and publishes the new line-up once.
     if (!error && running) return;
     if (error) console.warn(`[ponkotsu] ${error}`);
-    publishSettings(false, null, error);
+    publishSettings(false, { characterError: error });
     await updateTray();
   }
 
@@ -244,17 +246,25 @@ async function main(): Promise<void> {
   // ---------------------------------------------------------- settings
 
   /** Sends the settings window what it shows (a no-op when it isn't open). */
-  function publishSettings(withSkins: boolean, error: string | null = null, characterError: string | null = null): void {
+  function publishSettings(
+    withSkins: boolean,
+    feedback: { error?: string | null; characterError?: string | null; reloadMessage?: string } = {},
+  ): void {
     settingsBus
       .publish({
         ducks: engine?.ducks() ?? [],
-        characterError,
+        paused: engine?.isPaused() ?? false,
+        game: engine?.game() ?? null,
+        bests: settings.bests,
+        theme: settings.theme,
+        characterError: null,
         options: engine?.options() ?? engineOptions(settings.options),
         activitySupported,
         windowsSupported: overlay.windowsSupported(),
         customLines,
         customLinesError,
-        error,
+        error: null,
+        ...feedback,
         ...(withSkins ? { skins: settingsSkins() } : {}),
       })
       .catch((err) => console.error("[ponkotsu] could not update the settings window", err));
@@ -265,21 +275,15 @@ async function main(): Promise<void> {
       id: entry.id,
       name: entry.name,
       source: entry.source,
+      builtIn: entry.source === "bundled" || entry.manifest.library === "built-in",
       personality: { ...DEFAULT_PERSONALITY, ...entry.manifest.personality },
       pixelArt: entry.manifest.pixelArt ?? false,
-      eyes: entry.manifest.eyes?.positions.idle
-        ? {
-            color: entry.manifest.eyes.color ?? SKIN_DEFAULTS.eyeColor,
-            radius: entry.manifest.eyes.radius ?? SKIN_DEFAULTS.eyeRadius,
-            positions: entry.manifest.eyes.positions.idle,
-          }
-        : null,
+      ...previewArt(entry),
       character: {
         kind: entry.manifest.character?.kind ?? null,
         prop: entry.manifest.character?.prop ?? null,
       },
       lines: entry.manifest.lines ?? {},
-      image: previewImage(entry),
     }));
   }
 
@@ -290,14 +294,36 @@ async function main(): Promise<void> {
       case "remove-duck":
       case "change-duck":
         return changeCharacter(change);
+      case "reload-skins":
+      case "set-paused":
+        return handle(change);
+      case "set-game": {
+        const { game } = change;
+        if (game !== null && game !== "toss" && game !== "crownTag" && game !== "penalty") {
+          console.warn("[ponkotsu] unknown game", game);
+          return;
+        }
+        if (game === null || !engine?.isPaused()) engine?.setGame(game);
+        await updateTray();
+        break;
+      }
+      case "theme":
+        if (change.theme !== "light" && change.theme !== "dark" && change.theme !== "system") {
+          console.warn("[ponkotsu] unknown theme", change.theme);
+          return;
+        }
+        settings.theme = change.theme;
+        saveSettings(settings);
+        break;
       case "options":
         if (isObject(change.options)) setOptions(change.options);
         break;
       case "reset":
+        settings.theme = "system";
         setOptions({ ...DEFAULT_ENGINE_OPTIONS });
         break;
       case "lines":
-        publishSettings(false, await setUserLines(change.skinId, change.category, change.lines));
+        publishSettings(false, { error: await setUserLines(change.skinId, change.category, change.lines) });
         return;
       default:
         console.warn("[ponkotsu] unknown settings change", change);
@@ -399,15 +425,29 @@ async function main(): Promise<void> {
         break;
       }
       case "set-paused":
+        if (typeof action.paused !== "boolean") {
+          console.warn("[ponkotsu] invalid pause request", action);
+          return;
+        }
         engine?.setPaused(action.paused);
+        publishSettings(false);
         break;
       case "toggle-game":
         engine?.setGame(engine.game()?.id === action.game ? null : action.game);
         break;
       case "reload-skins": {
-        const updated = await reloadSkins();
-        // Names, lines or the skins themselves may have changed.
-        publishSettings(true);
+        let updated: boolean;
+        try {
+          updated = await reloadSkins();
+        } catch (err) {
+          const problem = `Couldn't reload skins: ${message(err)}`;
+          publishSettings(false, { characterError: problem, reloadMessage: problem });
+          throw err;
+        }
+        const skipped = catalog.broken.length + unusable.size;
+        const count = usableEntries().length;
+        const reloadMessage = `${count} ${count === 1 ? "skin" : "skins"} available${skipped ? ` · ${skipped} skipped` : ""}`;
+        publishSettings(true, { reloadMessage });
         // The engine's single `onChange` for the reload updates the tray.
         if (updated) return;
         break;

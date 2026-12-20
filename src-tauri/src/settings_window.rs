@@ -25,7 +25,7 @@ pub const WINDOW_LABEL: &str = "settings";
 
 const TITLE: &str = "Ponkotsu settings";
 const PAGE: &str = "settings.html";
-const SIZE: (f64, f64) = (460.0, 640.0);
+const SIZE: (f64, f64) = (834.0, 840.0);
 const MIN_SIZE: (f64, f64) = (360.0, 400.0);
 
 /// After destroying an unusable window, how long to wait for its label to be free.
@@ -34,8 +34,8 @@ const FORGET_POLL: Duration = Duration::from_millis(25);
 
 /// Painted until the page has loaded, so opening it doesn't flash. Keep in
 /// sync with `--bg` in `src/settings-ui/settings.css`.
-const LIGHT_BACKGROUND: Color = Color(0xf7, 0xf5, 0xf0, 0xff);
-const DARK_BACKGROUND: Color = Color(0x1e, 0x1e, 0x21, 0xff);
+const LIGHT_BACKGROUND: Color = Color(0xfb, 0xf9, 0xf5, 0xff);
+const DARK_BACKGROUND: Color = Color(0x24, 0x21, 0x2c, 0xff);
 
 /// Serialises opening, so two quick clicks can't create the window twice.
 static OPENING: Mutex<()> = Mutex::new(());
@@ -69,6 +69,7 @@ pub fn open(app: &AppHandle) -> tauri::Result<()> {
         .title(TITLE)
         .inner_size(SIZE.0, SIZE.1)
         .min_inner_size(MIN_SIZE.0, MIN_SIZE.1)
+        .prevent_overflow()
         .resizable(true)
         .center()
         .focused(true)

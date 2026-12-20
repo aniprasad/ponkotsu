@@ -18,13 +18,14 @@ const MATCHED_CHAT_WEIGHT = 3;
 const RECENT_CHAT_WEIGHT = 0.05;
 
 const PLACEHOLDER = /\{([A-Za-z]+)\}/g;
+type Speaker = Pick<Skin, "name" | "character">;
 
 /**
  * Fills in the placeholders for `speaker` talking to (or about) `other`.
  * Returns null if one has no value for them (or isn't a known placeholder),
  * so a raw `{token}` is never shown.
  */
-export function fill(text: string, speaker: Skin, other: Skin | null): string | null {
+export function fill(text: string, speaker: Speaker, other: Speaker | null): string | null {
   let ok = true;
   const filled = text.replace(PLACEHOLDER, (_, token: string) => {
     const value = placeholder(token, speaker, other);
@@ -34,7 +35,7 @@ export function fill(text: string, speaker: Skin, other: Skin | null): string | 
   return ok ? filled : null;
 }
 
-function placeholder(token: string, speaker: Skin, other: Skin | null): string | null {
+function placeholder(token: string, speaker: Speaker, other: Speaker | null): string | null {
   switch (token) {
     case "name":
       return speaker.name;

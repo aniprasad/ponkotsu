@@ -39,7 +39,7 @@ flowchart LR
   MAIN --> OVL & SKN & ENG
   ENG --> OVL & SKN
   SUI -- "settings:get / settings:set" --> MAIN
-  MAIN -- "settings:state" --> SUI
+  MAIN -- "settings:state / settings:game" --> SUI
 ```
 
 ## Where things live
@@ -334,7 +334,7 @@ movement, bubbles and the headache meter run alongside the activity.
     dozier by day.
 - **Voice:** `voice.ts` picks a line of the right category from the defaults
   plus the skin's own (weighted 2x) and fills in the placeholders. The user's
-  own lines (Settings, "Your lines": `Skin.userLines`, also part of
+  own lines (Settings, "Dialogue": `Skin.userLines`, also part of
   `Skin.lines`) get a fixed share: when a character has some for that
   category, one of them is said 30% of the time (`voice.userShare`), however
   many other lines the category has, never the same line twice in a row. A line with
@@ -540,7 +540,7 @@ movement, bubbles and the headache meter run alongside the activity.
   scale, anchor, eye style and the usable states (`idle` is always there),
   plus `pixelArt` (draw crisply) and `grab` (where it hangs when picked up,
   or `null` for the engine's estimate). `userLines` (the user's own lines for
-  this skin, from Settings → Your lines) are added to its `lines`, and also
+  this skin, from Settings → Dialogue) are added to its `lines`, and also
   kept in `Skin.userLines` so the engine can pick them more often.
 - `resolveState(skin, "walk")` gives the frames, fps and eye positions to
   draw, falling back to `idle` when the skin lacks the state.
@@ -612,14 +612,15 @@ the current game, score and pause state never carry over to a new launch.
 ### Settings window (`settings.html`, `src/settings-ui/`)
 
 A normal, decorated window (label `settings`, title "Ponkotsu settings",
-460×640, resizable down to 360×400) opened from the tray's **Settings…** or a
+834×840, fitted to the work area and resizable down to 360×400) opened from the tray's **Settings…** or a
 character's right-click menu (`open_settings`). If it's open already, it's
 focused; one that can't be brought back (gone, or its page closed by a
 `window.close()` in it, which on Windows destroys only the webview) is
 replaced by a fresh one. It's created when opened and destroyed when closed, so it costs
-nothing the rest of the time, and closing it never quits the app. It follows
-the system's light or dark theme; Rust paints the matching background before
-the page loads, so it doesn't flash.
+nothing the rest of the time, and closing it never quits the app. The header
+shows the current game and pause status on every tab. Rust paints the
+system background at startup; the saved `theme` (`system` by default,
+`light` or `dark`) also changes the skyline (`skyline.svg`).
 
 **One writer.** The window never saves anything itself. The overlay page
 (`main.ts`) is the only writer of the settings and of the user's lines; the
@@ -646,25 +647,32 @@ sequenceDiagram
 ```
 
 - `settings:state` carries the current line-up and any `characterError`,
+  the pause flag, theme, game, best scores, any skin reload result,
   the options in effect, whether the OS reports the
   idle time (`activitySupported`) and whether the desktop's windows can be
   seen (`windowsSupported`: Windows only), the user's lines, why
   `custom-lines.json` can't be used (if so) and the last error. The skins (id,
-  name, kind and prop, personality, their own lines and an idle image with
-  pupil and pixel art details) come only with the reply
+  name, library grouping, kind and prop, personality, their own lines and
+  `previewArt` image URLs with pupil and pixel art details) come only with the reply
   to `settings:get` and after a skin reload, because they're large.
-- **Characters** (`characters.ts`) draws portraits with the idle pupils
-  and shows a short description. **Your lines** uses the same portrait so
-  skins with engine-drawn pupils don't have blank eyes. Custom skins use
-  their personality traits for the description.
-  Changes and removals use the individual id, even with identical skins.
+- **Characters** (`characters.ts`) manages the line-up by individual id,
+  even for identical skins. The searchable library groups bundled skins
+  and local skins marked `library: "built-in"` without changing their source
+  or override rules. `portrait.ts` draws the poses with their own pupils.
+  Only the hovered or focused portrait previews walking. Pausing, hiding the
+  window or tab, or requesting reduced motion stops that preview.
+- **Games** (`games.ts`) starts, stops or replays games on the overlay.
+  The smaller `settings:game` event keeps scores up to date without sending
+  the catalogue or custom dialogue again on every hit.
+- **Dialogue** (`lines.ts`) uses the engine's `fill` for the live speech
+  preview. It tries a partner from the line-up first, then the library.
 - Changes run in the same queue as the menu actions. The window keeps a
   control's new value until its own change comes back (at most 1.5 s), so an
   older state can't undo it, and the size slider sends at most 10 changes a
   second while it's dragged.
-- **Reset settings to defaults** (after a confirmation) puts every option back
-  to `DEFAULT_ENGINE_OPTIONS` (so "Climb onto windows by themselves" goes back
-  off) and turns autostart off. The user's lines are kept.
+- **Reset preferences** (after a confirmation) restores `DEFAULT_ENGINE_OPTIONS`
+  and the system theme, and turns autostart off. The user's line-up, lines
+  and personal bests are kept.
 - **Start Ponkotsu when I sign in** is the one exception to the single
   writer: the window reads and sets it with the `autostart_enabled` and
   `set_autostart` commands (`autostart.rs`, on top of
@@ -672,12 +680,12 @@ sequenceDiagram
   [Platform notes](#platform-notes)). Turning it off leaves no trace.
 - **Gentle break reminders** come with a **Remind me every 30 / 45 / 60 /
   90 min** choice: the engine's `breakEvery` option, in minutes, 90 by default
-  (so Reset gives 90), saved in `options` like the others. It's disabled while
+  (so Reset gives 90), saved in `options` like the others. It's hidden while
   the reminders are off.
 - When the OS can't report the idle time, "Notice when I'm away", "Gentle
   break reminders" and its interval are disabled with "Not available on this
   system".
-- **Climb onto windows by themselves** (Behaviour; the engine's `climbWindows`
+- **Climb onto windows** (Preferences; the engine's `climbWindows`
   option, off by default, saved in `options` like the others): now and then a
   character hops up onto a window by itself, never the one the user is using.
   Where windows can't be seen (macOS, Linux) it's disabled with "Not
@@ -730,8 +738,9 @@ The settings window also calls `plugin:app|version`.
 | `user-idle` | `{ seconds: number \| null }`: the OS idle time, to the overlay about every 2 s (Windows and macOS; never sent elsewhere). |
 | `tray-action` | `{ type: "add-duck", skinId }` (`null` for "Surprise me"), `{ type: "remove-duck", duckId }`, `{ type: "set-all-skins", skinId }`, `{ type: "toggle-game", game }` (game id), `{ type: "set-paused", paused }` or `{ type: "reload-skins" }`. "Settings…", "Open skins folder" and "Quit" are handled in Rust. |
 | `settings:get` | Settings window → overlay page, no payload: please send `settings:state` with the skins. |
-| `settings:set` | Settings window → overlay page: `add-duck` or `remove-duck` as above, `{ type: "change-duck", duckId, skinId }`, `{ type: "options", options }`, `{ type: "reset" }` or `{ type: "lines", skinId, category, lines }`. |
-| `settings:state` | Overlay page → settings window, after every change: `{ ducks, characterError, options, activitySupported, windowsSupported, customLines, customLinesError, error, skins? }`. |
+| `settings:set` | Settings window → overlay page: `add-duck`, `remove-duck`, `reload-skins` or `set-paused` as above, `{ type: "change-duck", duckId, skinId }`, `{ type: "set-game", game }` (game id or `null`), `{ type: "theme", theme }`, `{ type: "options", options }`, `{ type: "reset" }` or `{ type: "lines", skinId, category, lines }`. |
+| `settings:state` | Overlay page → settings window: `{ ducks, characterError, paused, theme, game, bests, reloadMessage?, options, activitySupported, windowsSupported, customLines, customLinesError, error, skins? }`. |
+| `settings:game` | Overlay page → settings window: `{ game, bests }`, where `game` is the current `GameState` snapshot or `null`. |
 
 ## How click-through works
 

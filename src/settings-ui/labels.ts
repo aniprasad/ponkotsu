@@ -1,4 +1,4 @@
-/** Friendly names for the settings window's "Your lines". */
+/** Friendly names for situations in the Dialogue tab. */
 import type { LineCategory, LineToken } from "../skins/types";
 
 /** Every line category, by what the user would call it. Keep in sync with `LINE_CATEGORIES`. */

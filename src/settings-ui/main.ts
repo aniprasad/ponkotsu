@@ -9,7 +9,8 @@ import { getVersion } from "@tauri-apps/api/app";
 import type { EngineOptions } from "../engine/types";
 import { backend, settingsBus, type SettingsChange, type SettingsSkin, type SettingsState } from "../ipc";
 import { setUpCharacters } from "./characters";
-import { byId } from "./dom";
+import { byId, icon } from "./dom";
+import { setUpGames } from "./games";
 import { setUpLines } from "./lines";
 
 /** The choices' values; a saved value in between shows as the nearest one. */
@@ -36,6 +37,15 @@ async function main(): Promise<void> {
   const resetButton = byId<HTMLButtonElement>("reset");
   const confirm = byId("reset-confirm");
   const announcer = byId("announce");
+  const content = byId("content");
+  const pause = byId<HTMLButtonElement>("pause");
+  const theme = byId("theme");
+  const systemDark = matchMedia("(prefers-color-scheme: dark)");
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('#tabs [role="tab"]')];
+  let announcement: number | undefined;
+  for (const slot of document.querySelectorAll<HTMLElement>("[data-icon]")) {
+    if (slot.dataset.icon) slot.replaceWith(icon(slot.dataset.icon));
+  }
 
   let state: SettingsState | null = null;
   let skins: readonly SettingsSkin[] = [];
@@ -43,25 +53,97 @@ async function main(): Promise<void> {
   const pending = new Map<keyof EngineOptions, { value: unknown; at: number }>();
 
   const change = (next: SettingsChange): void => {
-    settingsBus.change(next).catch((err) => console.error("[settings] could not send a change", err));
+    settingsBus.change(next).catch((err) => {
+      console.error("[settings] could not send a change", err);
+      announce("Couldn’t reach Ponkotsu. Try reopening Settings.");
+    });
   };
-  const characters = setUpCharacters(change);
   const lines = setUpLines(change);
+  const characters = setUpCharacters(
+    change,
+    (id) => {
+      selectTab("dialogue");
+      lines.selectSkin(id);
+    },
+    announce,
+  );
+  const games = setUpGames(change);
+
+  function selectTab(panel: string): void {
+    for (const tab of tabs) {
+      const id = tab.getAttribute("aria-controls")!;
+      const selected = id === panel;
+      byId(id).hidden = !selected;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+    }
+    byId("main").scrollTop = 0;
+    byId("skin-tools").hidden = panel !== "characters";
+    confirm.hidden = true;
+    resetButton.setAttribute("aria-expanded", "false");
+    announcer.hidden = true;
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => selectTab(tab.getAttribute("aria-controls")!));
+    tab.addEventListener("keydown", (event) => {
+      const next: Record<string, number> = {
+        ArrowRight: (i + 1) % tabs.length,
+        ArrowLeft: (i + tabs.length - 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1,
+      };
+      const target = tabs[next[event.key]];
+      if (!target) return;
+      event.preventDefault();
+      target.focus();
+      target.click();
+    });
+  });
+
+  function showTheme(): void {
+    const choice = state?.theme ?? "system";
+    const dark = choice === "system" ? systemDark.matches : choice === "dark";
+    document.documentElement.classList.toggle("dark", dark);
+    theme.title = dark ? "Use light theme" : "Use dark theme";
+    theme.setAttribute("aria-label", theme.title);
+    theme.replaceChildren(icon(dark ? "sun" : "moon"));
+  }
+  showTheme();
+  systemDark.addEventListener("change", showTheme);
+  theme.addEventListener("click", () => {
+    change({ type: "theme", theme: document.documentElement.classList.contains("dark") ? "light" : "dark" });
+  });
+  pause.addEventListener("click", () => {
+    if (state) change({ type: "set-paused", paused: !state.paused });
+  });
+  byId("reload-skins").addEventListener("click", () => change({ type: "reload-skins" }));
 
   // ------------------------------------------------------------ state
 
   await settingsBus.onState((next) => {
+    if (!state && !next.skins) return;
     if (next.skins) skins = next.skins;
-    const first = state === null;
+    const previous = state;
     state = next;
-    if (first) {
+    if (!previous) {
       byId("connecting").hidden = true;
-      byId("content").hidden = false;
+      content.hidden = false;
+    }
+    if (previous?.theme !== next.theme) showTheme();
+    if (previous?.paused !== next.paused) {
+      content.classList.toggle("paused", next.paused);
+      pause.classList.toggle("primary", next.paused);
+      pause.replaceChildren(icon(next.paused ? "play" : "pauseIcon"), next.paused ? "Resume" : "Pause");
+      if (previous) announce(next.paused ? "Pets paused · clicks pass through" : "Pets are back");
     }
     characters.render(next, skins);
+    games.render(next, skins);
     renderOptions(next);
     lines.render(next, skins);
+    if (next.reloadMessage) announce(next.reloadMessage);
   });
+  await settingsBus.onGame(games.scores);
 
   // The overlay page answers at once, unless it's still starting.
   const ask = (): void => {
@@ -113,6 +195,7 @@ async function main(): Promise<void> {
   /** How often only matters while break reminders are on (and the OS reports the idle time). */
   function updateBreakEvery(): void {
     breakEvery.disabled = !state?.activitySupported || !breakReminders.checked;
+    breakEvery.hidden = breakEvery.disabled;
   }
 
   // --------------------------------------------------------- controls
@@ -187,7 +270,7 @@ async function main(): Promise<void> {
   // ----------------------------------------------------------- footer
 
   byId("open-skins").addEventListener("click", () => {
-    backend.openSkinsFolder().catch((err) => console.error("[settings] could not open the skins folder", err));
+    backend.openSkinsFolder().catch((err) => announce(`Couldn't open the skins folder: ${message(err)}`));
   });
 
   const openConfirm = (): void => {
@@ -207,10 +290,12 @@ async function main(): Promise<void> {
   });
   byId("reset-yes").addEventListener("click", async () => {
     closeConfirm();
+    window.clearTimeout(sizeTimer);
+    sizeTimer = undefined;
     pending.clear();
     change({ type: "reset" });
     if (autostart.checked) await setAutostart(false);
-    announce("Settings are back to their defaults. Your lines are kept.");
+    announce(autostart.checked ? "Check the startup setting below." : "Preferences reset. Your characters and lines are kept.");
   });
 
   getVersion()
@@ -223,15 +308,17 @@ async function main(): Promise<void> {
   // copy and paste. Dev builds keep it everywhere, for Inspect.
   window.addEventListener("contextmenu", (event) => {
     if (import.meta.env.DEV) return;
-    if (event.target instanceof HTMLElement && event.target.closest('input[type="text"]')) return;
+    if (event.target instanceof HTMLElement && event.target.closest('input[type="text"], input[type="search"]')) return;
     event.preventDefault();
   });
 
   function announce(text: string): void {
-    announcer.textContent = "";
-    window.setTimeout(() => {
-      announcer.textContent = text;
-    }, 50);
+    window.clearTimeout(announcement);
+    announcer.textContent = text;
+    announcer.hidden = false;
+    announcement = window.setTimeout(() => {
+      announcer.hidden = true;
+    }, 3200);
   }
 }
 
@@ -249,4 +336,7 @@ function message(err: unknown): string {
   return err instanceof Error ? err.message : String(err);
 }
 
-main().catch((err) => console.error("[settings] startup failed", err));
+main().catch((err) => {
+  console.error("[settings] startup failed", err);
+  byId("connecting").textContent = `Couldn’t open Settings: ${message(err)}`;
+});

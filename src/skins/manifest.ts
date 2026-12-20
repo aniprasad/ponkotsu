@@ -62,6 +62,7 @@ const TOP_LEVEL_FIELDS = [
   "$schema",
   "name",
   "author",
+  "library",
   "height",
   "anchor",
   "facing",
@@ -108,6 +109,8 @@ export function parseManifest(text: string): ManifestResult {
     if (typeof raw.author === "string") manifest.author = raw.author.trim();
     else errors.push(`"author" must be a string`);
   }
+  if (raw.library === "built-in") manifest.library = raw.library;
+  else if (raw.library !== undefined) warnings.push(`"library" ignored: expected "built-in"`);
   if (raw.height !== undefined) {
     if (isNumber(raw.height) && raw.height >= LIMITS.minHeight && raw.height <= LIMITS.maxHeight) {
       manifest.height = raw.height;

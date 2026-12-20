@@ -1,5 +1,5 @@
 /**
- * The user's own lines (Settings → Your lines). The backend keeps them in
+ * The user's own lines (Settings → Dialogue). The backend keeps them in
  * `custom-lines.json` as `{ "<skin id>": { "<category>": ["..."] } }`
  * (`CustomLines` in `ipc.ts`); `loadSkin` adds a skin's lines to its own
  * `lines`, so every character wearing that skin says them. Only `main.ts`

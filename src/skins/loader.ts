@@ -5,7 +5,7 @@
  * - `loadSkin(entry, userLines)` loads the images of one skin and applies the
  *   fallback rules: a state whose images fail to load is dropped (and then
  *   shows idle); only a broken idle image makes the whole skin unusable. The
- *   user's own lines for it (Settings → Your lines) are added to its `lines`.
+ *   user's own lines for it (Settings → Dialogue) are added to its `lines`.
  * - `resolveState(skin, state)` is what the engine calls to know what to draw.
  */
 import { convertFileSrc } from "@tauri-apps/api/core";
@@ -133,15 +133,7 @@ export async function loadSkin(entry: SkinEntry, userLines: LinesByCategory = {}
           );
         }
       });
-      const positions = manifest.eyes?.positions[name];
-      return [
-        name,
-        {
-          frames: files.map(urlOf),
-          fps: manifest.fps?.[name] ?? DEFAULTS.fps,
-          eyes: positions ? positions.map(([x, y]) => ({ x, y })) : null,
-        },
-      ];
+      return [name, skinState(entry, name, files)];
     }),
   );
 
@@ -164,13 +156,7 @@ export async function loadSkin(entry: SkinEntry, userLines: LinesByCategory = {}
     shadow: manifest.shadow ?? DEFAULTS.shadow,
     pixelArt: manifest.pixelArt ?? DEFAULTS.pixelArt,
     grab,
-    eyes: manifest.eyes
-      ? {
-          color: manifest.eyes.color ?? DEFAULTS.eyeColor,
-          radius: manifest.eyes.radius ?? DEFAULTS.eyeRadius,
-          range: manifest.eyes.range ?? DEFAULTS.eyeRange,
-        }
-      : null,
+    eyes: eyeStyle(entry),
     states,
     character: {
       kind: manifest.character?.kind ?? null,
@@ -184,9 +170,36 @@ export async function loadSkin(entry: SkinEntry, userLines: LinesByCategory = {}
   };
 }
 
-/** URL of a skin's first idle image, for a small picture of it (without loading it). */
-export function previewImage(entry: SkinEntry): string {
-  return fileUrl(entry.folder, toList(entry.manifest.states.idle)[0]);
+function eyeStyle({ manifest: { eyes } }: SkinEntry): Skin["eyes"] {
+  return eyes
+    ? {
+        color: eyes.color ?? DEFAULTS.eyeColor,
+        radius: eyes.radius ?? DEFAULTS.eyeRadius,
+        range: eyes.range ?? DEFAULTS.eyeRange,
+      }
+    : null;
+}
+
+function skinState(entry: SkinEntry, name: StateName, files: string[]): SkinState {
+  const positions = entry.manifest.eyes?.positions[name];
+  return {
+    frames: files.map((file) => fileUrl(entry.folder, file)),
+    fps: entry.manifest.fps?.[name] ?? DEFAULTS.fps,
+    eyes: positions ? positions.map(([x, y]) => ({ x, y })) : null,
+  };
+}
+
+/** Settings loads pictures on demand. Only the walking preview needs more than one frame. */
+export function previewArt(entry: SkinEntry): Pick<Skin, "states" | "eyes"> {
+  const poses = entry.manifest.states;
+  const states: Skin["states"] = { idle: skinState(entry, "idle", toList(poses.idle).slice(0, 1)) };
+  for (const name of ["walk", "sleep", "held", "talk"] as const) {
+    const frames = poses[name];
+    if (!frames) continue;
+    const files = toList(frames);
+    states[name] = skinState(entry, name, name === "walk" ? files : files.slice(0, 1));
+  }
+  return { states, eyes: eyeStyle(entry) };
 }
 
 /**

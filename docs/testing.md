@@ -193,7 +193,13 @@ the draft release, on Windows 10 and Windows 11:
   cancelled drag must not use a shot. Try with one pet and with five;
 - poking, dragging, throwing, dropping a character onto another screen and
   onto a window, then dragging that window around;
-- every switch in Settings, **Reset settings to defaults**, and **Your lines**;
+- in Settings, try the four tabs at the minimum width and in both themes.
+  Check **Reload skins** with a local pack and a regular custom skin, then
+  preview a line with a placeholder in **Dialogue** and add and delete it;
+- check that the tray and **Games** agree when starting, switching, pausing,
+  stopping and replaying games. Try every switch in **Preferences**, then
+  **Reset preferences**. A restart should preserve the line-up, personal
+  bests and saved dialogue but not restart a game;
 - "Start Ponkotsu when I sign in": on, then sign out and in; off again, also
   from Task Manager's Startup apps;
 - notifications and the taskbar still behave normally with the characters

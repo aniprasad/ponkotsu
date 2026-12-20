@@ -1,9 +1,11 @@
 /**
- * "Your lines": pick a character and a situation, see what it already says,
+ * Dialogue: pick a character and a situation, preview what it says,
  * and add or delete lines of your own. Every change goes to the overlay page
  * (`src/main.ts`), which saves it, gives the characters their new lines and
  * sends the state back, which is drawn here.
  */
+import { LINES } from "../engine/phrases";
+import { fill } from "../engine/voice";
 import type { SettingsChange, SettingsSkin, SettingsState } from "../ipc";
 import {
   CUSTOM_LINE_MAX_LENGTH,
@@ -11,10 +13,10 @@ import {
   newLineProblem,
   tokensFor,
 } from "../skins/customLines";
-import { LINE_CATEGORIES, TARGET_CATEGORIES, type LineCategory, type LineToken } from "../skins/types";
-import { portrait } from "./characters";
-import { byId } from "./dom";
+import { LINE_CATEGORIES, type LineCategory, type LineToken } from "../skins/types";
+import { byId, icon } from "./dom";
 import { CATEGORY_GROUPS, CATEGORY_LABELS, TOKEN_HELP } from "./labels";
+import { portrait } from "./portrait";
 
 /** The character picked first. */
 const PREFERRED_SKIN = "ice-pack";
@@ -22,22 +24,23 @@ const PREFERRED_SKIN = "ice-pack";
 export interface LinesSection {
   /** Draws a new state; `skins` is the latest list of characters. */
   render(state: SettingsState, skins: readonly SettingsSkin[]): void;
+  selectSkin(id: string): void;
 }
 
 export function setUpLines(send: (change: SettingsChange) => void): LinesSection {
   const skinSelect = byId<HTMLSelectElement>("lines-skin");
   const categorySelect = byId<HTMLSelectElement>("lines-category");
   const preview = byId("lines-preview");
+  const words = byId("words");
   const unavailable = byId("lines-unavailable");
   const failure = byId("lines-error");
   const yours = byId<HTMLUListElement>("yours");
-  const yoursEmpty = byId("yours-empty");
+  const lineCount = byId("line-count");
   const newLine = byId<HTMLInputElement>("new-line");
   const addButton = byId<HTMLButtonElement>("add-line");
   const tokens = byId("tokens");
   const count = byId("new-line-count");
   const problem = byId("new-line-problem");
-  const help = byId("new-line-help");
   const builtin = byId<HTMLUListElement>("builtin");
   const builtinTitle = byId("builtin-title");
   const builtinEmpty = byId("builtin-empty");
@@ -45,6 +48,7 @@ export function setUpLines(send: (change: SettingsChange) => void): LinesSection
   let state: SettingsState | null = null;
   let skins: readonly SettingsSkin[] = [];
   let previewed: SettingsSkin | undefined;
+  let sample: string | null = null;
   let skinsShown = "";
   /** After a delete, which line's Delete button gets the focus once the list is redrawn. */
   let focusAfterDelete: number | null = null;
@@ -53,15 +57,15 @@ export function setUpLines(send: (change: SettingsChange) => void): LinesSection
   fillCategories();
   updateCount();
 
-  skinSelect.addEventListener("change", () => {
+  function changed(): void {
+    sample = null;
     hideProblem();
     draw();
-  });
-  categorySelect.addEventListener("change", () => {
-    hideProblem();
-    draw();
-  });
+  }
+  skinSelect.addEventListener("change", changed);
+  categorySelect.addEventListener("change", changed);
   newLine.addEventListener("input", () => {
+    sample = null;
     hideProblem();
     updateCount();
   });
@@ -87,16 +91,16 @@ export function setUpLines(send: (change: SettingsChange) => void): LinesSection
       }
       categorySelect.append(optgroup);
     }
-    categorySelect.value = "muse";
+    categorySelect.value = "poke";
   }
 
   function fillSkins(): void {
-    const key = skins.map((skin) => `${skin.id}\u0000${skin.name}`).join("\u0001");
+    const key = skins.map((skin) => `${skin.id}\u0000${skin.name}\u0000${skin.builtIn}`).join("\u0001");
     if (key === skinsShown) return;
     skinsShown = key;
     const previous = skinSelect.value;
     skinSelect.replaceChildren(
-      ...skins.map((skin) => new Option(skin.source === "user" ? `${skin.name} (yours)` : skin.name, skin.id)),
+      ...skins.map((skin) => new Option(skin.builtIn ? skin.name : `${skin.name} (yours)`, skin.id)),
     );
     const ids = skins.map((skin) => skin.id);
     skinSelect.value = [previous, PREFERRED_SKIN, ids[0] ?? ""].find((id) => ids.includes(id)) ?? "";
@@ -115,6 +119,34 @@ export function setUpLines(send: (change: SettingsChange) => void): LinesSection
     return Array.isArray(lines) ? lines.filter((line) => typeof line === "string") : [];
   }
 
+  /** Use the engine's substitution rules. Prefer a real neighbour, then a suitable library example. */
+  function previewLine(): void {
+    const { skin, category } = picked();
+    if (!skin) {
+      words.textContent = "No character selected";
+      return;
+    }
+    const line = sample ??
+      (newLine.value.trim() || userLines(skin.id, category)[0] || skin.lines[category]?.[0] || LINES[category][0]);
+    const neighbours = state?.ducks.map((duck) => skins.find((s) => s.id === duck.skinId)) ?? [];
+    const partner = [...neighbours, ...skins].find((s) => s && s !== skin && fill(line, skin, s) !== null);
+    words.textContent = fill(line, skin, partner ?? skin) ?? "No example for this placeholder";
+  }
+
+  function previewButton(line: string): HTMLButtonElement {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "sample";
+    button.textContent = line;
+    button.title = "Preview this line";
+    button.addEventListener("click", () => {
+      sample = line;
+      previewLine();
+      words.scrollIntoView({ block: "nearest" });
+    });
+    return button;
+  }
+
   function add(): void {
     const { skin, category } = picked();
     if (!skin || !state || state.customLinesError !== null) return;
@@ -130,7 +162,7 @@ export function setUpLines(send: (change: SettingsChange) => void): LinesSection
       return;
     }
     newLine.value = "";
-    updateCount();
+    sample = text;
     commit(skin.id, category, [...mine, text]);
     newLine.focus();
   }
@@ -140,6 +172,7 @@ export function setUpLines(send: (change: SettingsChange) => void): LinesSection
     if (!skin) return;
     const mine = userLines(skin.id, category);
     focusAfterDelete = index;
+    sample = null;
     commit(
       skin.id,
       category,
@@ -173,6 +206,7 @@ export function setUpLines(send: (change: SettingsChange) => void): LinesSection
       return;
     }
     newLine.value = value;
+    sample = null;
     newLine.focus();
     newLine.setSelectionRange(start + text.length, start + text.length);
     hideProblem();
@@ -187,16 +221,15 @@ export function setUpLines(send: (change: SettingsChange) => void): LinesSection
     unavailable.textContent =
       locked === null
         ? ""
-        : `Your lines can't be changed right now: ${locked}. Fix or delete that file, then choose ` +
-          `Change everyone to > Reload skins in the tray menu.`;
+        : `Your lines can't be changed right now: ${locked}. Fix the file, then choose Characters → Reload skins.`;
     const error = state?.error ?? null;
     failure.hidden = error === null;
     failure.textContent = error ?? "";
 
     if (previewed !== skin) {
       previewed = skin;
-      preview.hidden = !skin?.image;
-      preview.replaceChildren(...(skin ? [portrait(skin)] : []));
+      preview.hidden = !skin;
+      preview.replaceChildren(...(skin ? [portrait(skin, "talk")] : []));
     }
 
     // Your lines, each with a Delete button.
@@ -205,30 +238,32 @@ export function setUpLines(send: (change: SettingsChange) => void): LinesSection
       yours,
       mine.map((line, index) => {
         const item = document.createElement("li");
-        const text = document.createElement("span");
-        text.className = "text";
-        text.textContent = line;
+        item.className = "lineitem";
         const button = document.createElement("button");
         button.type = "button";
-        button.textContent = "Delete";
+        button.className = "ic";
+        button.title = "Delete line";
+        button.append(icon("trash"));
         button.setAttribute("aria-label", `Delete "${line}"`);
         button.disabled = locked !== null;
         button.addEventListener("click", () => remove(index));
-        item.append(text, button);
+        item.append(previewButton(line), button);
         return item;
       }),
       focusAfterDelete,
     );
     focusAfterDelete = null;
-    yoursEmpty.hidden = mine.length > 0;
+    lineCount.textContent = `${mine.length} of ${CUSTOM_LINES_PER_CATEGORY}`;
 
     // What it already says.
     const own = skin?.lines[category] ?? [];
-    builtinTitle.textContent = own.length > 0 ? `Built in (${own.length})` : "Built in";
-    builtin.replaceChildren(
-      ...own.map((line) => {
+    builtinTitle.textContent = `Built-in lines (${own.length})`;
+    replaceKeepingFocus(
+      builtin,
+      own.map((line) => {
         const item = document.createElement("li");
-        item.textContent = line;
+        item.className = "lineitem";
+        item.append(previewButton(line), icon("chat"));
         return item;
       }),
     );
@@ -237,7 +272,6 @@ export function setUpLines(send: (change: SettingsChange) => void): LinesSection
     // Adding: placeholders that can work for this character and situation.
     const editable = skin !== undefined && locked === null;
     newLine.disabled = !editable;
-    addButton.disabled = !editable;
     const usable = tokensFor(category).filter(
       (token) => !((token === "prop" && skin?.character.prop === null) || (token === "kind" && skin?.character.kind === null)),
     );
@@ -246,6 +280,7 @@ export function setUpLines(send: (change: SettingsChange) => void): LinesSection
       usable.map((token) => {
         const button = document.createElement("button");
         button.type = "button";
+        button.className = "code";
         button.textContent = `{${token}}`;
         button.title = TOKEN_HELP[token];
         button.setAttribute("aria-label", `Insert {${token}}: ${TOKEN_HELP[token]}`);
@@ -254,10 +289,7 @@ export function setUpLines(send: (change: SettingsChange) => void): LinesSection
         return button;
       }),
     );
-    help.textContent = skin
-      ? `Placeholders are filled in when it speaks: {name} becomes "${skin.name}".` +
-        (TARGET_CATEGORIES.includes(category) ? " {other} is the character it's with." : "")
-      : "";
+    updateCount();
   }
 
   /**
@@ -266,7 +298,8 @@ export function setUpLines(send: (change: SettingsChange) => void): LinesSection
    * the text box when there are none left.
    */
   function replaceKeepingFocus(container: HTMLElement, children: HTMLElement[], focusIndex: number | null = null): void {
-    const buttons = (): HTMLButtonElement[] => [...container.querySelectorAll("button")];
+    const buttons = (): HTMLButtonElement[] =>
+      [...container.querySelectorAll<HTMLButtonElement>(focusIndex === null ? "button" : "button.ic")];
     const had = buttons().findIndex((button) => button === document.activeElement);
     container.replaceChildren(...children);
     const index = focusIndex ?? (had >= 0 ? had : null);
@@ -277,8 +310,10 @@ export function setUpLines(send: (change: SettingsChange) => void): LinesSection
 
   function updateCount(): void {
     const length = newLine.value.length;
-    count.textContent = `${length}/${CUSTOM_LINE_MAX_LENGTH}`;
+    count.textContent = `${length} / ${CUSTOM_LINE_MAX_LENGTH}`;
     count.classList.toggle("full", length >= CUSTOM_LINE_MAX_LENGTH);
+    addButton.disabled = newLine.disabled || !newLine.value.trim();
+    previewLine();
   }
 
   function showProblem(text: string): void {
@@ -292,7 +327,13 @@ export function setUpLines(send: (change: SettingsChange) => void): LinesSection
   }
 
   return {
+    selectSkin(id) {
+      skinSelect.value = id;
+      changed();
+      skinSelect.focus();
+    },
     render(next, nextSkins) {
+      if (skins !== nextSkins) sample = null;
       state = next;
       skins = nextSkins;
       fillSkins();

@@ -5,212 +5,313 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
     <title>Ponkotsu settings</title>
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="/design/icon/tray-64.png" />
     <script type="module" src="/src/settings-ui/main.ts"></script>
   </head>
   <body>
-    <main class="page">
-      <p id="connecting" class="connecting" role="status">Connecting to Ponkotsu…</p>
+    <svg aria-hidden="true" width="0" height="0" class="sprite">
+      <defs>
+        <symbol id="icon-paw" viewBox="0 0 24 24"><ellipse cx="4.3" cy="10.8" rx="2.2" ry="2.8" transform="rotate(-23 4 11)"/><ellipse cx="9" cy="6.2" rx="2.2" ry="3"/><ellipse cx="15.6" cy="6.2" rx="2.2" ry="3"/><ellipse cx="20" cy="11" rx="2.1" ry="2.7" transform="rotate(23 20 11)"/><path d="M12 11.6c-3.1 0-7.4 4.9-6.8 7.5.6 3.4 4.2 1 6.8 1s6.2 2.4 6.8-1c.6-2.6-3.7-7.5-6.8-7.5Z"/></symbol>
+        <symbol id="icon-games" viewBox="0 0 24 24"><path d="M7 5.3c2 .1 2.6.7 5 .7s3-.6 5-.7c2.5-.1 3.4 2.7 4.1 6.4.8 4.3.8 7.2-1.4 7.4-2.6.3-3.4-3.6-5.5-3.6H9.8c-2.1 0-2.9 3.9-5.5 3.6-2.2-.2-2.2-3.1-1.4-7.4C3.6 8 4.5 5.2 7 5.3Z"/><path d="M6 10.8h4m-2-2v4m7.3-1h.15m2.1-2.3h.15"/></symbol>
+        <symbol id="icon-chat" viewBox="0 0 24 24"><path d="M20.8 11.1c0 4.8-4 8.2-9 8.2a12 12 0 0 1-3.6-.5l-5.6 2.1L4 15.6a7.4 7.4 0 0 1-1.4-4.5c0-4.6 4-8.1 9.2-8.1s9 3.5 9 8.1Z"/><path d="M8 11.4h.15m3.6 0h.15m3.6 0h.15" stroke-width="2.5"/></symbol>
+        <symbol id="icon-prefs" viewBox="0 0 24 24"><path d="M3 5h4m5 0h9M3 12h10m5 0h3M3 19h2m5 0h11"/><circle cx="9.5" cy="5" r="2.3"/><circle cx="15.5" cy="12" r="2.3"/><circle cx="7.5" cy="19" r="2.3"/></symbol>
+        <symbol id="icon-pauseIcon" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4.4"/></symbol>
+        <symbol id="icon-play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8Z"/></symbol>
+        <symbol id="icon-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></symbol>
+        <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20.7 14.2a9 9 0 0 1-11-11A9 9 0 1 0 20.7 14.2Z"/><path d="M17 3.5v5m-2.5-2.5h5"/></symbol>
+        <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.3 1.3m11.4 11.4L19 19M5 19l1.3-1.3M17.7 6.3 19 5"/></symbol>
+        <symbol id="icon-dice" viewBox="0 0 24 24"><g transform="rotate(-13 12 12)"><rect x="3.5" y="3.5" width="17" height="17" rx="4.3"/><path d="M8 8h.1m7.9 0h.1M12 12h.1M8 16h.1m7.9 0h.1" stroke-width="2.6"/></g></symbol>
+        <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+        <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+        <symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+        <symbol id="icon-searchIcon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></symbol>
+        <symbol id="icon-folder" viewBox="0 0 24 24"><path d="M3 18.5V6a2 2 0 0 1 2-2h5l2.5 2.7h6A2 2 0 0 1 20.5 9v1M3 18.5l2.2-7.2A2 2 0 0 1 7 10h13.3a1.3 1.3 0 0 1 1.3 1.7l-2 7A2 2 0 0 1 18 20H4.5A1.5 1.5 0 0 1 3 18.5Z"/></symbol>
+        <symbol id="icon-reload" viewBox="0 0 24 24"><path d="M20.3 9A8.5 8.5 0 0 0 6 6L3 9m0-5v5h5m-4.3 6A8.5 8.5 0 0 0 18 18l3-3m0 5v-5h-5"/></symbol>
+        <symbol id="icon-reset" viewBox="0 0 24 24"><path d="M3.5 10a8.5 8.5 0 1 1 2 8M3.5 4v6H9"/></symbol>
+        <symbol id="icon-trophy" viewBox="0 0 24 24"><path d="M6 3h12v5c0 5-3 8-6 8s-6-3-6-8ZM6 5H2v2q0 5 5 5M18 5h4v2q0 5-5 5M12 16v4m-4 1h8"/></symbol>
+        <symbol id="icon-swap" viewBox="0 0 24 24"><path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/></symbol>
+        <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></symbol>
+        <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 3h6M5 6l1 14h12l1-14M10 10v6m4-6v6"/></symbol>
+      </defs>
+    </svg>
+    <p id="connecting" class="connecting" role="status">Connecting to Ponkotsu…</p>
+    <div id="content" class="app" hidden>
+      <header class="header">
+        <div class="brandbar">
+          <h1 class="logo"><img src="/design/icon/tray-64.png" alt="" />Ponkotsu</h1>
+          <span class="spacer"></span>
+          <div id="status" class="state" role="status"><span id="status-text"></span></div>
+          <button id="pause" class="btn">Pause</button>
+          <span class="divider"></span>
+          <button id="theme" class="ic" aria-label="Switch theme"></button>
+        </div>
+        <nav id="tabs" role="tablist" aria-label="Ponkotsu settings">
+          <button class="tab" role="tab" id="tab-characters" aria-controls="characters" aria-selected="true">
+            <span data-icon="paw"></span>Characters
+          </button>
+          <button class="tab" role="tab" id="tab-games" aria-controls="games" aria-selected="false" tabindex="-1">
+            <span data-icon="games"></span>Games
+          </button>
+          <button class="tab" role="tab" id="tab-dialogue" aria-controls="dialogue" aria-selected="false" tabindex="-1">
+            <span data-icon="chat"></span>Dialogue
+          </button>
+          <button class="tab" role="tab" id="tab-preferences" aria-controls="preferences" aria-selected="false" tabindex="-1">
+            <span data-icon="prefs"></span>Preferences
+          </button>
+        </nav>
+      </header>
 
-      <div id="content" class="content" hidden>
-        <section class="card" aria-labelledby="characters-title">
-          <div class="character-head">
-            <h2 id="characters-title">Characters</h2>
-            <span id="character-count" class="count" role="status"></span>
-            <button id="add-character" type="button" class="primary" aria-haspopup="dialog">Add…</button>
+      <main id="main">
+        <section id="characters" class="page" role="tabpanel" aria-labelledby="tab-characters">
+          <div class="hrow heading">
+            <h2>On your taskbar</h2>
+            <span id="character-count" class="counter" role="status"></span>
+            <span class="spacer"></span>
+            <button id="surprise-me" class="btn primary"><span data-icon="dice"></span>Surprise me</button>
           </div>
-          <ul id="lineup" aria-label="Current characters"></ul>
+          <div class="scene">
+            <div class="landscape" aria-hidden="true">
+              <div class="sun"></div>
+              <img class="art" src="/src/settings-ui/skyline.svg" alt="" />
+              <svg class="stars" viewBox="0 0 780 145" fill="#fff1ad" preserveAspectRatio="none"><path d="M184 5l2 6 6 2-6 2-2 6-2-6-6-2 6-2ZM447 19l2 6 6 2-6 2-2 6-2-6-6-2 6-2ZM684 24l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/><circle cx="291" cy="11" r="1.7"/><circle cx="88" cy="10" r="1.5"/><circle cx="548" cy="18" r="1.8"/><circle cx="345" cy="42" r="1.6"/><circle cx="731" cy="9" r="2"/></svg>
+            </div>
+            <div class="shelf"></div>
+            <div id="lineup" class="stage" role="group" aria-label="Current characters"></div>
+          </div>
           <p id="character-error" class="problem" role="alert" hidden></p>
-          <dialog id="character-picker" aria-labelledby="picker-title">
-            <div class="character-head">
-              <h2 id="picker-title"></h2>
-              <button id="picker-cancel" type="button" autofocus>Cancel</button>
-            </div>
-            <div id="skin-choices"></div>
-          </dialog>
-          <div class="field">
-            <div class="field-head">
-              <label for="size">Size</label>
-              <output id="size-value" for="size">100%</output>
-            </div>
-            <input id="size" type="range" min="70" max="150" step="5" value="100" aria-describedby="size-hint" />
-            <p id="size-hint" class="hint">Pixel stays crisp at whole sizes</p>
+          <div class="hrow between library">
+            <h2>Character library</h2>
+            <label class="find">
+              <span data-icon="searchIcon"></span>
+              <input id="skin-search" type="search" aria-label="Search characters" placeholder="Search" autocomplete="off" />
+            </label>
           </div>
+          <div id="pick-mode"></div>
+          <div id="skin-filters" class="filters" role="group" aria-label="Filter characters"></div>
+          <div id="skin-choices" class="gallery"></div>
         </section>
 
-        <section class="card" aria-labelledby="personality-title">
-          <h2 id="personality-title">Personality</h2>
-          <fieldset class="choice">
-            <legend>Chattiness</legend>
-            <div class="segments">
-              <input id="chattiness-quiet" type="radio" name="chattiness" value="0.6" />
-              <label for="chattiness-quiet">Quiet</label>
-              <input id="chattiness-normal" type="radio" name="chattiness" value="1" />
-              <label for="chattiness-normal">Normal</label>
-              <input id="chattiness-chatty" type="radio" name="chattiness" value="1.4" />
-              <label for="chattiness-chatty">Chatty</label>
-            </div>
-          </fieldset>
-          <fieldset class="choice">
-            <legend>Naps</legend>
-            <div class="segments">
-              <input id="sleepiness-fewer" type="radio" name="sleepiness" value="0.6" />
-              <label for="sleepiness-fewer">Fewer</label>
-              <input id="sleepiness-normal" type="radio" name="sleepiness" value="1" />
-              <label for="sleepiness-normal">Normal</label>
-              <input id="sleepiness-more" type="radio" name="sleepiness" value="1.5" />
-              <label for="sleepiness-more">More</label>
-            </div>
-          </fieldset>
+        <section id="games" class="page" role="tabpanel" aria-labelledby="tab-games" hidden>
+          <h2>Games</h2>
+          <p class="sub">Quick games right on your taskbar. Starting one ends the other.</p>
+          <div class="game-grid">
+            <article class="card game" id="game-crownTag">
+              <div class="illus crown" aria-hidden="true">
+                <svg class="illustration" viewBox="0 0 330 158" preserveAspectRatio="none"><path d="M0 123Q80 84 165 121T330 99V160H0" fill="#b2a0e0" opacity=".48"/><g fill="#fff9dd"><path d="M32 34l4 13 10 4-10 4-4 12-4-12-11-4 11-4zm248-12 3 10 10 3-10 4-3 9-3-9-9-4 9-3Z"/><circle cx="71" cy="30" r="3"/><circle cx="257" cy="70" r="4"/><circle cx="303" cy="58" r="2"/></g></svg>
+                <svg class="little-crown" viewBox="0 0 54 40" aria-hidden="true"><path d="M7 34 3 10l13 8L27 4l11 14 13-8-5 25Z" fill="#ffe167" stroke="#7c430c" stroke-width="2.4" stroke-linejoin="round"/><path d="m6 17 3 11h36l3-11-10 7-11-12-10 12Z" fill="#ffb11e"/><rect x="7" y="29" width="40" height="8" rx="3" fill="#ffdb44" stroke="#874522" stroke-width="2"/><circle cx="27" cy="22" r="4.3" fill="#fe5665" stroke="#7f302d" stroke-width="1.7"/></svg>
+                <div id="cast-crownTag" class="cast"></div>
+              </div>
+              <div class="game-content">
+                <h3>Crown Tag</h3>
+                <p>Poke the pet wearing the crown within three seconds. A miss breaks your streak.</p>
+                <div class="gamestat"><span data-icon="trophy"></span>Best streak: <b id="best-crownTag"></b></div>
+                <span id="score-crownTag" class="score" hidden></span>
+                <button id="play-crownTag" class="btn primary">Play</button>
+              </div>
+            </article>
+            <article class="card game" id="game-toss">
+              <div class="illus toss" aria-hidden="true">
+                <svg class="illustration" viewBox="0 0 330 158" preserveAspectRatio="none"><path d="M0 111Q50 88 110 119T227 119T330 94V162H0" fill="#7dbcb0" opacity=".55"/><path d="M65 100Q156 -42 266 72" fill="none" stroke="#fffdf4" stroke-width="5.5" stroke-linecap="round" stroke-dasharray=".01 13"/><path d="M22 36h40m-28-7h19m201-7h21m-15 7h34" fill="none" stroke="#fffdf4" stroke-width="4" stroke-linecap="round" opacity=".78"/></svg>
+                <svg class="cups" viewBox="0 0 102 100">
+                  <defs>
+                    <g id="paper-cup">
+                      <path stroke="#502e32" stroke-width="2" stroke-linejoin="round" d="M6 1h18l5 29H1Z" />
+                      <path fill="#fff6df" d="M5 11h20l1 7H4Z" />
+                      <rect y="27" width="30" height="5" fill="#fff7dc" rx="2" stroke="#502e32" stroke-width="2" />
+                    </g>
+                  </defs>
+                  <use href="#paper-cup" x="2" y="66" fill="#ff7668" />
+                  <use href="#paper-cup" x="35" y="66" fill="#4fd1ba" />
+                  <use href="#paper-cup" x="68" y="66" fill="#ffbf38" />
+                  <use href="#paper-cup" x="18.5" y="34" fill="#4fd1ba" />
+                  <use href="#paper-cup" x="51.5" y="34" fill="#ffbf38" />
+                  <use href="#paper-cup" x="35" y="2" fill="#ffbf38" />
+                </svg>
+                <div id="cast-toss" class="cast"></div>
+              </div>
+              <div class="game-content">
+                <h3>Taskbar Toss</h3>
+                <p>Pull a pet back and release to launch it. Aim for the bottom cups to topple the whole stack.</p>
+                <div class="gamestat"><span data-icon="trophy"></span>Best throw: <b id="best-toss"></b></div>
+                <span id="score-toss" class="score" hidden></span>
+                <button id="play-toss" class="btn primary">Play</button>
+              </div>
+            </article>
+            <article class="card game" id="game-penalty">
+              <div class="illus penalty" aria-hidden="true">
+                <svg class="illustration" viewBox="0 0 250 168" preserveAspectRatio="none">
+                  <defs>
+                    <pattern id="net" width="17" height="17" patternUnits="userSpaceOnUse">
+                      <path d="M0 0l17 17m0-17L0 17" stroke="#ffffff99" fill="none" stroke-width="1.5" />
+                    </pattern>
+                  </defs>
+                  <path d="M0 56q70-26 125 2t125-7v117H0Z" fill="#50ae85" />
+                  <path d="M0 115h250v53H0Z" fill="#7bc681" />
+                  <path d="M39 118 14 166h222l-25-48" stroke="#e5ffc9" fill="none" stroke-width="2.5" />
+                  <path d="M34 123V31h182v92" fill="url(#net)" stroke="#518890" stroke-width="11" />
+                  <path d="M34 124V31h182v93" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" />
+                </svg>
+                <div id="cast-penalty" class="cast"></div>
+                <svg class="ball" viewBox="0 0 50 50">
+                  <circle cx="25" cy="25" r="23" fill="#fffdf3" stroke="#372c46" stroke-width="2.5" />
+                  <path fill="#372c46" d="m25 14 10 8-4 12H19l-4-12ZM16 4h18l-9 5ZM3 19l6-10 2 10-8 7Zm44 0-6-10-2 10 8 7Zm-7 23-11 5 6-9 8-1Zm-30 0 11 5-6-9-8-1Z" />
+                  <path stroke="#372c46" stroke-width="2" d="M25 8v10m-17 0 9 5m16 0 9-5M20 32l-6 7m16-7 6 7" />
+                </svg>
+              </div>
+              <div class="game-content">
+                <h3>Penalty Shootout</h3>
+                <p>Five shots. Watch the keeper, pull back a pet and launch it into the open part of the goal.</p>
+                <div class="gamestat"><span data-icon="trophy"></span>Most goals: <b id="best-penalty"></b></div>
+                <span id="score-penalty" class="score" hidden></span>
+                <div class="round-buttons">
+                  <button id="play-penalty" class="btn primary">Play</button>
+                  <button id="replay" class="btn primary" hidden>Play again</button>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="soft-note"><span data-icon="info"></span><span id="game-help"></span></div>
         </section>
 
-        <section class="card" aria-labelledby="behaviour-title">
-          <h2 id="behaviour-title">Behaviour</h2>
-          <div class="switch-row">
-            <label for="cpuHeadaches">Get headaches when my computer is busy</label>
-            <input id="cpuHeadaches" type="checkbox" role="switch" aria-describedby="cpuHeadaches-hint" />
-            <p id="cpuHeadaches-hint" class="hint">Pokes still give them headaches.</p>
-          </div>
-          <div class="switch-row">
-            <label for="activityAwareness">Notice when I'm away</label>
-            <input
-              id="activityAwareness"
-              type="checkbox"
-              role="switch"
-              aria-describedby="activityAwareness-hint activity-unsupported"
-            />
-            <p id="activityAwareness-hint" class="hint">They nap while you're away and perk up when you're back.</p>
-          </div>
-          <div class="switch-row">
-            <label for="breakReminders">Gentle break reminders</label>
-            <input
-              id="breakReminders"
-              type="checkbox"
-              role="switch"
-              aria-describedby="breakReminders-hint activity-unsupported"
-            />
-            <p id="breakReminders-hint" class="hint">After a long stretch at the computer, as often as you choose.</p>
-          </div>
-          <fieldset id="breakEvery-choice" class="choice sub-choice">
-            <legend>Remind me every</legend>
-            <div class="segments four">
-              <input id="breakEvery-30" type="radio" name="breakEvery" value="30" />
-              <label for="breakEvery-30">30 min</label>
-              <input id="breakEvery-45" type="radio" name="breakEvery" value="45" />
-              <label for="breakEvery-45">45 min</label>
-              <input id="breakEvery-60" type="radio" name="breakEvery" value="60" />
-              <label for="breakEvery-60">60 min</label>
-              <input id="breakEvery-90" type="radio" name="breakEvery" value="90" />
-              <label for="breakEvery-90">90 min</label>
+        <section id="dialogue" class="page" role="tabpanel" aria-labelledby="tab-dialogue" hidden>
+          <h2>Dialogue</h2>
+          <p class="sub">Give a character a line of its own. Pick a situation to see what it might say.</p>
+          <div class="card dialoguebox">
+            <div class="hrow">
+              <label class="combo">Character<select id="lines-skin"></select></label>
+              <label class="combo">When<select id="lines-category"></select></label>
             </div>
-          </fieldset>
-          <p id="activity-unsupported" class="notice" hidden>Not available on this system.</p>
-          <div class="switch-row">
-            <label for="climbWindows">Climb onto windows by themselves</label>
-            <input
-              id="climbWindows"
-              type="checkbox"
-              role="switch"
-              aria-describedby="climbWindows-hint windows-unsupported"
-            />
-            <p id="climbWindows-hint" class="hint">Now and then one hops up onto a window. Never the one you're using.</p>
+            <div class="talkscene">
+              <span id="lines-preview" aria-hidden="true"></span>
+              <span id="words" class="bubble"></span>
+            </div>
+            <p id="lines-unavailable" class="notice" role="alert" hidden></p>
+            <p id="lines-error" class="problem" role="alert" hidden></p>
+            <div class="hrow between"><h3 id="yours-title">Your lines</h3><span class="hint" id="line-count"></span></div>
+            <ul id="yours" class="line-list" aria-labelledby="yours-title"></ul>
+            <div class="addline">
+              <input id="new-line" class="write" type="text" placeholder="Write a line…" maxlength="40" autocomplete="off"
+                aria-label="New line" aria-describedby="new-line-count new-line-help new-line-problem" />
+              <button id="add-line" class="btn primary"><span data-icon="plus"></span>Add</button>
+            </div>
+            <div class="tokens">
+              <div id="tokens" role="group" aria-label="Insert a placeholder"></div>
+              <span id="new-line-count" class="hint">0 / 40</span>
+            </div>
+            <p id="new-line-problem" class="problem" role="alert" hidden></p>
+            <p id="new-line-help" class="hint">Your lines join the built-in ones. They’ll come up about 3 times in 10.</p>
           </div>
-          <p id="windows-unsupported" class="notice" hidden>Not available on this system.</p>
-          <div class="switch-row">
-            <label for="lowPower">Low power mode</label>
-            <input id="lowPower" type="checkbox" role="switch" aria-describedby="lowPower-hint" />
-            <p id="lowPower-hint" class="hint">Slightly less smooth, uses less CPU</p>
-          </div>
+          <details class="card" open>
+            <summary id="builtin-title">Built-in lines</summary>
+            <ul id="builtin" class="line-list" aria-labelledby="builtin-title"></ul>
+            <p id="builtin-empty" class="hint" hidden>No lines of its own here. It can still use the shared lines.</p>
+          </details>
         </section>
 
-        <section class="card" aria-labelledby="startup-title">
-          <h2 id="startup-title">Startup</h2>
-          <div class="switch-row">
-            <label for="autostart">Start Ponkotsu when I sign in</label>
-            <input id="autostart" type="checkbox" role="switch" aria-describedby="autostart-hint" />
-            <p id="autostart-hint" class="hint problem" hidden></p>
+        <section id="preferences" class="page" role="tabpanel" aria-labelledby="tab-preferences" hidden>
+          <h2>Preferences</h2>
+          <h3 class="group">Look &amp; feel</h3>
+          <div class="card settings-card">
+            <div class="frow">
+              <label for="size">Character size<span id="size-hint" class="hint">Pixel stays crisp at whole sizes</span></label>
+              <div class="tools">
+                <input id="size" type="range" min="70" max="150" step="5" value="100" aria-describedby="size-hint" />
+                <output id="size-value" for="size">100%</output>
+              </div>
+            </div>
+            <div class="frow">
+              <b id="chat-label">Chattiness</b>
+              <div class="seg" role="radiogroup" aria-labelledby="chat-label">
+                <input id="chattiness-quiet" type="radio" name="chattiness" value="0.6" />
+                <label for="chattiness-quiet">Quiet</label>
+                <input id="chattiness-normal" type="radio" name="chattiness" value="1" />
+                <label for="chattiness-normal">Normal</label>
+                <input id="chattiness-chatty" type="radio" name="chattiness" value="1.4" />
+                <label for="chattiness-chatty">Chatty</label>
+              </div>
+            </div>
+            <div class="frow">
+              <b id="nap-label">Naps</b>
+              <div class="seg" role="radiogroup" aria-labelledby="nap-label">
+                <input id="sleepiness-fewer" type="radio" name="sleepiness" value="0.6" />
+                <label for="sleepiness-fewer">Fewer</label>
+                <input id="sleepiness-normal" type="radio" name="sleepiness" value="1" />
+                <label for="sleepiness-normal">Normal</label>
+                <input id="sleepiness-more" type="radio" name="sleepiness" value="1.5" />
+                <label for="sleepiness-more">More</label>
+              </div>
+            </div>
           </div>
+          <h3 class="group">On the desktop</h3>
+          <div class="card settings-card">
+            <div class="frow">
+              <label for="cpuHeadaches">Busy computer headaches<span class="hint">Pokes can still give them a headache.</span></label>
+              <input id="cpuHeadaches" class="switch" type="checkbox" role="switch" />
+            </div>
+            <div class="frow">
+              <label for="climbWindows">Climb onto windows<span class="hint">They’ll avoid the one you’re using.</span></label>
+              <input id="climbWindows" class="switch" type="checkbox" role="switch" aria-describedby="windows-unsupported" />
+            </div>
+            <p id="windows-unsupported" class="notice" hidden>Window climbing isn’t available on this system.</p>
+            <div class="frow">
+              <label for="activityAwareness">Notice when I’m away<span class="hint">They’ll nap while you’re gone and greet you when you’re back.</span></label>
+              <input id="activityAwareness" class="switch" type="checkbox" role="switch" aria-describedby="activity-unsupported" />
+            </div>
+            <div class="frow">
+              <label for="breakReminders">Gentle break reminders<span class="hint">A little nudge after a long stretch at the computer.</span></label>
+              <input id="breakReminders" class="switch" type="checkbox" role="switch" aria-describedby="activity-unsupported" />
+            </div>
+            <fieldset class="frow" id="breakEvery-choice" aria-labelledby="interval-label">
+              <b id="interval-label">Remind me every (minutes)</b>
+              <div class="seg" role="radiogroup" aria-labelledby="interval-label">
+                <input id="breakEvery-30" type="radio" name="breakEvery" value="30" />
+                <label for="breakEvery-30">30</label>
+                <input id="breakEvery-45" type="radio" name="breakEvery" value="45" />
+                <label for="breakEvery-45">45</label>
+                <input id="breakEvery-60" type="radio" name="breakEvery" value="60" />
+                <label for="breakEvery-60">60</label>
+                <input id="breakEvery-90" type="radio" name="breakEvery" value="90" />
+                <label for="breakEvery-90">90</label>
+              </div>
+            </fieldset>
+            <p id="activity-unsupported" class="notice" hidden>Away detection and break reminders aren’t available on this system.</p>
+          </div>
+          <h3 class="group">System</h3>
+          <div class="card settings-card">
+            <div class="frow">
+              <label for="lowPower">Low power mode<span class="hint">Less CPU, slightly less smooth.</span></label>
+              <input id="lowPower" class="switch" type="checkbox" role="switch" />
+            </div>
+            <div class="frow">
+              <label for="autostart">Start Ponkotsu when I sign in<span id="autostart-hint" class="problem" hidden></span></label>
+              <input id="autostart" class="switch" type="checkbox" role="switch" disabled />
+            </div>
+          </div>
+          <button id="reset" class="btn" aria-expanded="false" aria-controls="reset-confirm">
+            <span data-icon="reset"></span>Reset preferences…
+          </button>
+          <div id="reset-confirm" class="card confirm" role="alertdialog" aria-labelledby="reset-question" aria-describedby="reset-detail" hidden>
+            <h3 id="reset-question">Reset preferences?</h3>
+            <p id="reset-detail" class="sub">Restores the defaults and system theme, and turns off startup at sign-in. Your line-up, dialogue and best scores stay.</p>
+            <div class="hrow">
+              <button id="reset-cancel" class="btn">Cancel</button>
+              <button id="reset-yes" class="btn danger">Reset preferences</button>
+            </div>
+          </div>
+          <p class="soft-note"><span data-icon="info"></span>Ponkotsu uses idle time and window positions. It never reads what you type or what’s in your windows. Nothing leaves your computer.</p>
         </section>
-
-        <section class="card" aria-labelledby="lines-title">
-          <h2 id="lines-title">Your lines</h2>
-          <p class="hint intro">
-            Give a character more to say. Your lines are added to the ones it already has, and it picks them more often.
-          </p>
-          <div class="pickers">
-            <span id="lines-preview" class="preview" aria-hidden="true" hidden></span>
-            <div class="field">
-              <label for="lines-skin">Character</label>
-              <select id="lines-skin"></select>
-            </div>
-            <div class="field">
-              <label for="lines-category">When</label>
-              <select id="lines-category"></select>
-            </div>
-          </div>
-
-          <p id="lines-unavailable" class="notice" role="alert" hidden></p>
-          <p id="lines-error" class="problem" role="alert" hidden></p>
-
-          <h3 id="yours-title">Yours</h3>
-          <ul id="yours" class="line-list" aria-labelledby="yours-title"></ul>
-          <p id="yours-empty" class="empty">None yet.</p>
-          <div class="add-line">
-            <input
-              id="new-line"
-              type="text"
-              maxlength="40"
-              autocomplete="off"
-              aria-label="New line"
-              aria-describedby="new-line-count new-line-help"
-            />
-            <button id="add-line" type="button" class="primary">Add</button>
-          </div>
-          <div class="add-meta">
-            <div id="tokens" class="tokens" role="group" aria-label="Insert a placeholder"></div>
-            <span id="new-line-count" class="count">0/40</span>
-          </div>
-          <p id="new-line-problem" class="problem" role="alert" hidden></p>
-          <p id="new-line-help" class="hint"></p>
-
-          <h3 id="builtin-title">Built in</h3>
-          <p class="hint builtin-hint">Plus some general lines everyone shares.</p>
-          <ul id="builtin" class="line-list readonly" aria-labelledby="builtin-title"></ul>
-          <p id="builtin-empty" class="empty">None of its own for this one.</p>
-        </section>
-
-        <footer class="footer">
-          <div class="footer-actions">
-            <button id="open-skins" type="button">Open skins folder</button>
-            <button id="reset" type="button" aria-expanded="false" aria-controls="reset-confirm">
-              Reset settings to defaults…
-            </button>
-          </div>
-          <div
-            id="reset-confirm"
-            class="confirm"
-            role="alertdialog"
-            aria-labelledby="reset-question"
-            aria-describedby="reset-detail"
-            hidden
-          >
-            <p id="reset-question" class="confirm-question">Reset settings to their defaults?</p>
-            <p id="reset-detail" class="hint">Size, personality, behaviour and startup go back to how they started. Your lines are kept.</p>
-            <div class="confirm-actions">
-              <button id="reset-cancel" type="button">Cancel</button>
-              <button id="reset-yes" type="button" class="danger">Reset</button>
-            </div>
-          </div>
-          <p class="privacy">
-            Ponkotsu only checks how long it's been since you last used the keyboard or mouse, and where your windows
-            are, so the characters can sit on them. It never sees what you type or what's in your windows, and nothing
-            leaves your computer.
-          </p>
-          <p id="version" class="version"></p>
-        </footer>
-      </div>
-
-      <p id="announce" class="visually-hidden" role="status"></p>
-    </main>
+      </main>
+      <footer class="bottom">
+        <div class="toolset" id="skin-tools">
+          <button class="quiet" id="open-skins"><span data-icon="folder"></span>Skins folder</button>
+          <span class="divider"></span>
+          <button class="quiet" id="reload-skins"><span data-icon="reload"></span>Reload skins</button>
+        </div>
+        <span id="version" class="hint"></span>
+      </footer>
+      <div id="announce" class="toast" role="status" hidden></div>
+    </div>
+    <dialog id="character-picker" class="modal" aria-labelledby="modal-title"></dialog>
   </body>
 </html>
