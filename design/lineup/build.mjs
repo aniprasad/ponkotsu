@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Ponkotsu - README lineup of the bundled skins: docs/images/skins-lineup.png
+ * Ponkotsu - featured skins for the README: docs/images/skins-lineup.png
  *
  *   node design/lineup/build.mjs           every skin in SKINS must be in skins/
  *   node design/lineup/build.mjs --draft   a skin that isn't there yet becomes a placeholder
@@ -35,12 +35,11 @@ const ROOT = join(HERE, '..', '..');
 const HTML_FILE = join(HERE, 'lineup.html');
 const PNG_FILE = join(ROOT, 'docs', 'images', 'skins-lineup.png');
 
-// In the README's order.
+// Only the characters pictured in the README, in the order they're listed.
 const SKINS = [
   'ice-pack', 'fluff', 'pixel', 'mallard', 'rubber-duck', 'capybara',
   'tree-frog', 'night-owl', 'shy-hedgehog', 'penguin', 'peacock', 'baby-elephant',
   'cat', 'corgi-pup', 'axolotl', 'red-panda', 'gel-blob',
-  'bulbasaur', 'charmander', 'squirtle', 'psyduck',
 ];
 // The strips of each row of characters, top to bottom.
 // eyesClosed: the engine squashes its own pupils during a headache (duck.ts look()).

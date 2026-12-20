@@ -6,12 +6,10 @@ works, see [architecture.md](architecture.md); for how it's tested,
 
 ## Next
 
-- **The first release.** Confirm redistribution rights for the four supplied
-  PNG skins before publishing. Run the Release workflow so the `v0.1.0` draft release
-  has the latest `main` (see "Making a release" in the
-  [README](../README.md#making-a-release)), try both installers on a real
-  Windows 10 and 11 machine (the checklist in
-  [testing.md](testing.md#before-a-release)), then publish it.
+- **The first release.** Run the [Release workflow](../README.md#making-a-release)
+  to rebuild the `v0.1.0` draft from the latest `main`. Try both installers on
+  Windows 10 and 11 using the [release checklist](testing.md#before-a-release),
+  then publish the draft.
 - **Code signing.** Until the installers are signed, SmartScreen warns on first
   run (the README explains the workaround). Signing needs a code-signing
   certificate or a signing service, plus a signing step in the Release

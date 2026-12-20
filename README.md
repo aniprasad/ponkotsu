@@ -17,7 +17,7 @@ Ponkotsu is a free desktop pet for **Windows 10 and 11** with [open-source code]
 - 🦆 **Lives on your taskbar.** Characters drop in from above, then waddle along the top of your taskbar and turn around at the edges. They blink, stop every minute or two to wonder (a "?" or a thought like "...huh?"), and nap every few minutes (Zzz).
 - 👯 **Up to five at once.** Pick by portrait and personality in **Settings → Characters**, or right-click someone and choose **Invite a friend**. Ponkotsu remembers your line-up.
 - 🎭 **Personalities.** Each character walks, naps, talks and bounces in its own way, and some are harder to give a headache than others. Capybara is slow and unbothered, Pixel is fast and jittery, Ice Pack gets headaches easily, Night Owl livens up after dark, Red Panda is a bit clumsy, and Corgi Pup loves leading parades.
-- 💬 **Their own voices.** The original 17 have about 200 lines each, plus banter for particular pairs. The four newcomers add a few lines of their own to the shared dialogue. It's all in speech bubbles: there's no sound.
+- 💬 **Their own voices.** Most characters have about 200 lines each, and some pairs have their own banter. It's all in speech bubbles: there's no sound.
 - 🏘️ **Group life.** When a few are out, they:
   - greet newcomers and chat in twos and threes
   - make friends over chats, naps and comfort visits, seek each other out and pick up little running jokes
@@ -133,10 +133,10 @@ If Settings keeps waiting for the pets, choose **Quit Ponkotsu** in the tray and
 ### Bundled skins
 
 <p align="center">
-  <img src="docs/images/skins-lineup.png" width="1200" alt="The original 17 characters, idle and then with a headache: Ice Pack, Fluff, Pixel, Mallard, Rubber Duck, Capybara, Tree Frog, Night Owl, Shy Hedgehog, Penguin, Peacock, Baby Elephant, Cat, Corgi Pup, Axolotl, Red Panda and Gel Blob">
+  <img src="docs/images/skins-lineup.png" width="1200" alt="Seventeen characters, idle and then with a headache: Ice Pack, Fluff, Pixel, Mallard, Rubber Duck, Capybara, Tree Frog, Night Owl, Shy Hedgehog, Penguin, Peacock, Baby Elephant, Cat, Corgi Pup, Axolotl, Red Panda and Gel Blob">
 </p>
 
-The picture shows the original 17. All 21 are available in **Settings → Characters → Built-in** without installing a separate pack. To swap just one, you can also right-click it and pick another under **Change to**.
+Browse all 21 bundled characters in **Settings → Characters → Built-in**. To swap just one, right-click it and choose **Change to**. Here's who's in the picture:
 
 - **Ice Pack** (default): a round duck with a permanent ice pack.
 - **Fluff**: a fuzzy duckling whose eyes spin into dizzy spirals.
@@ -155,12 +155,8 @@ The picture shows the original 17. All 21 are available in **Settings → Charac
 - **Axolotl**: a calm, smiling axolotl that cuddles a water droplet and kindly reminds everyone to drink some water.
 - **Red Panda**: a curious, clumsy red panda cub that hugs a frosty green apple.
 - **Gel Blob**: a wobbly mint jelly that's its own cool pack and lends friends a cold squish, and whose snowflake core frosts over with brain freeze when its head aches.
-- **Bulbasaur**: a slow, sunny napper who saves a shady spot for a friend.
-- **Charmander**: a lively parade leader who brings a little warmth along.
-- **Squirtle**: a chatty climber who treats window tops as diving boards.
-- **Psyduck**: a slightly clumsy duck who gets headaches easily and often loses its train of thought.
 
-If you already have a copy of one of these skins in your [skins folder](docs/skins.md#where-skins-live), it takes precedence over the bundled version. You won't see a duplicate.
+If you already have a copy of a bundled skin in your [skins folder](docs/skins.md#where-skins-live), it takes precedence over the bundled version. You won't see a duplicate.
 
 ### Your own lines
 
@@ -221,8 +217,6 @@ cargo test --locked
 
 ### Making a release
 
-This private build includes four supplied Pokémon skins. Check redistribution rights before sharing the repository or any installer containing them.
-
 The [Release workflow](.github/workflows/release.yml) builds the Windows installers (`.exe` and `.msi`) into a **draft** release for the current version. Run it from the **Actions** tab (**Release** → **Run workflow**) whenever the draft should have the latest `main`: each run replaces the draft's installers, in about five minutes. A published version is never rebuilt.
 
 1. For a new version, bump it everywhere it lives: run `npm version 1.2.3 --no-git-tag-version` (updates `package.json` and `package-lock.json`), set the same number in `src-tauri/tauri.conf.json` (the one the app and the installers use) and `src-tauri/Cargo.toml`, then run `cargo check` in `src-tauri` so `Cargo.lock` follows. Commit, push, and run the workflow: it starts the new version's draft.
@@ -234,4 +228,4 @@ Only share installers built by the Release workflow. A local `npm run tauri buil
 
 ## License
 
-[MIT](LICENSE) © 2026 Ponkotsu contributors. The MIT license does not cover the supplied Pokémon artwork or its animation frames.
+[MIT](LICENSE) © 2026 Ponkotsu contributors. The MIT license does not cover the supplied artwork and animation frames in `skins/<id>/poses/`.

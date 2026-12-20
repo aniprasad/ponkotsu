@@ -70,7 +70,7 @@ That `final` hash is the current baseline. `trace` is natural life only (30 simu
 node design/<id>/build.mjs            # skin.json; SVG builds also draw poses and write preview.html
 node design/<id>/build.mjs --render   # SVG builds: also preview.png (headless Edge, or Chrome via BROWSER=<path>)
 node design/voice.mjs                 # every voice, and that each skin.json matches its voice.json
-node design/lineup/build.mjs          # docs/images/skins-lineup.png (add a new character's id to SKINS first)
+node design/lineup/build.mjs          # docs/images/skins-lineup.png (only the characters featured in the README)
 node design/demo/build.mjs            # docs/images/demo.gif (a minute or two; Node 22, Edge or Chrome, on Windows)
 node design/installer/build.mjs       # the installer's images in src-tauri/installer/
 ```
@@ -85,7 +85,7 @@ The Ice Pack build also writes the icon SVGs in `design/icon/` (and with `--rend
   - no animal or sound-effect noises (quack, squeak, beep, "zzz"...), though interjections ("hm", "oh!") and actions ("\*yawn\*") are fine;
   - never a hint that the app watches the user: it only knows how long since the last keyboard or mouse input, so nothing about typing, clicks, their face, what they're doing or what's in their windows;
   - the default lines in `src/engine/phrases.ts` suit every character (no props, no noises).
-- **Bundled manifests are generated.** Change `design/<id>/build.mjs` (art and placement) or `design/<id>/voice.json` (lines) and rebuild rather than editing `skin.json`. The Bulbasaur, Charmander, Squirtle and Psyduck PNGs in `skins/<id>/poses/` are source assets, not generated previews. Keep them private; see [Making a release](README.md#making-a-release). Don't commit `design/*/preview.png`.
+- **Bundled manifests are generated.** Change `design/<id>/build.mjs` (art and placement) or `design/<id>/voice.json` (lines) and rebuild rather than editing `skin.json`. The supplied PNGs in `skins/<id>/poses/` are source assets, not generated previews, and are [excluded from the MIT license](README.md#license). Don't commit `design/*/preview.png`.
 - **Personal skins** live in the [user skins folder](docs/skins.md#where-skins-live), not the repository's `skins/`, which ships in the installers. `"library": "built-in"` changes only how Settings groups a local pack.
 - **Considerate on the desktop:**
   - the overlay is click-through everywhere except over a character;

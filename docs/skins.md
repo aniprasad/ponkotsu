@@ -426,9 +426,9 @@ you have permission to redistribute its contents.
 
 ## Adding a bundled character
 
-Every bundled character has a build script and a voice. The original 17
-scripts draw SVG poses. Bulbasaur, Charmander, Squirtle and Psyduck use
-supplied PNG poses. Both formats load through the same `skin.json` parser.
+Every bundled character has a build script and a voice. The script either
+draws SVG poses or uses supplied PNG frames. Both formats load through the
+same `skin.json` parser.
 
 ### The pipeline
 
@@ -437,7 +437,7 @@ supplied PNG poses. Both formats load through the same `skin.json` parser.
 | Build a skin | `node design/<id>/build.mjs` | `skins/<id>/skin.json` including its voice. SVG builds also write `skins/<id>/*.svg` and `design/<id>/preview.html`. |
 | Preview image (SVG builds) | `node design/<id>/build.mjs --render` | also `design/<id>/preview.png` (headless Edge, or Chrome via `BROWSER=<path>`); it's for checking the art locally and isn't committed (`.gitignore`) |
 | Check every voice | `node design/voice.mjs` | nothing: prints a summary per character and fails on any problem |
-| README lineup | `node design/lineup/build.mjs` | `docs/images/skins-lineup.png` (add the new id to `SKINS` in that script first) |
+| README lineup | `node design/lineup/build.mjs` | `docs/images/skins-lineup.png` (only the characters listed in `SKINS` in that script) |
 | Installer pictures | `node design/installer/build.mjs` | `src-tauri/installer/*.bmp`: the pictures in the Windows installers, with Ice Pack, Capybara, Night Owl and Tree Frog ([how](../design/installer/README.md)) |
 
 - **PNG builds** use `design/png-poses.mjs`. Each `skins/<id>/poses/` folder
@@ -463,7 +463,9 @@ supplied PNG poses. Both formats load through the same `skin.json` parser.
   lines each category has (the target ranges are `WANTED` in the script).
 - Add the new id and a short personality description to `PROFILES` in
   `src/settings-ui/characters.ts`. Its order sets the order of the bundled
-  portraits in **Characters**. Update the README's cast list and counts too.
+  portraits in **Characters**. Update the bundled character count in the
+  README. Only add an id to the lineup script's `SKINS` list if the character
+  is also featured in the README's picture, alt text and descriptions.
 - Each render uses its own throwaway browser profile, so several builds can
   render at once. The Ice Pack build also writes the app and tray icons
   (`design/icon/`); its header says how to refresh `src-tauri/icons/`.
