@@ -65,11 +65,11 @@ flowchart LR
 | `src/ipc.ts` | **The app's own Rust commands and events all go through here.** Typed wrappers for every command and event, including the events between the settings window and the overlay. (A few files also use Tauri's own JS APIs directly: the window in `overlay/index.ts`, the menu in `duckMenu.ts`, file URLs in `skins/loader.ts` and the app version in `settings-ui/main.ts`.) |
 | `src/overlay/` | The `Overlay` API (`types.ts`: the window, its screens and the desktop's windows) and the debounced click-through controller. |
 | `src/skins/` | Skin types, `skin.json` validation (including each character's voice and personality), image loading, state fallbacks, and the user's own lines (`customLines.ts`: checks, and adding them to a skin's lines). |
-| `src/engine/` | The characters: behaviour, group life, physics and drawing. `types.ts` is its public interface; see [Engine](#engine-srcengine). |
+| `src/engine/` | The characters: behaviour, group life, physics, games and drawing. `types.ts` is its public interface; see [Engine](#engine-srcengine). |
 | `src/main.ts` | Wiring: creates the overlay, loads skins (one shared `Skin` per id, with the user's lines), starts the engine with the saved characters and options, passes on the idle time, handles tray actions and the right-click menu, reports tray state. The only writer of the settings and of the user's lines (for the settings window). |
 | `src/duckMenu.ts` | The right-click menu on a character (Tauri's JS menu API): Invite a friend, Change to ▸, Remove and Settings…. |
-| `src/settings.ts` | The saved settings: which characters are out (one skin id each) and the options (localStorage). |
-| `settings.html`, `src/settings-ui/` | The settings window: a second Vite page. |
+| `src/settings.ts` | The saved line-up, engine options, theme and personal bests (localStorage). |
+| `settings.html`, `src/settings-ui/` | The settings window: a second Vite page with Characters, Games, Dialogue and Preferences tabs. |
 | `skins/` | Bundled skins, shipped as app resources. Format: [skins.md](skins.md). |
 | `design/` | The bundled characters' sources: each `design/<id>/build.mjs` draws its poses and writes `skins/<id>/`, with its lines from `design/<id>/voice.json` (checked by `design/voice.mjs`), and `design/lineup/` makes the README's lineup image; `design/installer/` makes the pictures in the Windows installers ([how](../design/installer/README.md)); `design/demo/` records the README's demo GIF ([how](../design/demo/README.md)). Not shipped. See [skins.md](skins.md#adding-a-bundled-character). |
 | `tools/` | Developer tools: the engine simulator (`tools/sim/`), the lockfile check, and a CDP client for the running app (`tools/cdp.mjs`). See [testing.md](testing.md). |
@@ -136,7 +136,8 @@ characters in `ducks` (one loaded skin each, in order) and returns the
 | `ducks()`, `duckCount()`, `duckAt(x, y)` | `{ id, skinId, name }` per character, oldest first; who's under a point (for the right-click menu). |
 | `onChange(fn)` | Called once per batch of changes after characters are added, removed or change skin. |
 | `setPaused`, `isPaused`, `hitTest`, `destroy` | Pause (frozen, click-through), the overlay's hit test, cleanup. |
-| `setGame(id)`, `game()` | One of `"toss"`, `"crownTag"`, `"penalty"` or `null` (no game). `game()` returns a new snapshot and `onGameChange` reports switches, scores and attempts, never frames. Starting a finished shootout again replays it. |
+| `setGame(id)`, `game()` | Start `"toss"`, `"crownTag"` or `"penalty"`, or stop with `null`. `game()` returns a fresh `GameState` snapshot or `null`. `onGameChange` reports switches, scores and attempts, never frames. Starting a finished shootout again replays it. |
+| `setToss(enabled)`, `isTossEnabled()`, `setCrownTag(enabled)`, `isCrownTagEnabled()` | Shortcuts for Taskbar Toss and Crown Tag. Turning one off leaves any other game alone. |
 | `setOptions(partial)`, `options()` | The user's `EngineOptions` (size, chattiness, sleepiness, CPU headaches, away naps, break reminders and how often (`breakEvery`), low power, climbing onto windows; `DEFAULT_ENGINE_OPTIONS`), applied live. Numbers are clamped (`breakEvery` snaps to the nearest of 30, 45, 60 or 90 minutes); junk is ignored. |
 | `setUserIdle(seconds \| null)` | The OS idle time (seconds since the last keyboard or mouse input, never which keys), every ~2 s; `null` when unknown. |
 
@@ -151,7 +152,7 @@ primary button, so a held character drops), and imports its own CSS.
 |---|---|
 | `index.ts` | `startEngine`: the API, pointer input (poke vs. drag), cursor focus areas, CPU polling, the dev `debug` handle. |
 | `duck.ts` | One character: its state machine, physics, headache meter, voice and look. Each wears its own skin. |
-| `social.ts` | Group life: greetings, comfort, yawns and napping together, the startle chain, walking past, bumps, bonks, cheering, 3-way meetings, parades, musings, late-night grumbles. |
+| `social.ts` | Group life: friendships, chat outcomes, greetings, comfort, yawns and napping together, the startle chain, walking past, bumps, bonks, cheering, 3-way meetings, parades, musings, late-night grumbles. |
 | `presence.ts` | Whether the user is around, from the idle time: away naps, waking up and saying hello, break nudges. |
 | `options.ts` | Merging and checking `EngineOptions`. |
 | `chat.ts` | Conversations between 2 or 3 characters. |
@@ -403,16 +404,18 @@ movement, bubbles and the headache meter run alongside the activity.
   above the feet) and swings like a pendulum; let go, it keeps the pointer's
   momentum. Picking up and letting go start from where the character is
   drawn, so nothing jumps.
-- **Taskbar Toss** (`toss.ts`, on demand from the tray): a drag pulls the
+- **Games** start from the tray or **Settings → Games**. `setGame` cancels
+  any current press and removes the old game's board before switching.
+  Taskbar Toss and Penalty Shootout share `pullBack.ts`: a drag pulls the
   character back instead of dangling it. Pulling sideways adds lift because
-  the taskbar leaves little room to pull down. The guide uses the same
-  `fly` step as falling, only on pointer moves. A shot uses the current
-  screen's floor and walls, not window tops, so it doesn't ask for window
-  tracking. Each physics step checks for cup hits, bottom row first so a
-  lost support topples the cups above it. Only tumbling cups need extra
-  frames. The sign, cups and dots don't take clicks. Cancelling, pausing or
-  changing screens during a pull drops the character without firing.
-- **Crown Tag** (`crownTag.ts`, also from the tray): `Duck.poke` still
+  the taskbar leaves little room to pull down. The guide uses the same `fly`
+  step as falling, only on pointer moves. A shot uses the chosen screen's
+  floor and walls, not window tops. Cancelling, pausing or changing screens
+  during a pull drops the character without firing.
+- **Taskbar Toss** (`toss.ts`): each physics step checks for cup hits,
+  bottom row first so a lost support topples the cups above it. Only
+  tumbling cups need extra frames. The sign, cups and dots don't take clicks.
+- **Crown Tag** (`crownTag.ts`): `Duck.poke` still
   gives the usual reaction. Poking the crowned character within 3 s earns
   a point and passes the crown to someone else. A wrong poke or timeout
   resets the streak. With one player, the crown hides for 0.9–1.7 s
@@ -594,20 +597,31 @@ shows the browser's context menu.
 
 ### Settings (`src/settings.ts`)
 
-Kept in the overlay webview's localStorage under `ponkotsu.settings`:
-`{ version: 3, ducks: ["ice-pack", "capybara", ...], options: { sizeScale: 1, ... } }`:
-one skin id per character, in order, and the settings window's options (the
-engine's `EngineOptions`). `main.ts` saves it whenever the engine reports a
-change or an option changes, and saves the options as the engine applied
-them (numbers clamped). On startup, skins that no longer exist become the
+The overlay keeps `ponkotsu.settings` in localStorage. For example, with
+`options` shortened to one setting:
+
+```json
+{
+  "version": 3,
+  "ducks": ["ice-pack", "capybara"],
+  "options": { "sizeScale": 1 },
+  "theme": "system",
+  "bests": { "toss": 6, "crownTag": 12, "penalty": 4 }
+}
+```
+
+`main.ts` saves the line-up (one skin id per character, in order), the
+options as the engine applied them (numbers clamped) and the theme when
+they change. On startup, skins that no longer exist become the
 default skin (`ice-pack`), and the list is cut or padded to the engine's
 limits. v2 settings (`{ version: 2, ducks }`) get the default options; v1
 settings (`{ skinId, ducks: count }`) are migrated to `count` copies of
 `skinId`. Fields the code doesn't know are kept, inside `options` too, and
-options of the wrong type fall back to their default. `bests` keeps the
-most cups in one throw, longest Crown Tag streak and most goals in five
-shots. Missing records start at zero. Only a new record needs a write;
-the current game, score and pause state never carry over to a new launch.
+options of the wrong type fall back to their default. Missing themes
+follow the system. `recordBest` saves only improvements: the most cups in
+one throw (`lastThrow`), longest Crown Tag streak (`streak`) and most goals
+in five shots (`score`). Missing records start at zero. The current game,
+score, pause state and friendships never carry over to a new launch.
 
 ### Settings window (`settings.html`, `src/settings-ui/`)
 
@@ -646,15 +660,20 @@ sequenceDiagram
   M->>W: settings:state
 ```
 
+- The window asks for `settings:state` once a second until it gets a reply
+  with `skins`. After five seconds it shows recovery steps but keeps asking.
+  The overlay sends the catalogue on startup, on `settings:get` and after
+  a successful skin reload, so an open window also catches up after a restart
+  of the overlay page.
 - `settings:state` carries the current line-up and any `characterError`,
   the pause flag, theme, game, best scores, any skin reload result,
   the options in effect, whether the OS reports the
   idle time (`activitySupported`) and whether the desktop's windows can be
   seen (`windowsSupported`: Windows only), the user's lines, why
-  `custom-lines.json` can't be used (if so) and the last error. The skins (id,
-  name, library grouping, kind and prop, personality, their own lines and
-  `previewArt` image URLs with pupil and pixel art details) come only with the reply
-  to `settings:get` and after a skin reload, because they're large.
+  `custom-lines.json` can't be used (if so) and the last error. Each
+  `SettingsSkin` includes the id, name, source, `builtIn` grouping, kind
+  and prop, personality, lines, `pixelArt` and the preview poses and eyes
+  from `previewArt`. Only the walk needs more than the first frame.
 - **Characters** (`characters.ts`) manages the line-up by individual id,
   even for identical skins. The searchable library groups bundled skins
   and local skins marked `library: "built-in"` without changing their source
@@ -682,14 +701,14 @@ sequenceDiagram
   90 min** choice: the engine's `breakEvery` option, in minutes, 90 by default
   (so Reset gives 90), saved in `options` like the others. It's hidden while
   the reminders are off.
-- When the OS can't report the idle time, "Notice when I'm away", "Gentle
-  break reminders" and its interval are disabled with "Not available on this
-  system".
+- When the OS can't report the idle time, **Preferences** disables "Notice
+  when I'm away" and "Gentle break reminders", hides the interval and
+  explains why.
 - **Climb onto windows** (Preferences; the engine's `climbWindows`
   option, off by default, saved in `options` like the others): now and then a
   character hops up onto a window by itself, never the one the user is using.
-  Where windows can't be seen (macOS, Linux) it's disabled with "Not
-  available on this system".
+  Where windows can't be seen (macOS, Linux) the switch is disabled with an
+  explanation.
 
 **Your lines** live in `<appDataDir>/custom-lines.json` as
 `{ "<skin id>": { "<category>": ["..."] } }`. `main.ts` reads it at startup

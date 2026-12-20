@@ -4,13 +4,15 @@ A quick orientation for coding agents and new contributors. It's a map, not the 
 
 ## What this is
 
-Ponkotsu is a free, open-source desktop pet for Windows 10 and 11: up to five of 17 cartoon characters, each with a permanent headache, live along the top of the taskbar, where they wander, nap, chat, sit on windows and react to pokes. It's a [Tauri 2](https://tauri.app) app. The Rust side owns the native parts (the transparent overlay window, tray, settings window, CPU and idle-time sampling, skin discovery), and a vanilla TypeScript frontend built with Vite (no framework) draws and animates the characters. The macOS and Linux code is kept but pending: there are no builds for them yet ([docs/ROADMAP.md](docs/ROADMAP.md#macos-and-linux-pending)).
+Ponkotsu is a free, open-source desktop pet for Windows 10 and 11. Up to five cartoon characters, each with a permanent headache, live along the top of the taskbar. Choose from 17 bundled skins or add your own. They wander, nap, make friends, sit on windows and react to pokes. The tray and **Settings → Games** offer three games on the same desktop overlay: Taskbar Toss, Crown Tag and Penalty Shootout.
+
+It's a [Tauri 2](https://tauri.app) app. The Rust side owns the native parts (the transparent overlay window, tray, settings window, CPU and idle-time sampling, skin discovery), and a vanilla TypeScript frontend built with Vite (no framework) draws and animates the characters. The macOS and Linux code is kept but pending: there are no builds for them yet ([docs/ROADMAP.md](docs/ROADMAP.md#macos-and-linux-pending)).
 
 ## Layout
 
 | Path | What's there |
 |---|---|
-| `src/engine/` | The characters: behaviour, group life, physics and drawing. `types.ts` is its API, `tuning.ts` holds every tunable, `phrases.ts` every default line. |
+| `src/engine/` | Behaviour, group life, physics, games and drawing. `types.ts` is its API, `tuning.ts` holds the tunables, `phrases.ts` the default lines and chats. |
 | `src/overlay/` | The `Overlay` interface (window, screens, desktop windows, cursor, idle time) and the click-through controller. |
 | `src/skins/` | Skin types, `skin.json` validation, loading, state fallbacks and the user's own lines. |
 | `src/settings-ui/`, `settings.html` | The settings window, a second Vite page: Characters, Games, Dialogue and Preferences. |
@@ -84,6 +86,7 @@ The Ice Pack build also writes the icon SVGs in `design/icon/` (and with `--rend
   - never a hint that the app watches the user: it only knows how long since the last keyboard or mouse input, so nothing about typing, clicks, their face, what they're doing or what's in their windows;
   - the default lines in `src/engine/phrases.ts` suit every character (no props, no noises).
 - **Bundled characters are generated.** Change `design/<id>/build.mjs` (art) or `design/<id>/voice.json` (lines) and rebuild, rather than editing `skins/<id>/` by hand: the build overwrites it, and `node design/voice.mjs` fails when `skin.json` and `voice.json` disagree. Don't commit `design/*/preview.png` (git-ignored; `--render` makes them).
+- **Personal skins** live in the [user skins folder](docs/skins.md#where-skins-live), not the repository's `skins/`, which ships in the installers. `"library": "built-in"` changes only how Settings groups a local pack.
 - **Considerate on the desktop:**
   - the overlay is click-through everywhere except over a character;
   - poking or dragging a character never takes the keyboard focus (the window can't be activated, and the right-click menu hands the focus back);
@@ -93,11 +96,13 @@ The Ice Pack build also writes the icon SVGs in `design/icon/` (and with `--rend
 - **Private.** The app learns only the idle time (seconds since the last input, never which keys) and, on Windows, where the desktop's windows are (position, size and a few flags), only while it needs them. It never reads window titles or contents, logs nothing about windows, and sends nothing anywhere. Keep it that way.
 - **Engine behaviour changes are deliberate:**
   - behaviour lives in `src/engine/`, which reaches the app only through the `Overlay` interface and the skins it's given; that's what lets the simulator and the demo run it;
+  - one game runs at a time (`setGame`); `pullBack.ts` shares the launcher between Toss and Shootout. Report score changes through `onGameChange`, not on every frame;
   - refactors, performance work and features behind an option that's off by default keep the simulator hashes; use a negative control before trusting a match (a deliberate tiny change, such as a friction value in `tuning.ts`, must change the hash);
-  - the hash also covers what the six simulated skins say (Ice Pack, Capybara, Rubber Duck, Pixel, Mallard and Fluff), so editing their lines changes it;
+  - the traces hash every line said by Ice Pack, Capybara, Rubber Duck, Pixel and Mallard, plus Fluff in `trace2`, so editing their lines can change the hashes;
   - when behaviour changes on purpose, update the baseline above and the example output in `docs/testing.md`.
 - **One way to Rust, one writer.** The app's own Rust commands and events go through the typed wrappers in `src/ipc.ts`. `src/main.ts` is the only writer of the settings and the user's lines (the settings window sends it changes as events; autostart is the one exception).
-- **Saved data.** Settings live in the webview's localStorage under `ponkotsu.settings`, versioned and migrated in `src/settings.ts` (fields it doesn't know are kept). Renaming that key, or the `identifier` in `src-tauri/tauri.conf.json` (it names the app's data folders), resets users' saved settings and loses track of their own skins and lines. Renaming `productName` renames the autostart registry value and leaves the old one behind.
+- **Saved data.** The line-up, preferences, theme and personal bests live in the webview's localStorage under `ponkotsu.settings`, versioned and migrated in `src/settings.ts` (fields it doesn't know are kept). Friendships, active games and pause state aren't saved. Renaming that key, or the `identifier` in `src-tauri/tauri.conf.json` (it names the app's data folders), resets users' saved settings and loses track of their own skins and lines. Renaming `productName` renames the autostart registry value and leaves the old one behind.
+- **Dev hot reload.** Vite must watch `src/skins/` even though it ignores the top-level `skins/` artwork. A reload of `settings.html` alone must leave the overlay and its listeners running.
 - **Dependencies.** `package-lock.json` resolves only from registry.npmjs.org (`node tools/check-lockfile.mjs`). If a machine's npm points elsewhere, install with `npm install --registry=https://registry.npmjs.org/`. CI installs with `npm ci` and runs cargo with `--locked`, so lockfile changes go in with the change that needs them.
 - **Testing the running app** goes through WebView2 remote debugging ([details](docs/testing.md#testing-in-the-running-app)):
   - set `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9222`, start the app, and drive it with `node tools/cdp.mjs` (`targets`, `eval`, `logs`, `shot`), the dev-only debug hooks in `window.ponkotsu.engine.debug` and the built-in test windows;
@@ -117,5 +122,6 @@ The Ice Pack build also writes the icon SVGs in `design/icon/` (and with `--rend
 | [docs/testing.md](docs/testing.md) | The checks, the engine simulator, testing in the running app, and the checklist before a release. |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | What's next, macOS and Linux, known issues and ideas. |
 | [design/demo/README.md](design/demo/README.md) | How the demo GIF is recorded, and how to change it. |
+| [design/installer/README.md](design/installer/README.md) | How to rebuild and preview the Windows installer pictures. |
 
 Keep the docs in step with the code: a change to behaviour, settings, commands or files updates the doc that describes it in the same commit, and for anything users notice, the README's feature list or settings table too.

@@ -32,7 +32,7 @@ Ponkotsu is a free, open-source desktop pet for **Windows 10 and 11**. Its 17 ch
 - 👉 **Pokeable.** Click a character and it hops with a "!" or a "can I help you?". Keep poking and it gets grumpier; poke one that's napping and it wakes up startled.
 - 🤕 **Headache meter.** Pokes push it up fast, and a busy CPU (above ~75% for a while) adds to it slowly. Too much and it shakes, sweats and moans "my head...". Every character suffers in its own style, from a jiggling ice pack to dizzy spiral eyes. Leave it alone and it slowly recovers, a little dazed.
 - ✋ **Pick it up and throw it.** Drag a character and it dangles and swings from your cursor. Let go, or fling it, and it bounces off the screen edges and lands with a squash.
-- 🥤 **Taskbar Toss.** Turn it on from the tray, pull a character back, aim along the dots and let go. See how many paper cups you can knock down in one throw.
+- 🥤 **Taskbar Toss.** Pull a character back, aim along the dots and let go. See how many paper cups you can knock down in one throw.
 - 👑 **Crown Tag.** Poke the character wearing the golden crown before it jumps to someone else. How long a streak can you keep?
 - ⚽ **Penalty Shootout.** Five shots, one keeper. Watch which way it looks and land your pet on the other side of the goal.
 - 🖥️ **All your screens.** Every screen gets its own floor along the bottom, on top of its taskbar if it has one. New characters drop in on your main screen unless a friend invites them over. Drag or throw one to another screen and it lives there. Now and then they walk across to the next screen if its floor is at the same height, or hop down if it's lower. A higher one makes them turn back. Unplug a screen and its characters come back to the main one.
@@ -48,7 +48,7 @@ Ponkotsu is a free, open-source desktop pet for **Windows 10 and 11**. Its 17 ch
 
 ## Install
 
-Grab the latest version from the **[Releases page](../../releases/latest)** and download the installer: the file ending in `_x64-setup.exe` (or `_x64_en-US.msi` if you prefer MSI). Ponkotsu runs on Windows 10 and 11 (64-bit).
+Ponkotsu runs on Windows 10 and 11 (64-bit). For a published build, download the installer from **[Releases](../../releases)**: the file ending in `_x64-setup.exe` (or `_x64_en-US.msi` if you prefer MSI). If there's no release yet or you want the latest changes on `main`, [build from source](#build-from-source).
 
 **macOS and Linux:** pending. See the [roadmap](docs/ROADMAP.md#macos-and-linux-pending).
 
@@ -67,7 +67,7 @@ When Ponkotsu starts, your characters drop onto the taskbar (a single Ice Pack d
 - **Move your cursor** close and it will watch you.
 - **Right-click** it for its own menu: **Invite a friend** drops a surprise character onto the taskbar nearby, **Change to** turns it into another character, **Remove** sends it on its way, and **Settings…** opens the [settings window](#settings).
 
-Everything else lives in the tray icon's menu:
+The tray icon's menu has these controls:
 
 | Menu item | What it does |
 | --- | --- |
@@ -82,7 +82,7 @@ Everything else lives in the tray icon's menu:
 | **Open skins folder** | Opens the folder where custom skins live |
 | **Quit Ponkotsu** | Bye, everyone 👋 |
 
-One game at a time. **Pause** freezes the game too. Starting another game or quitting ends the round. Ponkotsu remembers your best throw, longest streak and most goals locally.
+Start a game from the tray or **Settings → Games**. Only one runs at a time. **Pause** freezes the game too. You can still stop it while paused, but you'll need to **Resume** to start another. Switching games or quitting ends the round. Ponkotsu remembers your best throw, longest streak and most goals on this computer.
 
 ### Taskbar Toss
 
@@ -98,7 +98,7 @@ With just one character, the crown disappears for a moment between turns. Wait f
 
 ### Penalty Shootout
 
-The keeper looks towards the half it will defend. Pull a character back, aim the landing marker at the **other half** and let go. Only the first landing counts. Hit a wall or land outside the goal and it’s wide, even if you slide in afterwards.
+The arrow beside the keeper shows which half it will defend. Pull a character back, aim the landing marker at the **other half** and let go. Only the first landing counts. Hit a wall or land outside the goal and it’s wide, even if you slide in afterwards.
 
 You get five attempts. The keeper borrows a pet’s look, not its place in your line-up, so you can play with just one character. The net and scoreboard let clicks through.
 
@@ -108,7 +108,7 @@ Choose **Settings…** in the tray menu or a character's right-click menu. Chang
 
 If Settings keeps waiting for the pets and the tray controls stay greyed out, choose **Quit Ponkotsu** in the tray and start it again. Your saved line-up and settings stay put.
 
-- **Characters:** hover over a portrait to see a walk, or choose it to add a friend. Select a pet on the skyline to change it, add another of the same kind, edit its dialogue or send it home. If all five spots are taken, choose who to swap. **Skins folder** and **Reload skins** are at the bottom.
+- **Characters:** search by name or personality and hover over a portrait to preview its walk. Choose a new portrait to add a friend. If all five spots are taken, pick who to swap. Select a checked portrait or a pet on the skyline to change it, add another of the same kind, edit its dialogue or send it home. **Skins folder** and **Reload skins** are at the bottom.
 - **Games:** start, switch or stop games and see your scores and personal bests. After the fifth penalty, choose **Play again** for another round.
 - **Dialogue:** pick a character and a situation. Select a line to preview it, or type [one of your own](#your-own-lines).
 - **Preferences:** adjust the options below. **Reset preferences…** asks first, follows the system theme again and turns off startup at sign-in. It keeps your line-up, custom lines and personal bests.
@@ -162,7 +162,7 @@ Ponkotsu comes with 17 characters. Pick one in **Settings → Characters** or fr
 
 ### Your own lines
 
-In **Settings → Dialogue**, pick a character and a situation (such as "When poked"). The bubble shows your line as you type, including an example of how names fill in. Choose **Add** to save it. Only that character says it, and in that situation about 3 lines in 10 will be yours. Nothing it already says is removed. The **On windows** situations come up while characters are on your windows, and climbing only when **Climb onto windows** is on. Your lines are saved in `custom-lines.json` in Ponkotsu's data folder, next to the `skins` folder. See [Customise what a character says](docs/skins.md#customise-what-a-character-says) for more.
+In **Settings → Dialogue**, pick a character and a situation (such as "When poked"). The bubble shows your line as you type, including an example of how names fill in. Choose **Add** to save it. Everyone wearing that skin can say it, and in that situation about 3 lines in 10 will be yours. Nothing it already says is removed. The **On windows** situations come up while characters are on your windows, and climbing only when **Climb onto windows** is on. Your lines are saved in `custom-lines.json` in Ponkotsu's data folder, next to the `skins` folder. See [Customise what a character says](docs/skins.md#customise-what-a-character-says) for more.
 
 For more than new lines (a new look, chats or a personality), make a [custom skin](#custom-skins) with its own `skin.json`.
 
@@ -172,7 +172,9 @@ Want a different duck, or not a duck at all? A skin is a folder with a `skin.jso
 
 1. Choose **Skins folder** in **Settings → Characters**, or **Open skins folder** from the tray menu.
 2. Copy your skin's folder into it. Not sure where to start? Copy one of the bundled skins from [`skins/`](skins) and edit it.
-3. Choose **Reload skins** in **Characters**. Look under **Yours**, or find the character by name. The tray's **Change everyone to → Reload skins** also works.
+3. Choose **Reload skins** in **Characters**. The tray's **Change everyone to → Reload skins** also works.
+
+Your skins appear under **Yours** by default. A [local pack](docs/skins.md#where-skins-live) can appear under **Built-in** without being part of the installer. Search under **All** to find either kind.
 
 Pixel-art skins can stay crisp with `pixelArt`, and `grab` sets where a picked-up character hangs from ([skin.json fields](docs/skins.md#skinjson)).
 

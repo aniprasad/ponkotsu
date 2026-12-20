@@ -38,11 +38,11 @@ cargo test --locked                                  # Rust unit tests (screen l
 
 `tools/sim/` runs the real engine (`src/engine/`) in Node, without the app, a
 window or a browser: a minimal fake DOM, a fake clock that the scenario
-advances, one fake 2560×1392 screen with no window tracking, and six of the
-bundled skins (Ice Pack, Capybara, Rubber Duck, Pixel, Mallard and Fluff)
-through the real skin parser. With a seed, `Math.random` and the wall clock
-are fixed too, so a run is exactly reproducible. Ten simulated minutes take a
-second or two.
+advances and, by default, one fake 2560×1392 screen with no window tracking.
+Both traces load Ice Pack, Capybara, Rubber Duck, Pixel and Mallard through
+the real skin parser. `trace2` adds Fluff during the run. With a seed,
+`Math.random` and the wall clock are fixed too, so a run is exactly
+reproducible. Ten simulated minutes take a second or two.
 
 ```sh
 node tools/sim/run.mjs trace2 --seed 3 --minutes 10
@@ -61,12 +61,15 @@ node tools/sim/run.mjs trace2 --seed 3 --minutes 10
   user stepping away and coming back. 20 minutes by default, hashed every
   0.5 s.
 - **`node tools/sim/run.mjs play --seed 3`**: focused assertions instead of a
-  trace. Checks an interrupted chat, a shared nap, a parade, remembering a
-  helper among identical skins, an invitation, Taskbar Toss (aim, hitting
+  trace. Uses Night Owl and Corgi Pup too. Checks an interrupted chat, a shared
+  nap, a parade, remembering a helper among identical skins, an invitation
+  on a second screen, Taskbar Toss (aim, hitting
   the stack past a window, scoring, restacking and cancellation), Crown Tag
   (solo turns, dragging, hits, misses, pause, timeout and removal),
   Penalty Shootout (goals, saves, wide shots, screen changes, full time
-  and replay), switching games and score notifications.
+  and replay), switching games and score notifications. It also checks
+  that personal bests survive a lower-scoring replay and a simulated
+  restart, starting from a v2 save with two identical characters.
 
 The hash covers every character's activity, exact position (and in `trace2`
 its speed), headache meter and bubble, the open chats, the parade, the number
@@ -76,8 +79,7 @@ few seeds before and after it: every `final` hash must match. When a change is
 meant to alter behaviour, the hashes change, and the simulator is still handy
 for checking the new behaviour quickly.
 
-- The hash also covers what the six skins say, so editing their lines changes
-  it too.
+- Editing the participating skins' lines can change the hash too.
 - **Use a negative control** before trusting a "nothing changed": make a tiny
   change on purpose (say a friction value in `src/engine/tuning.ts`), and
   check that the hash does change. It proves the run really used the code
@@ -90,9 +92,9 @@ for checking the new behaviour quickly.
   `debug` object, see [architecture.md](architecture.md#engine-srcengine)),
   advance time with `run(seconds)`, and print one line of JSON. Call
   `debug.setNight(0)` unless the scenario is about the late-night behaviour.
-- It doesn't cover several screens or sitting on windows (they're stubbed
-  out, though `debug.setScreens` and `debug.setWindows` can fake them), real
-  drawing or its CPU cost, or anything on the Rust side.
+- `play` uses `debug.setScreens` and `debug.setWindows` to fake displays and
+  a window under a shot. The simulator doesn't exercise native display or
+  window tracking, real drawing or its CPU cost, or anything on the Rust side.
 
 ## Testing in the running app
 

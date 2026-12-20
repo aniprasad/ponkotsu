@@ -95,7 +95,7 @@ my-duck/
 | `facing` | no | `"front"` | `"front"`, `"left"` or `"right"`: which way the images look. Side-facing skins are mirrored when walking the other way. |
 | `shadow` | no | `true` | Whether Ponkotsu draws a soft shadow on the floor under the duck. |
 | `pixelArt` | no | `false` | Draw the skin crisply, for pixel art: no rotation or squash and stretch, positions snapped to whole screen pixels, and no smoothing when the images are scaled. Motion is shown with whole-pixel shifts instead. Bubbles and other effects look the same. |
-| `states` | yes | | Images for each state (below). Each value is one path or a list of frames. |
+| `states` | yes | | Images for each state (below). Each value is one path or a list of 1 to 64 frames. |
 | `fps` | no | `6` per state | Frames per second for states with several frames, e.g. `{ "walk": 6 }`. Up to 60. |
 | `eyes` | no | | Pupils drawn by Ponkotsu, so they can follow the cursor (below). |
 | `character` | no | unknown | What the character is and its headache prop ([below](#character)). |
@@ -127,7 +127,7 @@ rectangle as the grab area.
 |---|---|---|
 | `idle` | Standing around. **Required.** | |
 | `blink` | Blinking. | idle |
-| `walk` | Waddling along the taskbar. 2 or more frames, one step each (see below). | idle (Ponkotsu bobs it) |
+| `walk` | Waddling along the taskbar. For alternating steps, give it two or more frames (see below). | idle (Ponkotsu bobs it) |
 | `talk` | Chatting with another duck (beak open). | idle |
 | `confused` | Head tilt, "?" moments. | idle |
 | `headache` | After too many pokes or a CPU spike. | idle |
@@ -202,8 +202,8 @@ Ponkotsu can't use is skipped with a warning (see
 | `kind` | unknown | What it is, in a word or two: `"duck"`, `"rubber duck"`, `"capybara"`. Other characters' chats can pick their partners by kind (`"with": "duck"`). It is lowercased. |
 | `prop` | none | Its headache prop, such as `"ice pack"` or `"yuzu"`, for lines like "my {prop} is melting". `null` or missing means it has none. |
 
-A character with an unknown kind still chats, but only in chats that are
-`"with": "any"`.
+A character without a `kind` can still start chats. Others can address it
+by skin id or use `"with": "any"`.
 
 ### Personality
 
@@ -263,7 +263,8 @@ chat with an empty line or an unknown placeholder is skipped with a warning,
 because dropping just that line would mix up whose turn it is.
 An unknown `after` is ignored with a warning, keeping the conversation.
 Poking or picking up a speaker interrupts the chat and cancels the plan.
-Parade invitations wait for the usual break between parades.
+Ponkotsu skips parade invitations during a parade, during the break between
+parades and while the characters are dozing off because you're away.
 
 ### Placeholders
 
@@ -324,7 +325,7 @@ column says who `{other}` is; in categories without one, lines that use
 | `lost` | It's the leader and forgot where it was going. | |
 | `lateNight` | Now and then late at night (11 pm to 5 am on your clock); night owls more often. | |
 | `muse` | It thinks out loud while standing around. | |
-| `bye` | It's removed (tray or right-click menu). | the nearest friend |
+| `bye` | You choose **Send home** in **Settings → Characters** or **Remove** in the tray or right-click menu. | the nearest friend on the same surface |
 | `welcomeBack` | You're back at your PC after being away (5 minutes without keyboard or mouse input): one or two characters say hello, at most once every 10 minutes. Needs "Notice when I'm away". | |
 | `breakNudge` | After a long stretch of use without a break (90 minutes by default; 30, 45 or 60 if chosen in Settings), one character suggests one, at most once per that interval. Needs "Gentle break reminders". | |
 | `windowLand` | It lands on top of a window you dropped or threw it onto. | |
@@ -357,9 +358,9 @@ The easy way is the settings window:
 3. Choose **Add** (or press Enter). It's saved and used at
    once, by every character wearing that skin. **Delete** removes it again.
 
-- Your lines are added to the character's own lines and to Ponkotsu's default
-  lines; nothing built in is removed. They're picked more often than the
-  default lines, so you'll actually see them.
+- Your lines join the character's own lines and Ponkotsu's defaults. When
+  there's a line of yours that fits and wasn't just said, Ponkotsu picks
+  from your lines about 3 times in 10.
 - The situations are grouped: **On its own**, **With you**, **With friends**
   and **On windows**. The window situations (climbing onto a window, landing
   on one, up on one, riding a moving one, falling off and hopping down) only
@@ -407,7 +408,7 @@ folder name: it becomes a new skin in the menus.
 - Invalid skins show up greyed out in the tray's **Change everyone to** menu
   as "*name* (invalid)". Your skin keeps working if only some poses are
   broken: those fall back to idle.
-- Problems in `pixelArt`, `grab`, `character`, `personality`, `lines` or
+- Problems in `library`, `pixelArt`, `grab`, `character`, `personality`, `lines` or
   `chats` never make a skin invalid: the part Ponkotsu can't use is skipped.
 - Lines in `custom-lines.json` that can't work (an unknown category or
   placeholder, or `{other}` where nobody else is involved) are skipped with a
@@ -417,7 +418,11 @@ folder name: it becomes a new skin in the menus.
 
 ## Sharing skins
 
-Skins are just folders: zip yours and share it.
+To back up a skin, zip its folder with `skin.json` and the images inside.
+To restore it, unpack the folder into [your skins folder](#where-skins-live)
+and choose **Settings → Characters → Reload skins**. Lines added in
+**Dialogue** live separately in `custom-lines.json`. Only share a pack if
+you have permission to redistribute its contents.
 
 ## Adding a bundled character
 
@@ -451,6 +456,9 @@ rules are checked automatically.
 - **`design/voice.mjs`** parses every bundled `skin.json` with the app's own
   parser and checks the voices against the rules below, including how many
   lines each category has (the target ranges are `WANTED` in the script).
+- Add the new id and a short personality description to `PROFILES` in
+  `src/settings-ui/characters.ts`. Its order sets the order of the bundled
+  portraits in **Characters**. Update the README's cast list and counts too.
 - Each render uses its own throwaway browser profile, so several builds can
   render at once. The Ice Pack build also writes the app and tray icons
   (`design/icon/`); its header says how to refresh `src-tauri/icons/`.

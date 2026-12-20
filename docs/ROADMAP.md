@@ -89,8 +89,8 @@ back on needs:
    - The app data paths in [skins.md](skins.md#where-skins-live):
      `~/Library/Application Support/dev.ponkotsu.desktop/skins/` (macOS) and
      `~/.local/share/dev.ponkotsu.desktop/skins/` (Linux).
-   - Where a setting can't work, the settings window already says "Not
-     available on this system" (see the gaps below).
+   - **Settings → Preferences** already disables unsupported switches and
+     explains why (see the gaps below).
 5. **Known gaps there:**
    - one screen only, and no sitting on windows or climbing (window tracking,
      `windows_watch.rs`, is Windows-only);
