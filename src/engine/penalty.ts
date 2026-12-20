@@ -12,7 +12,8 @@ const C = T.penalty;
 const ball = { x: C.ballX, y: C.radius + 2 };
 const half = C.width / 2;
 const restY = C.line + C.keeper / 2;
-const scoreBottom = C.line + C.height + C.aimMargin + 22;
+const maxAimY = C.line + C.height + C.aimMargin;
+const scoreBottom = maxAimY + 22;
 const scoreHeight = 64;
 const progress = (k: number) => clamp(k, 0, 1);
 const smooth = (k: number) => k * k * (3 - 2 * k);
@@ -275,7 +276,7 @@ export class PenaltyShootout {
   aim(point: Point): void {
     const x = (point.x - this.target) / this.scale;
     const y = (this.floor - point.y) / this.scale;
-    if (Math.abs(x) > half + C.aimMargin || y < 0 || y > C.height + C.line + C.aimMargin) {
+    if (Math.abs(x) > half + C.aimMargin || y < 0 || y > maxAimY) {
       this.aimPoint = null;
       if (!this.guide.hidden) this.guide.hidden = true;
       if (this.tip.textContent !== "Drag into the goal to aim") this.tip.textContent = "Drag into the goal to aim";
@@ -400,7 +401,9 @@ export class PenaltyShootout {
       p.x = lerp(p.x, sign(p.x) * (half + C.aimMargin), after);
       p.y = lerp(p.y, -C.radius, after * after);
     } else if (kick.result === "Over!") {
-      p.y += 60 * after;
+      // Carry on above the bar without disappearing behind the scoreboard.
+      p.x += C.aimMargin * after;
+      p.y = lerp(p.y, maxAimY, after);
     }
   }
 

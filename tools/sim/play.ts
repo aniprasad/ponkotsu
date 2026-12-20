@@ -319,10 +319,15 @@ dispatchWindow("pointerup", aimAt(-158, 74));
 run(0.9);
 assert.match(penalty.label.textContent, /Wide/);
 run(1);
-dispatchWindow("pointerup", aimAt(24, 155));
+dispatchWindow("pointerup", aimAt(24, 175));
 run(0.9);
 assert.match(penalty.label.textContent, /Over/);
-run(1);
+run(0.4);
+const ballY = -Number(penalty.football.style.props.get("transform").match(/, ([-\d.]+)px/)[1]);
+const signY = Number.parseFloat(penalty.pitch.style.props.get("--score-bottom"));
+const { line, height, radius } = debug.tuning.penalty;
+assert.ok(ballY > line + height && ballY + radius < signY, "high misses stay above the bar and below the score");
+run(0.6);
 assert.equal(penalty.target, posts);
 assert.deepEqual(engine.game(), round(1, 4));
 
