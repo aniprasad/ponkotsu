@@ -532,6 +532,7 @@
 
 .penalty-ball,
 .penalty-aim,
+.penalty-impact,
 .penalty-board .toss-dot {
   position: absolute;
   top: 0;
@@ -575,8 +576,21 @@
   color: #ff7863;
 }
 
+.penalty-impact {
+  width: 74px;
+  height: 74px;
+  background: repeating-conic-gradient(#fff 0 6deg, transparent 6deg 45deg);
+  mask-image: radial-gradient(transparent 35%, black 37% 65%, transparent 68%);
+}
+
+.penalty-impact.goal {
+  background: repeating-conic-gradient(#ffdf63 0 9deg, transparent 9deg 36deg);
+}
+
 .penalty-sign {
-  bottom: calc(var(--goal-height) + var(--line) + 64px);
+  bottom: var(--score-bottom);
+  transform-origin: bottom center;
+  transform: translateX(-50%) scale(var(--score-zoom));
   z-index: 2;
   box-sizing: border-box;
   padding: 5px 10px 6px;

@@ -195,8 +195,9 @@ the draft release, on Windows 10 and Windows 11:
   and a lone character gets the crown back after a short wait. The score
   and crown should let clicks through and leave room for speech;
 - **Penalty Shootout**: drag from a pet, hold on a corner, switch sides and
-  release. Check the ball reaches the ring, the keeper can save a held shot,
-  and high and wide shots miss. Try one pet and five. The goal stays put
+  release. Check the ball reaches the ring, a save at either post sends it
+  back out and high and wide shots miss. Try one pet and five. On a narrow
+  screen the score should stay readable above high shots. The goal stays put
   even when a spectator takes the next kick. Pause mid-flight, cancel an
   aim without using a shot, and check normal dragging returns at full time;
 - poking, dragging, throwing, dropping a character onto another screen and
