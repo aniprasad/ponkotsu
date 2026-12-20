@@ -171,13 +171,16 @@ jobs:
         uses: actions/github-script@v9
         env:
           RELEASE_ID: ${{ needs.draft-release.outputs.release-id }}
+          TAG: ${{ needs.draft-release.outputs.tag }}
         with:
           script: |
             const { owner, repo } = context.repo;
+            // The tag name goes along: GitHub clears a draft's tag name when an update leaves it out.
             const { data: release } = await github.rest.repos.updateRelease({
               owner,
               repo,
               release_id: Number(process.env.RELEASE_ID),
+              tag_name: process.env.TAG,
               target_commitish: context.sha,
             });
             core.notice(`The draft release now has the installers of ${context.sha.slice(0, 7)}: ${release.html_url}`);
