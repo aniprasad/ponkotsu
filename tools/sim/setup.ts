@@ -4,7 +4,7 @@ import { advance, now } from "./env";
 import { readFileSync } from "node:fs";
 import { DEFAULT_PERSONALITY, STATE_NAMES, parseManifest, type Skin } from "../../src/skins";
 import { grabProblem } from "../../src/skins/manifest";
-import { DUCK_LIMITS, startEngine } from "../../src/engine";
+import { DUCK_LIMITS, startEngine, type GameState } from "../../src/engine";
 
 // run.mjs starts the bundled scenario with the repository root as its working directory.
 const ROOT = `${process.cwd().replace(/\\/g, "/")}/skins`;
@@ -124,11 +124,13 @@ export function start(ids: (string | Skin)[], options?: Record<string, unknown>)
   // SIM_OPTIONS='{"sizeScale":1.2}' runs any scenario with those engine options (unless it passes its own).
   options ??= process.env.SIM_OPTIONS ? JSON.parse(process.env.SIM_OPTIONS) : undefined;
   const root = (globalThis as any).document.createElement("div");
+  const gameChanges: (GameState | null)[] = [];
   const engine = startEngine({
     overlay: overlay as never,
     root,
     ducks: ids.map((id) => (typeof id === "string" ? skins[id] : id)),
     limits: DUCK_LIMITS,
+    onGameChange: (game: GameState | null) => gameChanges.push(game),
     ...(options ? { options } : {}),
   } as never);
   const debug = (engine as any).debug;
@@ -152,5 +154,5 @@ export function start(ids: (string | Skin)[], options?: Record<string, unknown>)
     run(0.5);
   };
   const lines = (from: number) => said.slice(from).map((s) => `${s.t.toFixed(1)} ${s.skin}(${s.activity}${s.ambient ? ",amb" : ""}): ${s.text}`);
-  return { engine, debug, W, said, run, park, lines };
+  return { engine, debug, W, said, gameChanges, run, park, lines };
 }

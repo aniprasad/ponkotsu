@@ -123,9 +123,6 @@ back on needs:
 
 ## Follow-ups
 
-- **Penalty Shootout:** after trying Crown Tag, try five shots at a little
-  goal on the taskbar. Launch one character past a keeper who glances
-  towards its dive. Use the same overlay, without opening a game window.
 - **A browser playground:** try Ponkotsu without installing it. The
   [demo's pretend desktop](../design/demo/README.md) already runs the real
   engine with a stand-in backend. Give it live controls for picking friends,

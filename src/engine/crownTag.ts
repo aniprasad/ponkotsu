@@ -2,6 +2,7 @@
 import type { Duck } from "./duck";
 import type { Area } from "./surfaces";
 import { TUNING as T } from "./tuning";
+import type { GameState } from "./types";
 import { clamp, pick, rand } from "./util";
 import { div, style, type Box } from "./view";
 import type { World } from "./world";
@@ -12,6 +13,7 @@ function playable(duck: Duck): boolean {
 }
 
 export class CrownTag {
+  readonly id = "crownTag";
   /** The score stays with the last player during a solo wait, but there's no crown to tag. */
   carrier: Duck | null = null;
   private waiting = false;
@@ -26,11 +28,15 @@ export class CrownTag {
   private readonly crownBox: Box;
   private readonly signBox: Box = { left: 0, top: 0, width: 0, height: 0 };
 
-  constructor(private readonly world: World, layer: HTMLElement) {
+  constructor(private readonly world: World, layer: HTMLElement, private readonly changed: () => void) {
     this.sign.append(this.label, this.time);
     this.board.append(this.crown, this.sign);
     layer.append(this.board);
     this.crownBox = { left: 0, top: 0, width: this.crown.offsetWidth, height: this.crown.offsetHeight };
+  }
+
+  state(): GameState {
+    return { id: this.id, score: this.score, streak: this.streak };
   }
 
   get target(): Duck | null {
@@ -51,15 +57,22 @@ export class CrownTag {
     this.until = t + (this.waiting ? rand(T.crownTag.soloGap) : T.crownTag.duration);
   }
 
+  private breakStreak(): void {
+    if (!this.streak) return;
+    this.streak = 0;
+    this.changed();
+  }
+
   poke(duck: Duck, t: number): void {
     // A release can arrive just after the deadline but before the next engine tick.
     if (duck !== this.target || t >= this.until) {
-      this.streak = 0;
+      this.breakStreak();
       return;
     }
     this.score++;
     this.streak++;
     this.move(t);
+    this.changed();
   }
 
   /** When idle, wake only for the next whole second on the clock or the end of a solo wait. */
@@ -67,7 +80,7 @@ export class CrownTag {
     if (!this.carrier || !playable(this.carrier)) {
       this.move(t);
     } else if (t >= this.until) {
-      if (!this.waiting) this.streak = 0;
+      if (!this.waiting) this.breakStreak();
       this.move(t);
     }
     if (!this.carrier) {

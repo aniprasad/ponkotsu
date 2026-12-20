@@ -34,6 +34,7 @@ Ponkotsu is a free, open-source desktop pet for **Windows 10 and 11**. Its 17 ch
 - ✋ **Pick it up and throw it.** Drag a character and it dangles and swings from your cursor. Let go, or fling it, and it bounces off the screen edges and lands with a squash.
 - 🥤 **Taskbar Toss.** Turn it on from the tray, pull a character back, aim along the dots and let go. See how many paper cups you can knock down in one throw.
 - 👑 **Crown Tag.** Poke the character wearing the golden crown before it jumps to someone else. How long a streak can you keep?
+- ⚽ **Penalty Shootout.** Five shots, one keeper. Watch which way it looks and land your pet on the other side of the goal.
 - 🖥️ **All your screens.** Every screen gets its own floor along the bottom, on top of its taskbar if it has one. New characters drop in on your main screen unless a friend invites them over. Drag or throw one to another screen and it lives there. Now and then they walk across to the next screen if its floor is at the same height, or hop down if it's lower. A higher one makes them turn back. Unplug a screen and its characters come back to the main one.
 - 🪟 **Sits on your windows.** Drop or throw a character onto the top of a window and it sits, naps, muses or strolls along up there. Most app windows work, as long as they aren't maximised or full-screen and have some room above them. Drag the window and the character rides along. It falls off if the window is closed, minimised, maximised or covered, and after a few minutes it hops down by itself. It keeps clear of the minimise, maximise and close buttons. Turn on **Climb onto windows by themselves** in [Settings](#settings) and now and then one hops up by itself, never onto the window you're using.
 - 👀 **Keeps an eye on you.** Eyes follow your cursor when you get close.
@@ -75,12 +76,13 @@ Everything else lives in the tray icon's menu:
 | **Change everyone to** | Turns everyone into the same character. **Reload skins**, at the bottom, picks up new or changed skins. |
 | **Taskbar Toss** / **End Taskbar Toss** | Starts a round of [Taskbar Toss](#taskbar-toss), or clears the cups and brings back normal dragging. |
 | **Crown Tag** / **End Crown Tag** | Starts or ends [Crown Tag](#crown-tag). You can play even with just one character. |
+| **Penalty Shootout** / **End Penalty Shootout** | Take [five shots at goal](#penalty-shootout) on your taskbar. |
 | **Pause** / **Resume** | Freezes everyone and lets clicks pass through them, handy for presentations and screen sharing |
 | **Settings…** | Opens the [settings window](#settings) |
 | **Open skins folder** | Opens the folder where custom skins live |
 | **Quit Ponkotsu** | Bye, everyone 👋 |
 
-Starting either game ends the other. **Pause** freezes the game too. Your score lasts until you end the game, switch games or quit.
+One game at a time. **Pause** freezes the game too. Starting another game or quitting ends the round. Ponkotsu remembers your best throw, longest streak and most goals locally.
 
 ### Taskbar Toss
 
@@ -93,6 +95,12 @@ Knock out a bottom cup and the ones it supports tumble too. Clear all six and an
 Poke the **character**, not the crown, within three seconds. Each hit scores a point and sends the crown to a different character. Poke the wrong one and you've just annoyed it! That or running out of time breaks your streak, but you keep your points.
 
 With just one character, the crown disappears for a moment between turns. Wait for it to come back: poking too soon breaks your streak too. Dragging and throwing still work as usual and don't score. The crown and score let clicks through.
+
+### Penalty Shootout
+
+The keeper looks towards the half it will defend. Pull a character back, aim the landing marker at the **other half** and let go. Only the first landing counts. Hit a wall or land outside the goal and it’s wide, even if you slide in afterwards.
+
+You get five attempts. The keeper borrows a pet’s look, not its place in your line-up, so you can play with just one character. The net and scoreboard let clicks through.
 
 ### Settings
 

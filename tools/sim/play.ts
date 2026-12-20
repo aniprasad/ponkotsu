@@ -2,13 +2,15 @@
 import { dispatchWindow } from "./env";
 import assert from "node:assert/strict";
 import { errorsSeen, makeSkin, pointer, skins, start } from "./setup";
+import { DUCK_LIMITS } from "../../src/engine/types";
+import { loadSettings, recordBest } from "../../src/settings";
 
 const owl = makeSkin("night-owl");
 const corgi = makeSkin("corgi-pup");
 owl.chats = owl.chats.filter((c) => c.with === "fluff");
 corgi.chats = corgi.chats.filter((c) => c.after === "parade");
 const helper = makeSkin("fluff", { personality: { comforting: 3 } });
-const { engine, debug, W, park, run, said } = start([owl, helper, corgi, "fluff"]);
+const { engine, debug, W, park, run, said, gameChanges } = start([owl, helper, corgi, "fluff"]);
 debug.setNight(0);
 run(5);
 
@@ -78,10 +80,11 @@ assert.ok(engine.removeDuck(c.id) && engine.removeDuck(twin.id));
 assert.ok(!engine.removeDuck(a.id));
 
 debug.setWidth(960);
-debug.setScreens([0, 960].map((x) => {
+const screens = [0, 960].map((x) => {
   const rect = { x, y: 0, width: 960, height: W.floor() };
   return { id: String(x), primary: x === 0, scale: 1, workArea: rect, bounds: rect };
-}));
+});
+debug.setScreens(screens);
 debug.launch(0, 1110, W.floor() - 5);
 run(1);
 park([1110]);
@@ -97,14 +100,15 @@ run(3);
 // A window under the descending arc must not catch the shot.
 debug.setWindows([{ id: 1, eligible: true, rect: { x: 410, y: W.floor() - 105, width: 480, height: 100 } }]);
 park([150]);
+assert.deepEqual(gameChanges, []);
 engine.setToss(true);
 assert.ok(!engine.hitTest(W.toss.target, W.floor() - 30));
-function pull() {
-  const { x, y } = a.headOnScreen();
-  a.view.el.dispatch("pointerdown", pointer(x, y));
-  dispatchWindow("pointermove", pointer(x - 90, y));
+function pull(duck = a, dx = -90) {
+  const { x, y } = duck.headOnScreen();
+  duck.view.el.dispatch("pointerdown", pointer(x, y));
+  dispatchWindow("pointermove", pointer(x + dx, y));
   run(1 / 60);
-  return pointer(x - 90, y, 0);
+  return pointer(x + dx, y, 0);
 }
 const up = pull();
 const dots = W.toss.dots.filter((dot: HTMLElement) => !dot.hidden);
@@ -122,6 +126,8 @@ assert.equal(W.toss.standing, 0);
 run(2);
 assert.equal(W.toss.standing, 6);
 assert.equal(W.toss.score, 6);
+assert.deepEqual(gameChanges[1], { id: "toss", score: 0, throws: 1, lastThrow: 0 });
+assert.deepEqual(gameChanges.at(-1), { id: "toss", score: 6, throws: 1, lastThrow: 6 });
 
 pull();
 engine.setPaused(true);
@@ -195,10 +201,12 @@ run(6);
 poke(second);
 assert.equal(tag.score, 3);
 assert.equal(tag.streak, 1);
+assert.deepEqual(gameChanges.at(-1), { id: "crownTag", score: 3, streak: 1 });
 assert.equal(tag.target, second);
 engine.setPaused(false);
 run(2.2);
 assert.equal(tag.streak, 0);
+assert.deepEqual(gameChanges.at(-1), { id: "crownTag", score: 3, streak: 0 });
 assert.equal(tag.target, first);
 assert.ok(engine.removeDuck(first.id));
 assert.equal(tag.target, second);
@@ -206,7 +214,153 @@ engine.setCrownTag(false);
 assert.equal(tag.board.parent, null);
 engine.setCrownTag(true);
 assert.equal(W.crownTag.score, 0);
+
+// Penalty Shootout: a keeper is scenery, never an extra player or hit area.
+const player = W.ducks[0];
+const startRound = gameChanges.length;
+const round = (score: number, shots: number) => ({ id: "penalty", score, shots, finished: shots === 5 });
+park([150]);
+const crown = W.crownTag;
+engine.setGame("penalty");
+const penalty = W.penalty;
+assert.equal(crown.board.parent, null);
+assert.ok(!engine.isCrownTagEnabled() && !engine.isTossEnabled());
+assert.equal(engine.duckCount(), 1);
+assert.ok(!engine.hitTest(penalty.target, W.floor() - 40));
+assert.equal(penalty.eyes.childElementCount, player.skin.states.idle.eyes.length);
+const original = player.skin;
+engine.setDuckSkin(player.id, skins.pixel);
+assert.ok(!penalty.glance.hidden && !penalty.eyes.childElementCount);
+engine.setDuckSkin(player.id, original);
+engine.game()!.score = 99;
+assert.deepEqual(engine.game(), round(0, 0));
+engine.setGame("penalty");
+engine.setToss(false);
+engine.setCrownTag(false);
+
+// Pokes, other falls, cancelled pulls and changes of screen must never consume shots.
+poke(player);
+assert.ok(player.meter > 0);
+debug.launch(0, penalty.target + 50, W.floor() - 100);
+run(1);
+park([150]);
+debug.launch(0, 150, W.floor() - 100);
+dispatchWindow("pointerup", pull(player, -2));
+run(1);
+dispatchWindow("pointercancel", pull(player));
+run(1);
+pull(player);
+engine.setPaused(true);
+assert.equal(player.view.el.captured, null);
+engine.setPaused(false);
+run(1);
+const cancelled = pull(player);
+debug.setWidth(1000);
+dispatchWindow("pointerup", cancelled);
+assert.ok(penalty.landing.hidden && penalty.dots.every((dot: HTMLElement) => dot.hidden));
+run(1);
+assert.deepEqual(gameChanges.slice(startRound), [round(0, 0)]);
+
+// At x=150 on this screen, an 84px pull lands left of centre, 93px right.
+function shoot(open: boolean): void {
+  const right = open ? penalty.side < 0 : penalty.side > 0;
+  const up = pull(player, right ? -93 : -84);
+  const marker = Number.parseFloat(penalty.landing.style.left) + penalty.area.x0;
+  assert.ok(!penalty.landing.hidden && Math.abs(marker - penalty.target) < penalty.width / 2);
+  assert.equal(marker > penalty.target, right);
+  dispatchWindow("pointerup", up);
+}
+park([150]);
+debug.setWidth(960);
+shoot(true);
+run(0.1);
+engine.setPaused(true);
+const midDive = penalty.keeper.style.props.get("transform");
+run(2);
+assert.equal(penalty.keeper.style.props.get("transform"), midDive);
+assert.deepEqual(engine.game(), round(0, 0));
+engine.setPaused(false);
+run(2);
+assert.deepEqual(engine.game(), round(1, 1));
+park([150]);
+shoot(false);
+run(2);
+assert.match(penalty.label.textContent, /Saved/);
+park([150]);
+dispatchWindow("pointerup", pull(player, -78)); // Short, then slides into the goal.
+run(2);
+assert.match(penalty.label.textContent, /Wide/);
+park([150]);
+dispatchWindow("pointerup", pull(player, -135)); // Wall bounce.
+run(2);
+
+// Move to a second display, then finish the round and leave the final score in place.
+debug.setScreens(screens);
+debug.launch(0, 1110, W.floor() - 5);
+run(1);
+park([1110]);
+shoot(true);
+assert.equal(penalty.area.id, "960");
+run(2);
+assert.match(penalty.label.textContent, /Full time/);
+dispatchWindow("pointerup", pull(player));
+run(3);
+assert.deepEqual(engine.game(), round(2, 5));
+assert.deepEqual(gameChanges.slice(startRound), [
+  round(0, 0), round(1, 1), round(1, 2), round(1, 3), round(1, 4), round(2, 5),
+]);
+
+// Replay with five players, shooting from the right. Only the keeper can block the goal.
+debug.setScreens(null);
+engine.setGame("penalty");
+assert.equal(penalty.board.parent, null);
+const replay = W.penalty;
+for (const skin of Object.values(skins).slice(0, 4)) assert.ok(engine.addDuck(skin));
+run(3);
+park([810, 600, 450, 285, 175]);
+debug.setWidth(960);
+dispatchWindow("pointerup", pull(player, replay.side < 0 ? 84 : 93));
+run(2);
+assert.deepEqual(engine.game(), round(1, 1));
+
+// Removal, resizing and switching games disarm both pulls and unresolved shots.
+park([150, 300, 450, 600, 750]);
+const held = W.ducks[4];
+pull(held);
+assert.ok(engine.removeDuck(held.id));
+assert.equal(held.view.el.captured, null);
+dispatchWindow("pointerup", pull(player));
+run(0.1);
+debug.setWidth(1000);
+run(2);
+dispatchWindow("pointerup", pull(player));
+assert.ok(engine.removeDuck(player.id));
+run(2);
+assert.deepEqual(engine.game(), round(1, 1));
+pull(W.ducks[0]);
+engine.setToss(true);
+assert.equal(replay.board.parent, null);
+assert.deepEqual(engine.game(), { id: "toss", score: 0, throws: 0, lastThrow: 0 });
+engine.setGame(null);
+assert.equal(gameChanges.at(-1), null);
+engine.setGame("penalty");
+const board = W.penalty.board;
+pull(W.ducks[0]);
+const last = W.ducks[0];
 engine.destroy();
-assert.ok(!engine.isCrownTagEnabled());
+assert.equal(last.view.el.captured, null);
+assert.equal(board.parent, null);
+assert.equal(engine.game(), null);
+
+// Follow the score events through an older save, a lower-scoring replay and a restart.
+let saved = JSON.stringify({ version: 2, ducks: ["fluff", "fluff"] });
+Object.defineProperty(globalThis, "localStorage", {
+  value: { getItem: () => saved, setItem: (_key: string, value: string) => { saved = value; } },
+});
+const settings = loadSettings(DUCK_LIMITS);
+for (const game of gameChanges) if (game) recordBest(settings, game);
+const restored = loadSettings(DUCK_LIMITS);
+assert.deepEqual(restored.bests, { toss: 6, crownTag: 2, penalty: 2 });
+assert.deepEqual(restored.ducks, ["fluff", "fluff"]);
 assert.deepEqual(errorsSeen, []);
-console.log(JSON.stringify({ friends: true, toss: true, crownTag: true, errors: errorsSeen }));
+console.log(JSON.stringify({ friends: true, toss: true, crownTag: true, penalty: true, errors: errorsSeen }));

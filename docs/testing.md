@@ -64,8 +64,9 @@ node tools/sim/run.mjs trace2 --seed 3 --minutes 10
   trace. Checks an interrupted chat, a shared nap, a parade, remembering a
   helper among identical skins, an invitation, Taskbar Toss (aim, hitting
   the stack past a window, scoring, restacking and cancellation), Crown Tag
-  (solo turns, dragging, hits, misses, pause, timeout and removal), and
-  switching between the two games.
+  (solo turns, dragging, hits, misses, pause, timeout and removal),
+  Penalty Shootout (goals, saves, wide shots, screen changes, full time
+  and replay), switching games and score notifications.
 
 The hash covers every character's activity, exact position (and in `trace2`
 its speed), headache meter and bubble, the open chats, the parade, the number
@@ -187,6 +188,9 @@ the draft release, on Windows 10 and Windows 11:
   Check that the clock stops during pause, a wrong poke breaks the streak,
   and a lone character gets the crown back after a short wait. The score
   and crown should let clicks through and leave room for speech;
+- **Penalty Shootout**: check the landing marker, score on the open side,
+  get saved on the other, and check the result after five attempts. A
+  cancelled drag must not use a shot. Try with one pet and with five;
 - poking, dragging, throwing, dropping a character onto another screen and
   onto a window, then dragging that window around;
 - every switch in Settings, **Reset settings to defaults**, and **Your lines**;

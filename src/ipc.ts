@@ -6,7 +6,7 @@
  */
 import { invoke } from "@tauri-apps/api/core";
 import { emitTo, listen, type UnlistenFn } from "@tauri-apps/api/event";
-import type { DuckInfo, EngineOptions } from "./engine/types";
+import type { DuckInfo, EngineOptions, GameId } from "./engine/types";
 import type { Rect } from "./geometry";
 import type { ScreenLayout, WindowSnapshot, WindowTracking } from "./overlay/types";
 import type { Character, LineCategory, Personality, SkinSource, Vec2 } from "./skins/types";
@@ -32,8 +32,7 @@ export type TrayAction =
   | { type: "remove-duck"; duckId: number }
   | { type: "set-all-skins"; skinId: string }
   | { type: "set-paused"; paused: boolean }
-  | { type: "toggle-toss" }
-  | { type: "toggle-crown-tag" }
+  | { type: "toggle-game"; game: GameId }
   | { type: "reload-skins" };
 
 /** What the tray menu shows; sent with `set_tray_state` after every change. */
@@ -42,10 +41,8 @@ export interface TrayState {
   ducks: TrayDuck[];
   /** Shows "Resume" instead of "Pause". */
   paused: boolean;
-  /** Shows "End Taskbar Toss" while the challenge is running. */
-  toss: boolean;
-  /** Shows "End Crown Tag" while the challenge is running. */
-  crownTag: boolean;
+  /** The active game's menu item becomes "End …". */
+  game: GameId | null;
   /** Enables the "Add" submenu. */
   canAdd: boolean;
   /** Enables the "Remove" submenu. */

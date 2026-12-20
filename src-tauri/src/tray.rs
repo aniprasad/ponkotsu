@@ -7,6 +7,7 @@
 //! ─
 //! Taskbar Toss / End Taskbar Toss
 //! Crown Tag / End Crown Tag
+//! Penalty Shootout / End Penalty Shootout
 //! Pause / Resume
 //! Settings…
 //! Open skins folder
@@ -46,6 +47,7 @@ mod item {
     pub const PAUSE: &str = "pause";
     pub const TOSS: &str = "taskbar-toss";
     pub const CROWN_TAG: &str = "crown-tag";
+    pub const PENALTY: &str = "penalty";
     pub const RELOAD_SKINS: &str = "reload-skins";
     pub const SETTINGS: &str = "settings";
     pub const OPEN_SKINS_FOLDER: &str = "open-skins-folder";
@@ -56,6 +58,14 @@ mod item {
     pub const REMOVE_PREFIX: &str = "remove:";
     /// "Change everyone to" entries; followed by the skin id.
     pub const CHANGE_ALL_PREFIX: &str = "change-all:";
+}
+
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub enum Game {
+    Toss,
+    CrownTag,
+    Penalty,
 }
 
 /// Payload of the `tray-action` event.
@@ -78,8 +88,9 @@ pub enum TrayAction {
     SetPaused {
         paused: bool,
     },
-    ToggleToss,
-    ToggleCrownTag,
+    ToggleGame {
+        game: Game,
+    },
     ReloadSkins,
 }
 
@@ -90,8 +101,7 @@ pub struct TrayState {
     /// The characters that are out, in order.
     pub ducks: Vec<TrayDuck>,
     pub paused: bool,
-    pub toss: bool,
-    pub crown_tag: bool,
+    pub game: Option<Game>,
     /// Enables the "Add" submenu.
     pub can_add: bool,
     /// Enables the "Remove" submenu.
@@ -127,6 +137,7 @@ struct TrayMenu {
     change_all: Submenu<Wry>,
     toss: MenuItem<Wry>,
     crown_tag: MenuItem<Wry>,
+    penalty: MenuItem<Wry>,
     pause: MenuItem<Wry>,
     inner: Mutex<TrayMenuInner>,
 }
@@ -144,6 +155,7 @@ pub fn setup(app: &AppHandle) -> tauri::Result<()> {
     let change_all = Submenu::with_id(app, item::CHANGE_ALL, "Change everyone to", true)?;
     let toss = MenuItem::with_id(app, item::TOSS, "Taskbar Toss", false, None::<&str>)?;
     let crown_tag = MenuItem::with_id(app, item::CROWN_TAG, "Crown Tag", false, None::<&str>)?;
+    let penalty = MenuItem::with_id(app, item::PENALTY, "Penalty Shootout", false, None::<&str>)?;
     let pause = MenuItem::with_id(app, item::PAUSE, "Pause", true, None::<&str>)?;
     let settings = MenuItem::with_id(app, item::SETTINGS, "Settings…", true, None::<&str>)?;
     let open_folder = MenuItem::with_id(
@@ -164,6 +176,7 @@ pub fn setup(app: &AppHandle) -> tauri::Result<()> {
             &PredefinedMenuItem::separator(app)?,
             &toss,
             &crown_tag,
+            &penalty,
             &pause,
             &settings,
             &open_folder,
@@ -178,6 +191,7 @@ pub fn setup(app: &AppHandle) -> tauri::Result<()> {
         change_all,
         toss,
         crown_tag,
+        penalty,
         pause,
         inner: Mutex::new(TrayMenuInner::default()),
     };
@@ -203,8 +217,13 @@ fn on_menu_event(app: &AppHandle, event: MenuEvent) {
     let tray_menu = app.state::<TrayMenu>();
     let action = match event.id().as_ref() {
         item::SURPRISE => TrayAction::AddDuck { skin_id: None },
-        item::TOSS => TrayAction::ToggleToss,
-        item::CROWN_TAG => TrayAction::ToggleCrownTag,
+        item::TOSS => TrayAction::ToggleGame { game: Game::Toss },
+        item::CROWN_TAG => TrayAction::ToggleGame {
+            game: Game::CrownTag,
+        },
+        item::PENALTY => TrayAction::ToggleGame {
+            game: Game::Penalty,
+        },
         item::PAUSE => TrayAction::SetPaused {
             paused: !tray_menu.inner.lock().unwrap().state.paused,
         },
@@ -263,18 +282,19 @@ impl TrayMenu {
         self.add.set_enabled(state.can_add)?;
         self.remove.set_enabled(state.can_remove)?;
         let can_play = !state.paused && !state.ducks.is_empty();
-        self.toss.set_enabled(state.toss || can_play)?;
-        self.toss.set_text(if state.toss {
-            "End Taskbar Toss"
-        } else {
-            "Taskbar Toss"
-        })?;
-        self.crown_tag.set_enabled(state.crown_tag || can_play)?;
-        self.crown_tag.set_text(if state.crown_tag {
-            "End Crown Tag"
-        } else {
-            "Crown Tag"
-        })?;
+        for (menu, game, name) in [
+            (&self.toss, Game::Toss, "Taskbar Toss"),
+            (&self.crown_tag, Game::CrownTag, "Crown Tag"),
+            (&self.penalty, Game::Penalty, "Penalty Shootout"),
+        ] {
+            let active = state.game == Some(game);
+            menu.set_enabled(active || can_play)?;
+            if active {
+                menu.set_text(format!("End {name}"))?;
+            } else {
+                menu.set_text(name)?;
+            }
+        }
         self.pause
             .set_text(if state.paused { "Resume" } else { "Pause" })?;
         let everyone = common_skin(&state.ducks);
@@ -502,22 +522,27 @@ mod tests {
             }),
             r#"{"type":"set-all-skins","skinId":"pixel"}"#
         );
-        assert_eq!(json(TrayAction::ToggleToss), r#"{"type":"toggle-toss"}"#);
-        assert_eq!(
-            json(TrayAction::ToggleCrownTag),
-            r#"{"type":"toggle-crown-tag"}"#
-        );
+        for (game, id) in [
+            (Game::Toss, "toss"),
+            (Game::CrownTag, "crownTag"),
+            (Game::Penalty, "penalty"),
+        ] {
+            assert_eq!(
+                json(TrayAction::ToggleGame { game }),
+                format!(r#"{{"type":"toggle-game","game":"{id}"}}"#)
+            );
+        }
         let state: TrayState = serde_json::from_str(
-            r#"{"ducks":[{"id":1,"skinId":"pixel","name":"Pixel"}],"paused":false,"toss":true,"crownTag":false,"canAdd":true,"canRemove":false,"skins":[{"id":"pixel","name":"Pixel"}]}"#,
+            r#"{"ducks":[{"id":1,"skinId":"pixel","name":"Pixel"}],"paused":false,"game":null,"canAdd":true,"canRemove":false,"skins":[{"id":"pixel","name":"Pixel"}]}"#,
         )
         .unwrap();
         assert_eq!(state.ducks, [duck(1, "pixel", "Pixel")]);
-        assert!(state.toss && !state.crown_tag && state.can_add && !state.can_remove);
+        assert!(state.game.is_none() && state.can_add && !state.can_remove);
         assert_eq!(state.skins[0].error, None);
         let playing: TrayState = serde_json::from_str(
-            r#"{"ducks":[{"id":1,"skinId":"pixel","name":"Pixel"}],"paused":true,"toss":false,"crownTag":true,"canAdd":true,"canRemove":false}"#,
+            r#"{"ducks":[{"id":1,"skinId":"pixel","name":"Pixel"}],"paused":true,"game":"penalty","canAdd":true,"canRemove":false}"#,
         )
         .unwrap();
-        assert!(playing.crown_tag && !playing.toss);
+        assert!(playing.game == Some(Game::Penalty) && playing.paused);
     }
 }

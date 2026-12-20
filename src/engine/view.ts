@@ -156,7 +156,7 @@ export class DuckView {
     const src = frameAt(state, look.time * 1000);
     if (this.sprite.getAttribute("src") !== src) this.sprite.src = src;
 
-    this.renderEyes(look, skin.eyes ? (state.eyes ?? []) : [], skin, m);
+    renderEyes(this.eyes, look, skin.eyes ? (state.eyes ?? []) : [], skin, m.scale);
 
     toggle(this.el, "sweating", look.sweat !== null);
     toggle(this.el, "throbbing", look.throb !== null);
@@ -178,29 +178,6 @@ export class DuckView {
   /** Stacking among characters walking past each other: 0 as usual, else its level (higher in front). */
   setLayer(layer: number): void {
     style(this.el, "z-index", layer > 0 ? String(layer) : "");
-  }
-
-  private renderEyes(look: Look, centres: Point[], skin: Skin, m: Metrics): void {
-    while (this.eyes.childElementCount > centres.length) this.eyes.lastElementChild!.remove();
-    while (this.eyes.childElementCount < centres.length) this.eyes.append(div("duck-pupil"));
-    if (!skin.eyes || centres.length === 0) return;
-    const r = skin.eyes.radius * m.scale;
-    const dx = (look.mirror ? -look.lookX : look.lookX) * m.scale;
-    const dy = look.lookY * m.scale;
-    const squash = look.eyesClosed ? " scaleY(0.18)" : "";
-    // Pixel art: pupils move in whole pixels too.
-    const at = skin.pixelArt ? (v: number) => exact(snap(v)) : px;
-    centres.forEach((centre, i) => {
-      const pupil = this.eyes.children[i] as HTMLElement;
-      style(pupil, "width", `${px(2 * r)}px`);
-      style(pupil, "height", `${px(2 * r)}px`);
-      style(pupil, "background", skin.eyes!.color);
-      style(
-        pupil,
-        "transform",
-        `translate(${at(centre.x * m.scale - r + dx)}px, ${at(centre.y * m.scale - r + dy)}px)${squash}`,
-      );
-    });
   }
 
   // Effects are animated by the engine's own (slow) frames rather than CSS
@@ -258,6 +235,36 @@ export class DuckView {
     );
     style(this.shadow, "opacity", ((1 - 0.7 * k) * look.opacity).toFixed(2));
   }
+}
+
+/** Also used by the shootout keeper: the skin may leave its pupils out of the image. */
+export function renderEyes(
+  eyes: HTMLElement,
+  look: Pick<Look, "mirror" | "lookX" | "lookY" | "eyesClosed">,
+  centres: Point[],
+  skin: Skin,
+  scale: number,
+): void {
+  while (eyes.childElementCount > centres.length) eyes.lastElementChild!.remove();
+  while (eyes.childElementCount < centres.length) eyes.append(div("duck-pupil"));
+  if (!skin.eyes || centres.length === 0) return;
+  const r = skin.eyes.radius * scale;
+  const dx = (look.mirror ? -look.lookX : look.lookX) * scale;
+  const dy = look.lookY * scale;
+  const squash = look.eyesClosed ? " scaleY(0.18)" : "";
+  // Pixel art: pupils move in whole pixels too.
+  const at = skin.pixelArt ? (v: number) => exact(snap(v)) : px;
+  centres.forEach((centre, i) => {
+    const pupil = eyes.children[i] as HTMLElement;
+    style(pupil, "width", `${px(2 * r)}px`);
+    style(pupil, "height", `${px(2 * r)}px`);
+    style(pupil, "background", skin.eyes!.color);
+    style(
+      pupil,
+      "transform",
+      `translate(${at(centre.x * scale - r + dx)}px, ${at(centre.y * scale - r + dy)}px)${squash}`,
+    );
+  });
 }
 
 export type BubbleKind = "say" | "think" | "mark";

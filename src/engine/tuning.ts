@@ -190,7 +190,7 @@ export const TUNING = {
     throwWindow: 0.09,
   },
 
-  /** Taskbar Toss: pulling sideways adds lift too, since there's little room below a taskbar pet. */
+  /** Taskbar Toss and Penalty Shootout: sideways pulls add lift; there's little room below a taskbar pet. */
   toss: {
     pull: 140,
     speed: 2000,
@@ -209,6 +209,16 @@ export const TUNING = {
   crownTag: {
     duration: 3,
     soloGap: [0.9, 1.7] as Range,
+  },
+
+  /** Penalty Shootout: the opening between the posts, and the keeper's dive and recovery. */
+  penalty: {
+    shots: 5,
+    width: 228,
+    height: 104,
+    keeper: 76,
+    dive: 0.3,
+    recover: 0.38,
   },
 
   /** Falling, throwing and landing. Bounce and squash are times bounciness. */

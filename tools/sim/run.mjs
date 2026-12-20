@@ -9,7 +9,7 @@
  *   trace    natural life of five characters (30 simulated minutes by default), state hashed every second
  *   trace2   the same plus scripted pokes, throws, drops, resizes, add/remove, parades, chats, pauses and
  *            away/back every 15 s (20 minutes by default), state hashed every 0.5 s
- *   play     assertions for friendships, chat outcomes, invitations, Taskbar Toss and Crown Tag
+ *   play     assertions for friendships, chat outcomes, invitations, Taskbar Toss, Crown Tag and Penalty Shootout
  * Each prints one line of JSON. The traces' "final" hashes everything the characters did and said: for a change that
  * shouldn't alter behaviour, run the same seed before and after it and compare. See docs/testing.md.
  */

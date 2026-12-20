@@ -11,7 +11,7 @@ import { showDuckMenu } from "./duckMenu";
 import { DEFAULT_ENGINE_OPTIONS, DUCK_LIMITS, startEngine, type DuckId, type Engine, type EngineOptions } from "./engine";
 import { backend, settingsBus, type CharacterChange, type CustomLines, type SettingsChange, type SettingsSkin } from "./ipc";
 import { createOverlay, type TrayAction, type TrayDuck, type TraySkin } from "./overlay";
-import { engineOptions, loadSettings, readOptions, saveSettings, startingDucks, DEFAULT_SKIN_ID } from "./settings";
+import { engineOptions, loadSettings, readOptions, recordBest, saveSettings, startingDucks, DEFAULT_SKIN_ID } from "./settings";
 import {
   customLinesFor,
   DEFAULT_PERSONALITY,
@@ -149,6 +149,9 @@ async function main(): Promise<void> {
       ducks: skins,
       limits: DUCK_LIMITS,
       options: engineOptions(settings.options),
+      onGameChange(game) {
+        if (game) recordBest(settings, game);
+      },
     });
     engine = started;
     started.setUserIdle(userIdle);
@@ -365,8 +368,7 @@ async function main(): Promise<void> {
       await overlay.setTrayState({
         ducks,
         paused: engine?.isPaused() ?? false,
-        toss: engine?.isTossEnabled() ?? false,
-        crownTag: engine?.isCrownTagEnabled() ?? false,
+        game: engine?.game()?.id ?? null,
         canAdd: canAdd(),
         canRemove: ducks.length > DUCK_LIMITS.min,
         skins: traySkins(),
@@ -399,11 +401,8 @@ async function main(): Promise<void> {
       case "set-paused":
         engine?.setPaused(action.paused);
         break;
-      case "toggle-toss":
-        engine?.setToss(!engine.isTossEnabled());
-        break;
-      case "toggle-crown-tag":
-        engine?.setCrownTag(!engine.isCrownTagEnabled());
+      case "toggle-game":
+        engine?.setGame(engine.game()?.id === action.game ? null : action.game);
         break;
       case "reload-skins": {
         const updated = await reloadSkins();

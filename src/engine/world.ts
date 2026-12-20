@@ -12,6 +12,7 @@ import type { CrownTag } from "./crownTag";
 import type { Duck } from "./duck";
 import { measure, measureArt, type ArtInfo, type Metrics } from "./metrics";
 import type { Parade } from "./parade";
+import type { PenaltyShootout } from "./penalty";
 import { Presence } from "./presence";
 import { Social } from "./social";
 import type { TaskbarToss } from "./toss";
@@ -42,8 +43,7 @@ export class World {
   readonly leaving: Duck[] = [];
   readonly chats = new Set<Chat>();
   parade: Parade | null = null;
-  toss: TaskbarToss | null = null;
-  crownTag: CrownTag | null = null;
+  game: TaskbarToss | CrownTag | PenaltyShootout | null = null;
   readonly social: Social;
   /** Engine clock in seconds (stops while paused). */
   now = 0;
@@ -108,6 +108,22 @@ export class World {
       () => this.width(),
       () => this.floor(),
     );
+  }
+
+  get launcher(): TaskbarToss | PenaltyShootout | null {
+    return this.game?.id === "crownTag" ? null : this.game;
+  }
+
+  get toss(): TaskbarToss | null {
+    return this.game?.id === "toss" ? this.game : null;
+  }
+
+  get crownTag(): CrownTag | null {
+    return this.game?.id === "crownTag" ? this.game : null;
+  }
+
+  get penalty(): PenaltyShootout | null {
+    return this.game?.id === "penalty" ? this.game : null;
   }
 
   // ------------------------------------------------------- skins (cached)
@@ -610,7 +626,7 @@ export class World {
     for (const duck of this.ducks) if (duck.bubble.visible) bubbles.push(duck.bubble);
     for (const duck of this.leaving) if (duck.bubble.visible) bubbles.push(duck.bubble);
     bubbles.sort((a, b) => a.shownAt - b.shownAt);
-    const placed: Box[] = this.crownTag?.obstacles() ?? [];
+    const placed: Box[] = this.crownTag?.obstacles() ?? this.penalty?.obstacles() ?? [];
     const clear = (bubble: BubbleView) => !placed.some((other) => overlaps(other, bubble, gap));
     for (const bubble of bubbles) {
       if (!clear(bubble)) {

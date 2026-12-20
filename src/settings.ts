@@ -8,7 +8,7 @@
  * `skinId`. Fields this code doesn't know are kept as they are, in `options`
  * too. Only `main.ts` reads and writes them.
  */
-import { DEFAULT_ENGINE_OPTIONS, type EngineOptions } from "./engine/types";
+import { DEFAULT_ENGINE_OPTIONS, type EngineOptions, type GameId, type GameState } from "./engine/types";
 
 /** The default character, also used in place of skins that no longer exist. */
 export const DEFAULT_SKIN_ID = "ice-pack";
@@ -19,6 +19,8 @@ export interface Settings {
   ducks: string[];
   /** The settings window's options. Options from newer versions are kept too. */
   options: SavedOptions;
+  /** Best cups in one throw, crown streak and goals in one shootout. Never save an active game. */
+  bests: Record<GameId, number>;
   [field: string]: unknown;
 }
 
@@ -50,7 +52,30 @@ export function loadSettings(limits: Limits): Settings {
     const id = typeof skinId === "string" && skinId ? skinId : DEFAULT_SKIN_ID;
     ids = Array.from({ length: Math.min(Math.max(count, 0), limits.max) }, () => id);
   }
-  return { ...rest, version: 3, ducks: fit(ids, limits), options: readOptions(options) };
+  const saved = isObject(rest.bests) ? rest.bests : {};
+  const best = (value: unknown, max: number) =>
+    typeof value === "number" && Number.isSafeInteger(value) && value >= 0 && value <= max ? value : 0;
+  return {
+    ...rest,
+    version: 3,
+    ducks: fit(ids, limits),
+    options: readOptions(options),
+    bests: {
+      ...saved,
+      toss: best(saved.toss, 6),
+      crownTag: best(saved.crownTag, Number.MAX_SAFE_INTEGER),
+      penalty: best(saved.penalty, 5),
+    },
+  };
+}
+
+/** Called on scoring events, not on frames. */
+export function recordBest(settings: Settings, game: GameState): void {
+  const result = game.id === "toss" ? game.lastThrow : game.id === "crownTag" ? game.streak : game.score;
+  if (result > settings.bests[game.id]) {
+    settings.bests[game.id] = result;
+    saveSettings(settings);
+  }
 }
 
 export function saveSettings(settings: Settings): void {

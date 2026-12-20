@@ -52,7 +52,7 @@ flowchart LR
 | `src-tauri/src/windows_watch.rs` | Window tracking for sitting on windows (Windows only): a scan of the desktop's top-level windows (positions, sizes and flags only), the tracking modes, and the `overlay-windows` event. |
 | `src-tauri/src/qa_window.rs` | Test windows (debug builds on Windows only): small non-activating windows for characters to sit on, opened and moved by tests over CDP (see [testing.md](testing.md#testing-in-the-running-app)). |
 | `src-tauri/src/win32.rs` | Raw Win32 declarations shared by the two above. |
-| `src-tauri/src/tray.rs` | Tray icon and menu (Add ▸, Remove ▸, Change everyone to ▸, Taskbar Toss, Crown Tag, Pause, Settings…, Open skins folder, Quit). Clicks become `tray-action` events; `set_tray_state` updates the menu. |
+| `src-tauri/src/tray.rs` | Tray icon and menu (Add ▸, Remove ▸, Change everyone to ▸, the three games, Pause, Settings…, Open skins folder, Quit). Clicks become `tray-action` events; `set_tray_state` updates the menu. |
 | `src-tauri/src/cpu.rs` | Samples overall CPU usage once a second (`sysinfo`). |
 | `src-tauri/src/idle.rs` | Samples the OS idle time (seconds since the last keyboard or mouse input; never which keys) every 2 s and sends it to the overlay as `user-idle`. Windows and macOS. |
 | `src-tauri/src/skins.rs` | Finds skin folders and reads their `skin.json`; opens the user skins folder. |
@@ -123,7 +123,7 @@ floor.
 
 ### Engine (`src/engine/`)
 
-`startEngine({ overlay, root, ducks, limits, options? })` drops in the
+`startEngine({ overlay, root, ducks, limits, options?, onGameChange? })` drops in the
 characters in `ducks` (one loaded skin each, in order) and returns the
 `Engine` in `types.ts`:
 
@@ -136,7 +136,7 @@ characters in `ducks` (one loaded skin each, in order) and returns the
 | `ducks()`, `duckCount()`, `duckAt(x, y)` | `{ id, skinId, name }` per character, oldest first; who's under a point (for the right-click menu). |
 | `onChange(fn)` | Called once per batch of changes after characters are added, removed or change skin. |
 | `setPaused`, `isPaused`, `hitTest`, `destroy` | Pause (frozen, click-through), the overlay's hit test, cleanup. |
-| `setToss(enabled)`, `isTossEnabled()`, `setCrownTag(enabled)`, `isCrownTagEnabled()` | Taskbar Toss and Crown Tag. Starting one ends the other. Both start off; neither the game nor its score is saved. |
+| `setGame(id)`, `game()` | One of `"toss"`, `"crownTag"`, `"penalty"` or `null` (no game). `game()` returns a new snapshot and `onGameChange` reports switches, scores and attempts, never frames. Starting a finished shootout again replays it. |
 | `setOptions(partial)`, `options()` | The user's `EngineOptions` (size, chattiness, sleepiness, CPU headaches, away naps, break reminders and how often (`breakEvery`), low power, climbing onto windows; `DEFAULT_ENGINE_OPTIONS`), applied live. Numbers are clamped (`breakEvery` snaps to the nearest of 30, 45, 60 or 90 minutes); junk is ignored. |
 | `setUserIdle(seconds \| null)` | The OS idle time (seconds since the last keyboard or mouse input, never which keys), every ~2 s; `null` when unknown. |
 
@@ -156,7 +156,9 @@ primary button, so a held character drops), and imports its own CSS.
 | `options.ts` | Merging and checking `EngineOptions`. |
 | `chat.ts` | Conversations between 2 or 3 characters. |
 | `parade.ts` | Follow-the-leader. |
-| `toss.ts` | Taskbar Toss: the pull-back gesture, dotted guide, stack of cups and score. |
+| `pullBack.ts` | Pull-back gesture, screen selection, shot and dotted guide shared by both throwing games. |
+| `toss.ts` | Taskbar Toss: the stack of cups and score. |
+| `penalty.ts` | Penalty Shootout: the net, keeper, dive and five attempts. |
 | `crownTag.ts` | Crown Tag: choosing who wears the crown, timing each turn and keeping score. |
 | `voice.ts` | Picks lines (the defaults plus the skin's own) and chats, and fills in placeholders. |
 | `world.ts` | Shared state: characters, chats, the parade, clocks, CPU, cooldowns, a task scheduler, per-skin caches, free spots, characters walking past each other and the bubble layout, plus the screens' layout and the window tops. |
@@ -420,6 +422,12 @@ movement, bubbles and the headache meter run alongside the activity.
   follow the drawn pose and reserve space in the bubble layout, not the
   hit test. The engine clock wakes for whole seconds on the countdown and
   the end of a solo wait, never for extra animation frames.
+- **Penalty Shootout** (`penalty.ts`): the keeper uses an idle image from
+  the line-up, not a new character or hit area. It looks towards the half
+  it defends, then dives on release. The first touchdown in the opposite
+  half scores. A wall bounce or landing outside counts as wide; other pets
+  and windows don't intercept the shot. An interrupted pull doesn't use
+  an attempt. After five shots the result stays until replay or exit.
 - **Screens and windows** (`surfaces.ts`): characters live on *surfaces*:
   each screen's floor (the bottom of its work area, from the overlay's
   `screens()`) and, on Windows, the visible parts of windows' top edges. Each
@@ -566,7 +574,7 @@ The tray menu is built in Rust from the state the frontend reports with
   ("Ice Pack 1", "Ice Pack 2"). Disabled at the minimum.
 - **Change everyone to ▸**: each skin (checked when every character wears it;
   invalid ones greyed out), then "Reload skins".
-- **Taskbar Toss / End Taskbar Toss**, **Crown Tag / End Crown Tag**: a game
+- **Taskbar Toss**, **Crown Tag**, **Penalty Shootout**: a game
   can start with at least one character out and the engine running. It can
   still be ended while paused.
 - **Pause / Resume**, **Settings…**, **Open skins folder**, **Quit Ponkotsu**.
@@ -596,7 +604,10 @@ default skin (`ice-pack`), and the list is cut or padded to the engine's
 limits. v2 settings (`{ version: 2, ducks }`) get the default options; v1
 settings (`{ skinId, ducks: count }`) are migrated to `count` copies of
 `skinId`. Fields the code doesn't know are kept, inside `options` too, and
-options of the wrong type fall back to their default.
+options of the wrong type fall back to their default. `bests` keeps the
+most cups in one throw, longest Crown Tag streak and most goals in five
+shots. Missing records start at zero. Only a new record needs a write;
+the current game, score and pause state never carry over to a new launch.
 
 ### Settings window (`settings.html`, `src/settings-ui/`)
 
@@ -707,7 +718,7 @@ doesn't know are kept in the file.
 | `autostart_enabled` | `boolean`: whether Ponkotsu starts when the user signs in (as the OS reports it). |
 | `set_autostart { enabled }` | Turns it on or off; returns the new state. On Windows, on writes the quoted path; off removes every trace (also the `StartupApproved` mark). |
 | `save_focus`, `restore_focus` | Around a popup menu: remember the focused window, then give it the focus back if the overlay took it (Windows; no-ops elsewhere). |
-| `set_tray_state { state }` | `{ ducks: [{ id, skinId, name }], paused, toss, crownTag, canAdd, canRemove, skins: [{ id, name, error? }] }`. |
+| `set_tray_state { state }` | `{ ducks: [{ id, skinId, name }], paused, game, canAdd, canRemove, skins: [{ id, name, error? }] }`. `game` is a game id or `null`. |
 
 The settings window also calls `plugin:app|version`.
 
@@ -717,7 +728,7 @@ The settings window also calls `plugin:app|version`.
 | `overlay-screens` | A `ScreenLayout`, to the overlay whenever the displays change (added, removed, moved, resized, rescaled, a taskbar moved), measured against where the window really is. |
 | `overlay-windows` | A `WindowSnapshot`, to the overlay only while window tracking is on and only when something changed (Windows only). |
 | `user-idle` | `{ seconds: number \| null }`: the OS idle time, to the overlay about every 2 s (Windows and macOS; never sent elsewhere). |
-| `tray-action` | `{ type: "add-duck", skinId }` (`null` for "Surprise me"), `{ type: "remove-duck", duckId }`, `{ type: "set-all-skins", skinId }`, `{ type: "toggle-toss" }`, `{ type: "toggle-crown-tag" }`, `{ type: "set-paused", paused }` or `{ type: "reload-skins" }`. "Settings…", "Open skins folder" and "Quit" are handled in Rust. |
+| `tray-action` | `{ type: "add-duck", skinId }` (`null` for "Surprise me"), `{ type: "remove-duck", duckId }`, `{ type: "set-all-skins", skinId }`, `{ type: "toggle-game", game }` (game id), `{ type: "set-paused", paused }` or `{ type: "reload-skins" }`. "Settings…", "Open skins folder" and "Quit" are handled in Rust. |
 | `settings:get` | Settings window → overlay page, no payload: please send `settings:state` with the skins. |
 | `settings:set` | Settings window → overlay page: `add-duck` or `remove-duck` as above, `{ type: "change-duck", duckId, skinId }`, `{ type: "options", options }`, `{ type: "reset" }` or `{ type: "lines", skinId, category, lines }`. |
 | `settings:state` | Overlay page → settings window, after every change: `{ ducks, characterError, options, activitySupported, windowsSupported, customLines, customLinesError, error, skins? }`. |

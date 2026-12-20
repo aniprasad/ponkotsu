@@ -25,6 +25,14 @@ export interface DuckInfo {
   name: string;
 }
 
+/** One game at a time. Scores count cups, successful tags or goals, respectively. */
+export type GameState =
+  | { id: "toss"; score: number; throws: number; lastThrow: number }
+  | { id: "crownTag"; score: number; streak: number }
+  | { id: "penalty"; score: number; shots: number; finished: boolean };
+
+export type GameId = GameState["id"];
+
 /** The user's preferences (the settings window). They apply live. */
 export interface EngineOptions {
   /**
@@ -87,6 +95,8 @@ export interface EngineContext {
   limits: Readonly<DuckLimits>;
   /** Starting options; missing ones are `DEFAULT_ENGINE_OPTIONS`. Same rules as `Engine.setOptions`. */
   options?: Partial<EngineOptions>;
+  /** A fresh snapshot on starting, stopping, switching or changing the score or attempts. */
+  onGameChange?: (game: GameState | null) => void;
 }
 
 /**
@@ -120,10 +130,14 @@ export interface Engine {
   /** Freezes or resumes every character. */
   setPaused(paused: boolean): void;
   isPaused(): boolean;
+  /** Switches games, replays a finished shootout, or ends the current game with null. */
+  setGame(id: GameId | null): void;
+  /** A fresh snapshot; a finished shootout keeps its result until replayed or ended. */
+  game(): GameState | null;
   /** Temporary pull-back throws at a stack of paper cups. */
   setToss(enabled: boolean): void;
   isTossEnabled(): boolean;
-  /** Poke the crowned character in time. Starting either game ends the other. */
+  /** Poke the crowned character in time. */
   setCrownTag(enabled: boolean): void;
   isCrownTagEnabled(): boolean;
   /**
