@@ -426,31 +426,36 @@ you have permission to redistribute its contents.
 
 ## Adding a bundled character
 
-The bundled characters aren't drawn in an image editor: each one is generated
-by a script, so every pose has exactly the same proportions and the important
-rules are checked automatically.
+Every bundled character has a build script and a voice. The original 17
+scripts draw SVG poses. Bulbasaur, Charmander, Squirtle and Psyduck use
+supplied PNG poses. Both formats load through the same `skin.json` parser.
 
 ### The pipeline
 
 | Step | Command | Writes |
 |---|---|---|
-| Art and `skin.json` | `node design/<id>/build.mjs` | `skins/<id>/*.svg` and `skins/<id>/skin.json` (with the character's voice added), plus `design/<id>/preview.html` |
-| Preview image | `node design/<id>/build.mjs --render` | also `design/<id>/preview.png` (headless Edge, or Chrome via `BROWSER=<path>`); it's for checking the art locally and isn't committed (`.gitignore`) |
+| Build a skin | `node design/<id>/build.mjs` | `skins/<id>/skin.json` including its voice. SVG builds also write `skins/<id>/*.svg` and `design/<id>/preview.html`. |
+| Preview image (SVG builds) | `node design/<id>/build.mjs --render` | also `design/<id>/preview.png` (headless Edge, or Chrome via `BROWSER=<path>`); it's for checking the art locally and isn't committed (`.gitignore`) |
 | Check every voice | `node design/voice.mjs` | nothing: prints a summary per character and fails on any problem |
 | README lineup | `node design/lineup/build.mjs` | `docs/images/skins-lineup.png` (add the new id to `SKINS` in that script first) |
 | Installer pictures | `node design/installer/build.mjs` | `src-tauri/installer/*.bmp`: the pictures in the Windows installers, with Ice Pack, Capybara, Night Owl and Tree Frog ([how](../design/installer/README.md)) |
 
-- **`design/<id>/build.mjs`** draws every pose with small SVG helpers
-  (outlined shapes, limbs along Bézier curves, tilts around the neck), writes
-  the SVGs and `skin.json`, and builds `preview.html`: every pose at full size
+- **PNG builds** use `design/png-poses.mjs`. Each `skins/<id>/poses/` folder
+  contains 19 source frames for eight states. The build checks that they
+  share a canvas and writes the manifest, leaving the images untouched.
+  Adjust the anchor, grab point, eye positions and walk speed in
+  `design/<id>/build.mjs`. No local copy or `library` flag is needed.
+- **SVG builds** draw every pose with small SVG helpers
+  (outlined shapes, limbs along Bézier curves, tilts around the neck), write
+  the SVGs and `skin.json`, and build `preview.html`: every pose at full size
   and at real size, with the effects the engine adds mocked up around them.
   Each script's header describes the character and the checks it runs. Start a
   new character from the closest existing script (`design/tree-frog/build.mjs`
   is a good template).
 - **`design/<id>/voice.json`** holds what the character says: `character`,
   `personality`, `lines` and `chats` (copied into `skin.json` by the build),
-  plus an `about` note on how it talks, for whoever writes its lines (not
-  copied). Don't edit those four fields in `skins/<id>/skin.json` directly:
+  plus an `about` note on how it talks and an optional `supplemental` flag
+  (neither copied). Don't edit those four fields in `skins/<id>/skin.json` directly:
   the build regenerates them, and `node design/voice.mjs` fails when the two
   files disagree.
 - **`design/voice.mjs`** parses every bundled `skin.json` with the app's own
@@ -464,6 +469,8 @@ rules are checked automatically.
   (`design/icon/`); its header says how to refresh `src-tauri/icons/`.
 
 ### Art rules
+
+For new SVG characters, follow these conventions:
 
 - **Canvas and scale:** a 240×240 canvas with the feet on y = 228 (`anchor`
   `[120, 228]`) and `height` 96, which is 0.4 CSS px per image px: the same
@@ -516,5 +523,7 @@ rules are checked automatically.
   catchphrases.
 - **Chats:** 3-person chats are always `"with": "any"`, and a partner's
   lines have to suit every character of that kind.
-- **How many:** about 200 lines per character, each category within its
-  range in `WANTED`.
+- **How many:** full voices have about 200 lines per character, each
+  category within its range in `WANTED`. The four PNG skins use
+  `"supplemental": true` in `voice.json`: a few original lines alongside
+  the engine's shared lines and chats. Only the category minimums differ.

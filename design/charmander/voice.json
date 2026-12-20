@@ -1,0 +1,13 @@
+{
+  "about": "Quick to lead a parade and happy to share a little warmth.",
+  "supplemental": true,
+  "character": { "kind": "lizard", "prop": null },
+  "personality": { "pace": 1.16, "sleepiness": 0.85, "leading": 1.35, "bounciness": 1.2 },
+  "lines": {
+    "muse": ["the warm spot follows me."],
+    "pickup": ["careful with the warm end."],
+    "comfort": ["room by the fire?"],
+    "lateNight": ["I brought a nightlight."]
+  },
+  "chats": []
+}

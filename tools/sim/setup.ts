@@ -2,6 +2,7 @@
 // a hook recording every line said, and helpers. Import it first (after env).
 import { advance, now } from "./env";
 import { readFileSync } from "node:fs";
+import { imageSize } from "../../design/image-size.mjs";
 import { DEFAULT_PERSONALITY, STATE_NAMES, parseManifest, type Skin } from "../../src/skins";
 import { grabProblem } from "../../src/skins/manifest";
 import { DUCK_LIMITS, startEngine, type GameState } from "../../src/engine";
@@ -18,9 +19,7 @@ export function makeSkin(id: string, overrides?: Record<string, unknown>, as?: s
   const { manifest, warnings, errors } = parseManifest(JSON.stringify(json));
   if (!manifest) throw new Error(`${id}: ${errors.join("; ")}`);
   const idle = typeof manifest.states.idle === "string" ? manifest.states.idle : manifest.states.idle[0];
-  const svg = readFileSync(`${dir}/${idle}`, "utf8");
-  const width = Number(/width="([\d.]+)"/.exec(svg)![1]);
-  const height = Number(/height="([\d.]+)"/.exec(svg)![1]);
+  const { width, height } = imageSize(`${dir}/${idle}`);
   let grab: Skin["grab"] = null;
   if (manifest.grab) {
     const problem = grabProblem(manifest.grab, { width, height });

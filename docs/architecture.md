@@ -71,7 +71,7 @@ flowchart LR
 | `src/settings.ts` | The saved line-up, engine options, theme and personal bests (localStorage). |
 | `settings.html`, `src/settings-ui/` | The settings window: a second Vite page with Characters, Games, Dialogue and Preferences tabs. |
 | `skins/` | Bundled skins, shipped as app resources. Format: [skins.md](skins.md). |
-| `design/` | The bundled characters' sources: each `design/<id>/build.mjs` draws its poses and writes `skins/<id>/`, with its lines from `design/<id>/voice.json` (checked by `design/voice.mjs`), and `design/lineup/` makes the README's lineup image; `design/installer/` makes the pictures in the Windows installers ([how](../design/installer/README.md)); `design/demo/` records the README's demo GIF ([how](../design/demo/README.md)). Not shipped. See [skins.md](skins.md#adding-a-bundled-character). |
+| `design/` | Each `design/<id>/build.mjs` builds the manifest with `voice.json` and either draws SVGs or uses supplied PNGs (`png-poses.mjs`). `image-size.mjs` reads canvas sizes for the builds and simulator. `design/lineup/` makes the README's lineup image; `design/installer/` makes the Windows installer pictures ([how](../design/installer/README.md)); `design/demo/` records the README's demo GIF ([how](../design/demo/README.md)). Not shipped. See [skins.md](skins.md#adding-a-bundled-character). |
 | `tools/` | Developer tools: the engine simulator (`tools/sim/`), the lockfile check, and a CDP client for the running app (`tools/cdp.mjs`). See [testing.md](testing.md). |
 
 ## Coordinates

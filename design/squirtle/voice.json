@@ -1,0 +1,13 @@
+{
+  "about": "Treats every ledge as a diving board. Has a soft landing packed just in case.",
+  "supplemental": true,
+  "character": { "kind": "turtle", "prop": null },
+  "personality": { "pace": 1.05, "heights": 1.3, "sensitivity": 0.75, "chattiness": 1.2 },
+  "lines": {
+    "muse": ["I packed my whole house."],
+    "windowLand": ["is this the diving board?"],
+    "lead": ["last one in dries everyone off."],
+    "oof": ["the shell took most of it."]
+  },
+  "chats": []
+}

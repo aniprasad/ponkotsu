@@ -7,8 +7,8 @@
  *
  * Built from the skins' own files (not screenshots). Each skin is shown at its real
  * on-screen size (skin.json "height") standing on a taskbar. The skins are split into
- * rows of at most MAX_PER_ROW, as even as possible (17 make a row of 9 and a row of 8,
- * the shorter one centred), all at the same spacing. Each row is a pair of strips: idle
+ * rows of at most MAX_PER_ROW, as even as possible, shorter rows centred, all at
+ * the same spacing. Each row is a pair of strips: idle
  * on top, its first headache frame below, names on the taskbars. The parts the engine
  * draws itself are added the way src/engine/view.ts draws them: pupils at
  * eyes.positions and the floor shadow. Animated effects (sweat, throb lines, Zzz,
@@ -24,21 +24,23 @@
  * using a throwaway browser profile. No dependencies.
  */
 import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, existsSync } from 'node:fs';
-import { dirname, join, relative, extname, sep } from 'node:path';
+import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
+import { imageSize } from '../image-size.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..', '..');
 const HTML_FILE = join(HERE, 'lineup.html');
 const PNG_FILE = join(ROOT, 'docs', 'images', 'skins-lineup.png');
 
-// The original six first, then the eleven that came later, in the README's order.
+// In the README's order.
 const SKINS = [
   'ice-pack', 'fluff', 'pixel', 'mallard', 'rubber-duck', 'capybara',
   'tree-frog', 'night-owl', 'shy-hedgehog', 'penguin', 'peacock', 'baby-elephant',
   'cat', 'corgi-pup', 'axolotl', 'red-panda', 'gel-blob',
+  'bulbasaur', 'charmander', 'squirtle', 'psyduck',
 ];
 // The strips of each row of characters, top to bottom.
 // eyesClosed: the engine squashes its own pupils during a headache (duck.ts look()).
@@ -66,21 +68,6 @@ const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>'
 const snap = (v) => Math.round(v * DEVICE_SCALE) / DEVICE_SCALE;
 
 // ---------------------------------------------------------------- skins
-function imageSize(file) {
-  const ext = extname(file).toLowerCase();
-  if (ext === '.svg') {
-    const root = readFileSync(file, 'utf8').match(/<svg\b[^>]*>/);
-    const attr = (a) => parseFloat((root?.[0].match(new RegExp(`\\s${a}="([^"]+)"`)) || [])[1]);
-    const size = { width: attr('width'), height: attr('height') };
-    if (size.width > 0 && size.height > 0) return size;
-    throw new Error(`${file}: the <svg> needs width and height attributes`);
-  }
-  const bytes = readFileSync(file);
-  if (ext === '.png') return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) };
-  if (ext === '.gif') return { width: bytes.readUInt16LE(6), height: bytes.readUInt16LE(8) };
-  throw new Error(`${file}: this script reads SVG, PNG and GIF sizes only`);
-}
-
 function loadSkin(id) {
   const dir = join(ROOT, 'skins', id);
   const manifest = JSON.parse(readFileSync(join(dir, 'skin.json'), 'utf8').replace(/^\uFEFF/, ''));

@@ -26,8 +26,9 @@ cargo test --locked                                  # Rust unit tests (screen l
   use a mirror or a private registry. Install with
   `npm install --registry=https://registry.npmjs.org/` to fix it.
 - **The voice check** parses every bundled `skin.json` with the app's own
-  parser, checks it matches its `design/<id>/voice.json`, and checks the lines
-  against the rules in [skins.md](skins.md#voice-rules).
+  parser, checks each referenced pose exists, compares the voice with
+  `design/<id>/voice.json` and applies the [voice rules](skins.md#voice-rules)
+  for full and supplemental voices.
 - `cargo check --release --locked` also checks the code as release builds
   compile it: debug-only code (the test windows, the overlay's test switches)
   is left out there, and its release stand-ins take over.
@@ -67,9 +68,9 @@ node tools/sim/run.mjs trace2 --seed 3 --minutes 10
   the stack past a window, scoring, restacking and cancellation), Crown Tag
   (solo turns, dragging, hits, misses, pause, timeout and removal),
   Penalty Shootout (goals, saves, wide shots, screen changes, full time
-  and replay), switching games and score notifications. It also checks
-  that personal bests survive a lower-scoring replay and a simulated
-  restart, starting from a v2 save with two identical characters.
+  and replay with the four PNG skins), switching games and score notifications.
+  It also checks that personal bests survive a lower-scoring replay and a
+  simulated restart, starting from a v2 save with two identical characters.
 
 The hash covers every character's activity, exact position (and in `trace2`
 its speed), headache meter and bubble, the open chats, the parade, the number
@@ -198,8 +199,11 @@ the draft release, on Windows 10 and Windows 11:
 - poking, dragging, throwing, dropping a character onto another screen and
   onto a window, then dragging that window around;
 - in Settings, try the four tabs at the minimum width and in both themes.
-  Check **Reload skins** with a local pack and a regular custom skin, then
-  preview a line with a placeholder in **Dialogue** and add and delete it;
+  On a clean profile, check **Built-in** lists all 21 characters, including
+  the four PNG skins. Reload with a local copy of one of them and check
+  that it replaces the bundled version without adding a duplicate. Check
+  a new custom skin appears under **Yours**. Preview a line with a
+  placeholder in **Dialogue** and add and delete it;
 - check that the tray and **Games** agree when starting, switching, pausing,
   stopping and replaying games. Try every switch in **Preferences**, then
   **Reset preferences**. A restart should preserve the line-up, personal

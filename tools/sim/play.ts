@@ -315,7 +315,7 @@ debug.setScreens(null);
 engine.setGame("penalty");
 assert.equal(penalty.board.parent, null);
 const replay = W.penalty;
-for (const skin of Object.values(skins).slice(0, 4)) assert.ok(engine.addDuck(skin));
+for (const id of ["bulbasaur", "charmander", "squirtle", "psyduck"]) assert.ok(engine.addDuck(makeSkin(id)));
 run(3);
 park([810, 600, 450, 285, 175]);
 debug.setWidth(960);

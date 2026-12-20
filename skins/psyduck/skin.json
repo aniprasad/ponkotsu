@@ -1,0 +1,129 @@
+{
+  "name": "Psyduck",
+  "height": 96,
+  "anchor": [
+    187,
+    442
+  ],
+  "grab": [
+    174,
+    102
+  ],
+  "eyes": {
+    "color": "#332638",
+    "radius": 4.8,
+    "range": 7.3,
+    "positions": {
+      "idle": [
+        [
+          110,
+          134
+        ],
+        [
+          206,
+          142
+        ]
+      ],
+      "walk": [
+        [
+          110,
+          134
+        ],
+        [
+          206,
+          142
+        ]
+      ],
+      "talk": [
+        [
+          110,
+          129
+        ],
+        [
+          206,
+          137
+        ]
+      ],
+      "confused": [
+        [
+          120.34,
+          124.58
+        ],
+        [
+          213.91,
+          147.5
+        ]
+      ],
+      "held": [
+        [
+          110,
+          129
+        ],
+        [
+          206,
+          137
+        ]
+      ]
+    }
+  },
+  "facing": "left",
+  "states": {
+    "idle": [
+      "poses/idle-1.png",
+      "poses/idle-2.png",
+      "poses/idle-1.png",
+      "poses/idle-3.png"
+    ],
+    "blink": "poses/blink.png",
+    "walk": [
+      "poses/walk-1.png",
+      "poses/walk-2.png",
+      "poses/walk-3.png",
+      "poses/walk-4.png"
+    ],
+    "talk": "poses/talk.png",
+    "confused": "poses/confused.png",
+    "held": [
+      "poses/held-1.png",
+      "poses/held-2.png",
+      "poses/held-1.png",
+      "poses/held-3.png"
+    ],
+    "headache": [
+      "poses/headache-1.png",
+      "poses/headache-2.png",
+      "poses/headache-1.png",
+      "poses/headache-3.png"
+    ],
+    "sleep": [
+      "poses/sleep-1.png",
+      "poses/sleep-2.png",
+      "poses/sleep-1.png",
+      "poses/sleep-3.png"
+    ]
+  },
+  "fps": {
+    "idle": 1.25,
+    "walk": 6,
+    "held": 6,
+    "headache": 6,
+    "sleep": 1.25
+  },
+  "character": { "kind": "duck", "prop": null },
+  "personality": { "pace": 0.9, "sensitivity": 1.35, "clumsiness": 0.75, "chattiness": 0.92 },
+  "lines": {
+    "confused": [
+      "I was just about to remember."
+    ],
+    "headache": [
+      "two hands. still one headache."
+    ],
+    "lost": [
+      "did we already go this way?"
+    ],
+    "muse": [
+      "where do thoughts go for a nap?"
+    ]
+  },
+  "chats": []
+}

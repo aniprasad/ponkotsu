@@ -1,0 +1,129 @@
+{
+  "name": "Charmander",
+  "height": 96,
+  "anchor": [
+    152,
+    403
+  ],
+  "grab": [
+    118,
+    43
+  ],
+  "eyes": {
+    "color": "#fffefa",
+    "radius": 4.5,
+    "range": 2.6,
+    "positions": {
+      "idle": [
+        [
+          55.5,
+          89
+        ],
+        [
+          156,
+          81
+        ]
+      ],
+      "walk": [
+        [
+          55.5,
+          89
+        ],
+        [
+          156,
+          81
+        ]
+      ],
+      "talk": [
+        [
+          55.5,
+          85
+        ],
+        [
+          156,
+          77
+        ]
+      ],
+      "confused": [
+        [
+          73.25,
+          78.15
+        ],
+        [
+          173.21,
+          91.22
+        ]
+      ],
+      "held": [
+        [
+          55.5,
+          83
+        ],
+        [
+          156,
+          75
+        ]
+      ]
+    }
+  },
+  "facing": "left",
+  "states": {
+    "idle": [
+      "poses/idle-1.png",
+      "poses/idle-2.png",
+      "poses/idle-1.png",
+      "poses/idle-3.png"
+    ],
+    "blink": "poses/blink.png",
+    "walk": [
+      "poses/walk-1.png",
+      "poses/walk-2.png",
+      "poses/walk-3.png",
+      "poses/walk-4.png"
+    ],
+    "talk": "poses/talk.png",
+    "confused": "poses/confused.png",
+    "held": [
+      "poses/held-1.png",
+      "poses/held-2.png",
+      "poses/held-1.png",
+      "poses/held-3.png"
+    ],
+    "headache": [
+      "poses/headache-1.png",
+      "poses/headache-2.png",
+      "poses/headache-1.png",
+      "poses/headache-3.png"
+    ],
+    "sleep": [
+      "poses/sleep-1.png",
+      "poses/sleep-2.png",
+      "poses/sleep-1.png",
+      "poses/sleep-3.png"
+    ]
+  },
+  "fps": {
+    "idle": 1.25,
+    "walk": 7.5,
+    "held": 6,
+    "headache": 6,
+    "sleep": 1.25
+  },
+  "character": { "kind": "lizard", "prop": null },
+  "personality": { "pace": 1.16, "sleepiness": 0.85, "leading": 1.35, "bounciness": 1.2 },
+  "lines": {
+    "muse": [
+      "the warm spot follows me."
+    ],
+    "pickup": [
+      "careful with the warm end."
+    ],
+    "comfort": [
+      "room by the fire?"
+    ],
+    "lateNight": [
+      "I brought a nightlight."
+    ]
+  },
+  "chats": []
+}

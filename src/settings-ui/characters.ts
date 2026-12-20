@@ -22,6 +22,10 @@ const PROFILES = new Map([
   ["night-owl", "Night thinker"],
   ["capybara", "Unbothered"],
   ["mallard", "Very serious"],
+  ["bulbasaur", "Sun-loving napper"],
+  ["charmander", "Fiery leader"],
+  ["squirtle", "Ready to dive"],
+  ["psyduck", "Lost in thought"],
 ]);
 const ORDER = [...PROFILES.keys()];
 

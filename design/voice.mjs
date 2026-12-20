@@ -44,7 +44,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const DESIGN_DIR = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(DESIGN_DIR, '..');
-const VOICE_FIELDS = ['about', 'character', 'personality', 'lines', 'chats'];
+const VOICE_FIELDS = ['about', 'supplemental', 'character', 'personality', 'lines', 'chats'];
 // What each personality trait accepts (all optional): a number range, or 'boolean'.
 const MULTIPLIER = [0.25, 3]; // default 1
 const TRAITS = {
@@ -125,6 +125,9 @@ function voiceProblems(voice, self, everyone) {
   };
 
   for (const key of Object.keys(voice)) if (!VOICE_FIELDS.includes(key)) problems.push(`"${key}" is not a voice field`);
+  if (voice.supplemental !== undefined && typeof voice.supplemental !== 'boolean') {
+    problems.push('"supplemental" must be true or false');
+  }
 
   const { character, personality, lines, chats } = voice;
   if (!isObject(character)) problems.push('"character" must be an object');
@@ -154,6 +157,7 @@ function voiceProblems(voice, self, everyone) {
 
   if (!isObject(lines)) problems.push('"lines" must be an object');
   else {
+    if (voice.supplemental && !Object.keys(lines).length) problems.push('a supplemental voice needs at least one line');
     for (const [category, list] of Object.entries(lines)) {
       if (!categories.includes(category)) problems.push(`"lines.${category}" is not a line category (${categories.join(', ')})`);
       if (!Array.isArray(list) || list.length === 0) {
@@ -216,7 +220,7 @@ function blocks(voice) {
     `  "character": { "kind": ${q(character.kind)}, "prop": ${q(character.prop)} }`,
     `  "personality": { ${Object.entries(personality).map(([key, value]) => `${q(key)}: ${value}`).join(', ')} }`,
     ['  "lines": {', Object.entries(lines).map(([key, items]) => `    ${q(key)}: [\n${column(items, '      ')}\n    ]`).join(',\n'), '  }'].join('\n'),
-    ['  "chats": [', chats.map(chat).join(',\n'), '  ]'].join('\n'),
+    chats.length ? ['  "chats": [', chats.map(chat).join(',\n'), '  ]'].join('\n') : '  "chats": []',
   ];
 }
 
@@ -274,6 +278,11 @@ async function check() {
     const { manifest, errors, warnings } = parseManifest(text);
     errors.forEach((e) => problems.push(`${c.id}: parser error: ${e}`));
     warnings.forEach((w) => problems.push(`${c.id}: parser warning: ${w}`));
+    if (manifest) {
+      for (const file of new Set(Object.values(manifest.states).flat())) {
+        if (!existsSync(join(ROOT, 'skins', c.id, file))) problems.push(`${c.id}: missing pose ${file}`);
+      }
+    }
 
     const written = JSON.parse(text);
     for (const key of ['character', 'personality', 'lines', 'chats']) {
@@ -283,7 +292,9 @@ async function check() {
 
     const counts = categories.map((k) => voice.lines[k]?.length ?? 0);
     categories.forEach((k, i) => {
-      const [min, max] = WANTED[k] ?? WANTED.default;
+      const [target, max] = WANTED[k] ?? WANTED.default;
+      // Supplemental voices rely on the engine's shared lines for the other situations.
+      const min = voice.supplemental ? 0 : target;
       if (counts[i] < min || counts[i] > max) problems.push(`${c.id}: "${k}" has ${counts[i]} lines (wanted ${min}-${max})`);
     });
     const kept = manifest ? Object.values(manifest.lines ?? {}).reduce((n, list) => n + list.length, 0) : 0;

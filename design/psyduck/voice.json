@@ -1,0 +1,13 @@
+{
+  "about": "Quiet and a little clumsy, usually one thought short of an explanation.",
+  "supplemental": true,
+  "character": { "kind": "duck", "prop": null },
+  "personality": { "pace": 0.9, "sensitivity": 1.35, "clumsiness": 0.75, "chattiness": 0.92 },
+  "lines": {
+    "confused": ["I was just about to remember."],
+    "headache": ["two hands. still one headache."],
+    "lost": ["did we already go this way?"],
+    "muse": ["where do thoughts go for a nap?"]
+  },
+  "chats": []
+}

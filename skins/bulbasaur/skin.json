@@ -1,0 +1,129 @@
+{
+  "name": "Bulbasaur",
+  "height": 100.2,
+  "anchor": [
+    150,
+    277
+  ],
+  "grab": [
+    104,
+    98
+  ],
+  "eyes": {
+    "color": "#fffdf9",
+    "radius": 3,
+    "range": 2.2,
+    "positions": {
+      "idle": [
+        [
+          37,
+          145
+        ],
+        [
+          145,
+          151
+        ]
+      ],
+      "walk": [
+        [
+          37,
+          145
+        ],
+        [
+          145,
+          151
+        ]
+      ],
+      "talk": [
+        [
+          37,
+          142
+        ],
+        [
+          145,
+          148
+        ]
+      ],
+      "confused": [
+        [
+          38.12,
+          136.97
+        ],
+        [
+          144.24,
+          157.94
+        ]
+      ],
+      "held": [
+        [
+          37,
+          139
+        ],
+        [
+          145,
+          145
+        ]
+      ]
+    }
+  },
+  "facing": "left",
+  "states": {
+    "idle": [
+      "poses/idle-1.png",
+      "poses/idle-2.png",
+      "poses/idle-1.png",
+      "poses/idle-3.png"
+    ],
+    "blink": "poses/blink.png",
+    "walk": [
+      "poses/walk-1.png",
+      "poses/walk-2.png",
+      "poses/walk-3.png",
+      "poses/walk-4.png"
+    ],
+    "talk": "poses/talk.png",
+    "confused": "poses/confused.png",
+    "held": [
+      "poses/held-1.png",
+      "poses/held-2.png",
+      "poses/held-1.png",
+      "poses/held-3.png"
+    ],
+    "headache": [
+      "poses/headache-1.png",
+      "poses/headache-2.png",
+      "poses/headache-1.png",
+      "poses/headache-3.png"
+    ],
+    "sleep": [
+      "poses/sleep-1.png",
+      "poses/sleep-2.png",
+      "poses/sleep-1.png",
+      "poses/sleep-3.png"
+    ]
+  },
+  "fps": {
+    "idle": 1.25,
+    "walk": 6,
+    "held": 6,
+    "headache": 6,
+    "sleep": 1.25
+  },
+  "character": { "kind": "seed", "prop": null },
+  "personality": { "pace": 0.82, "sleepiness": 1.25, "comforting": 1.4, "heights": 0.8 },
+  "lines": {
+    "muse": [
+      "this patch of sun is just right."
+    ],
+    "pickup": [
+      "I was putting down roots."
+    ],
+    "wakeUp": [
+      "did I grow?"
+    ],
+    "comfort": [
+      "I saved you a spot in the shade."
+    ]
+  },
+  "chats": []
+}

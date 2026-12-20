@@ -32,11 +32,12 @@
  * read. No dependencies.
  */
 import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, existsSync } from 'node:fs';
-import { dirname, join, relative, resolve, extname, sep } from 'node:path';
+import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { decodePng, encodePng } from '../demo/png.mjs';
+import { imageSize } from '../image-size.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..', '..');
@@ -69,21 +70,6 @@ const n = (v) => String(Math.round(v * 100) / 100);
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 // ---------------------------------------------------------------- skins
-function imageSize(file) {
-  const ext = extname(file).toLowerCase();
-  if (ext === '.svg') {
-    const root = readFileSync(file, 'utf8').match(/<svg\b[^>]*>/);
-    const attr = (a) => parseFloat((root?.[0].match(new RegExp(`\\s${a}="([^"]+)"`)) || [])[1]);
-    const size = { width: attr('width'), height: attr('height') };
-    if (size.width > 0 && size.height > 0) return size;
-    throw new Error(`${file}: the <svg> needs width and height attributes`);
-  }
-  const bytes = readFileSync(file);
-  if (ext === '.png') return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) };
-  if (ext === '.gif') return { width: bytes.readUInt16LE(6), height: bytes.readUInt16LE(8) };
-  throw new Error(`${file}: this script reads SVG, PNG and GIF sizes only`);
-}
-
 const skins = new Map();
 function skin(id) {
   if (!skins.has(id)) skins.set(id, loadSkin(id));

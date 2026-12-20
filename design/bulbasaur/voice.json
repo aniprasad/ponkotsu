@@ -1,0 +1,13 @@
+{
+  "about": "Settles into a sunny patch and saves the shady spot for a friend.",
+  "supplemental": true,
+  "character": { "kind": "seed", "prop": null },
+  "personality": { "pace": 0.82, "sleepiness": 1.25, "comforting": 1.4, "heights": 0.8 },
+  "lines": {
+    "muse": ["this patch of sun is just right."],
+    "pickup": ["I was putting down roots."],
+    "wakeUp": ["did I grow?"],
+    "comfort": ["I saved you a spot in the shade."]
+  },
+  "chats": []
+}

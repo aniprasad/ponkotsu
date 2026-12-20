@@ -1,0 +1,129 @@
+{
+  "name": "Squirtle",
+  "height": 96.23,
+  "anchor": [
+    168,
+    404
+  ],
+  "grab": [
+    166,
+    45
+  ],
+  "eyes": {
+    "color": "#ffffff",
+    "radius": 3.5,
+    "range": 1.9,
+    "positions": {
+      "idle": [
+        [
+          101,
+          73
+        ],
+        [
+          192,
+          68
+        ]
+      ],
+      "walk": [
+        [
+          101,
+          73
+        ],
+        [
+          192,
+          68
+        ]
+      ],
+      "talk": [
+        [
+          101,
+          68
+        ],
+        [
+          192,
+          63
+        ]
+      ],
+      "confused": [
+        [
+          87.13,
+          86.46
+        ],
+        [
+          175.88,
+          65.74
+        ]
+      ],
+      "held": [
+        [
+          101,
+          67
+        ],
+        [
+          192,
+          62
+        ]
+      ]
+    }
+  },
+  "facing": "left",
+  "states": {
+    "idle": [
+      "poses/idle-1.png",
+      "poses/idle-2.png",
+      "poses/idle-1.png",
+      "poses/idle-3.png"
+    ],
+    "blink": "poses/blink.png",
+    "walk": [
+      "poses/walk-1.png",
+      "poses/walk-2.png",
+      "poses/walk-3.png",
+      "poses/walk-4.png"
+    ],
+    "talk": "poses/talk.png",
+    "confused": "poses/confused.png",
+    "held": [
+      "poses/held-1.png",
+      "poses/held-2.png",
+      "poses/held-1.png",
+      "poses/held-3.png"
+    ],
+    "headache": [
+      "poses/headache-1.png",
+      "poses/headache-2.png",
+      "poses/headache-1.png",
+      "poses/headache-3.png"
+    ],
+    "sleep": [
+      "poses/sleep-1.png",
+      "poses/sleep-2.png",
+      "poses/sleep-1.png",
+      "poses/sleep-3.png"
+    ]
+  },
+  "fps": {
+    "idle": 1.25,
+    "walk": 7,
+    "held": 6,
+    "headache": 6,
+    "sleep": 1.25
+  },
+  "character": { "kind": "turtle", "prop": null },
+  "personality": { "pace": 1.05, "heights": 1.3, "sensitivity": 0.75, "chattiness": 1.2 },
+  "lines": {
+    "muse": [
+      "I packed my whole house."
+    ],
+    "windowLand": [
+      "is this the diving board?"
+    ],
+    "lead": [
+      "last one in dries everyone off."
+    ],
+    "oof": [
+      "the shell took most of it."
+    ]
+  },
+  "chats": []
+}

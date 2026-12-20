@@ -6,7 +6,8 @@ works, see [architecture.md](architecture.md); for how it's tested,
 
 ## Next
 
-- **The first release.** Run the Release workflow so the `v0.1.0` draft release
+- **The first release.** Confirm redistribution rights for the four supplied
+  PNG skins before publishing. Run the Release workflow so the `v0.1.0` draft release
   has the latest `main` (see "Making a release" in the
   [README](../README.md#making-a-release)), try both installers on a real
   Windows 10 and 11 machine (the checklist in
@@ -127,8 +128,8 @@ back on needs:
   [demo's pretend desktop](../design/demo/README.md) already runs the real
   engine with a stand-in backend. Give it live controls for picking friends,
   poking, throwing and Taskbar Toss instead of the recorded scene.
-- **More pair banter:** of the 136 distinct pairs in the bundled cast, 81
-  have targeted chats in only one direction and 40 have none. Let either
+- **More pair banter:** of the 210 distinct pairs in the bundled cast, 97
+  have targeted chats in only one direction and 98 have none. Let either
   partner speak first when they meet, then fill the gaps in the voices.
 
 ## Ideas

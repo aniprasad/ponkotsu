@@ -10,14 +10,14 @@
 
 [Install](#install) · [Using Ponkotsu](#using-ponkotsu) · [Skins](#skins) · [Build from source](#build-from-source) · [Contributing](#contributing) · [Roadmap](docs/ROADMAP.md)
 
-Ponkotsu is a free, open-source desktop pet for **Windows 10 and 11**. Its 17 characters nap, wander and get confused, and if you poke one too often, its headache gets worse. Have up to five out at once and they'll greet each other, chat and nap side by side.
+Ponkotsu is a free desktop pet for **Windows 10 and 11** with [open-source code](#license). This build includes 21 characters. They nap, wander and get confused, and if you poke one too often, its headache gets worse. Have up to five out at once and they'll greet each other, chat and nap side by side.
 
 ## Features
 
 - 🦆 **Lives on your taskbar.** Characters drop in from above, then waddle along the top of your taskbar and turn around at the edges. They blink, stop every minute or two to wonder (a "?" or a thought like "...huh?"), and nap every few minutes (Zzz).
 - 👯 **Up to five at once.** Pick by portrait and personality in **Settings → Characters**, add from the tray, or right-click someone and choose **Invite a friend**. Ponkotsu remembers your line-up.
 - 🎭 **Personalities.** Each character walks, naps, talks and bounces in its own way, and some are harder to give a headache than others. Capybara is slow and unbothered, Pixel is fast and jittery, Ice Pack gets headaches easily, Night Owl livens up after dark, Red Panda is a bit clumsy, and Corgi Pup loves leading parades.
-- 💬 **Their own voices.** Each character has about 200 lines of its own, plus banter for particular pairs. It's all in speech bubbles: there's no sound.
+- 💬 **Their own voices.** The original 17 have about 200 lines each, plus banter for particular pairs. The four newcomers add a few lines of their own to the shared dialogue. It's all in speech bubbles: there's no sound.
 - 🏘️ **Group life.** When a few are out, they:
   - greet newcomers and chat in twos and threes
   - make friends over chats, naps and comfort visits, seek each other out and pick up little running jokes
@@ -40,7 +40,7 @@ Ponkotsu is a free, open-source desktop pet for **Windows 10 and 11**. Its 17 ch
 - 👀 **Keeps an eye on you.** Eyes follow your cursor when you get close.
 - 💤 **Notices when you're away.** After about 5 minutes without keyboard or mouse input, the characters doze off one by one. When you're back, they wake up one by one, and one or two say hello (at most once every 10 minutes). After a long stretch at the computer without a break, one of them gently suggests taking one, at most once every 90 minutes (or every 30, 45 or 60 minutes, if you choose). Noticing when you're away and break reminders each have their own switch in [Settings](#settings).
 - 🔒 **Private.** To notice when you're away, Ponkotsu only asks the OS for the number of seconds since your last keyboard or mouse input. To let characters sit on your windows, it only looks at where they are: their position and size, plus a few facts such as whether one is maximised or the one you're using. It never sees which keys you press or what you type, never hooks the keyboard, never reads window titles or what's in your windows, and nothing leaves your computer.
-- 🎨 **17 characters, or your own.** Pick from [17 bundled characters](#bundled-skins), from the original Ice Pack duck to a penguin, a peacock and an axolotl, or make your own: every behaviour works even with a single idle image, and a skin can bring its own lines and personality.
+- 🎨 **21 characters, or your own.** Pick from the [bundled characters](#bundled-skins) or make your own: every behaviour works even with a single idle image, and a skin can bring its own lines and personality.
 - 🧊 **Tray and right-click menus.** Add, remove, change and pause characters from the tray, or right-click one to change or remove just that one.
 - ⚙️ **Settings window.** See your line-up against a sunset or moonlit skyline, search the character library, start a game, preview [new lines](#your-own-lines) in a speech bubble or change how your pets behave. **Pause** and **Resume** are always at the top.
 
@@ -137,10 +137,10 @@ If Settings keeps waiting for the pets and the tray controls stay greyed out, ch
 ### Bundled skins
 
 <p align="center">
-  <img src="docs/images/skins-lineup.png" width="1200" alt="The 17 bundled skins in two rows of characters, nine then eight, each row shown idle and then with a headache: Ice Pack, Fluff, Pixel, Mallard, Rubber Duck, Capybara, Tree Frog, Night Owl, Shy Hedgehog, Penguin, Peacock, Baby Elephant, Cat, Corgi Pup, Axolotl, Red Panda and Gel Blob">
+  <img src="docs/images/skins-lineup.png" width="1200" alt="The original 17 characters, idle and then with a headache: Ice Pack, Fluff, Pixel, Mallard, Rubber Duck, Capybara, Tree Frog, Night Owl, Shy Hedgehog, Penguin, Peacock, Baby Elephant, Cat, Corgi Pup, Axolotl, Red Panda and Gel Blob">
 </p>
 
-Ponkotsu comes with 17 characters. Pick one in **Settings → Characters** or from the tray's **Add** menu, turn everyone into one with **Change everyone to**, or right-click a character and pick another under **Change to**.
+The picture shows the original 17. All 21 are available in **Settings → Characters → Built-in** without installing a separate pack. You can also pick one from the tray's **Add** menu, turn everyone into one with **Change everyone to**, or right-click a character and pick another under **Change to**.
 
 - **Ice Pack** (default): a round duck with a permanent ice pack.
 - **Fluff**: a fuzzy duckling whose eyes spin into dizzy spirals.
@@ -159,6 +159,12 @@ Ponkotsu comes with 17 characters. Pick one in **Settings → Characters** or fr
 - **Axolotl**: a calm, smiling axolotl that cuddles a water droplet and kindly reminds everyone to drink some water.
 - **Red Panda**: a curious, clumsy red panda cub that hugs a frosty green apple.
 - **Gel Blob**: a wobbly mint jelly that's its own cool pack and lends friends a cold squish, and whose snowflake core frosts over with brain freeze when its head aches.
+- **Bulbasaur**: a slow, sunny napper who saves a shady spot for a friend.
+- **Charmander**: a lively parade leader who brings a little warmth along.
+- **Squirtle**: a chatty climber who treats window tops as diving boards.
+- **Psyduck**: a slightly clumsy duck who gets headaches easily and often loses its train of thought.
+
+If you already have a copy of one of these skins in your [skins folder](docs/skins.md#where-skins-live), it takes precedence over the bundled version. You won't see a duplicate.
 
 ### Your own lines
 
@@ -219,6 +225,8 @@ cargo test --locked
 
 ### Making a release
 
+This private build includes four supplied Pokémon skins. Check redistribution rights before sharing the repository or any installer containing them.
+
 The [Release workflow](.github/workflows/release.yml) builds the Windows installers (`.exe` and `.msi`) into a **draft** release for the current version. Run it from the **Actions** tab (**Release** → **Run workflow**) whenever the draft should have the latest `main`: each run replaces the draft's installers, in about five minutes. A published version is never rebuilt.
 
 1. For a new version, bump it everywhere it lives: run `npm version 1.2.3 --no-git-tag-version` (updates `package.json` and `package-lock.json`), set the same number in `src-tauri/tauri.conf.json` (the one the app and the installers use) and `src-tauri/Cargo.toml`, then run `cargo check` in `src-tauri` so `Cargo.lock` follows. Commit, push, and run the workflow: it starts the new version's draft.
@@ -230,4 +238,4 @@ Only share installers built by the Release workflow. A local `npm run tauri buil
 
 ## License
 
-[MIT](LICENSE) © 2026 Ponkotsu contributors
+[MIT](LICENSE) © 2026 Ponkotsu contributors. The MIT license does not cover the supplied Pokémon artwork or its animation frames.

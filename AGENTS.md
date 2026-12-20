@@ -4,7 +4,7 @@ A quick orientation for coding agents and new contributors. It's a map, not the 
 
 ## What this is
 
-Ponkotsu is a free, open-source desktop pet for Windows 10 and 11. Up to five cartoon characters, each with a permanent headache, live along the top of the taskbar. Choose from 17 bundled skins or add your own. They wander, nap, make friends, sit on windows and react to pokes. The tray and **Settings → Games** offer three games on the same desktop overlay: Taskbar Toss, Crown Tag and Penalty Shootout.
+Ponkotsu is a desktop pet for Windows 10 and 11. Up to five cartoon characters, each with a permanent headache, live along the top of the taskbar. Choose from 21 bundled skins or add your own. They wander, nap, make friends, sit on windows and react to pokes. The tray and **Settings → Games** offer three games on the same desktop overlay: Taskbar Toss, Crown Tag and Penalty Shootout.
 
 It's a [Tauri 2](https://tauri.app) app. The Rust side owns the native parts (the transparent overlay window, tray, settings window, CPU and idle-time sampling, skin discovery), and a vanilla TypeScript frontend built with Vite (no framework) draws and animates the characters. The macOS and Linux code is kept but pending: there are no builds for them yet ([docs/ROADMAP.md](docs/ROADMAP.md#macos-and-linux-pending)).
 
@@ -19,8 +19,8 @@ It's a [Tauri 2](https://tauri.app) app. The Rust side owns the native parts (th
 | `src/main.ts`, `src/ipc.ts`, `src/settings.ts` | Wiring; typed wrappers for the app's Rust commands and events; the saved settings. |
 | `src-tauri/src/` | Rust: overlay window and screens, window tracking (Windows), tray, settings window, CPU and idle sampling, skin folders, the user's lines file, autostart. |
 | `src-tauri/tauri.conf.json` | Identifier, version, window flags, CSP, bundled resources. |
-| `skins/<id>/` | The 17 bundled skins (SVG poses and `skin.json`), shipped with the app. Generated from `design/`. |
-| `design/<id>/` | Each bundled character's source: `build.mjs` (the art; writes `skins/<id>/`) and `voice.json` (what it says). |
+| `skins/<id>/` | The 21 bundled skins: 17 with generated SVG poses and four with supplied PNGs under `poses/`. |
+| `design/<id>/` | Each character's `build.mjs` writes `skin.json` with the lines from `voice.json`. The PNG builds share `design/png-poses.mjs`. |
 | `design/voice.mjs` | Shared voice code for the builds, and the voice check. |
 | `design/icon/` | App and tray icon sources, written by the Ice Pack build. |
 | `design/lineup/` | Builds the README's lineup image, `docs/images/skins-lineup.png`. |
@@ -67,8 +67,8 @@ That `final` hash is the current baseline. `trace` is natural life only (30 simu
 **Generated assets:**
 
 ```sh
-node design/<id>/build.mjs            # one character: skins/<id>/ and design/<id>/preview.html
-node design/<id>/build.mjs --render   # also design/<id>/preview.png (headless Edge, or Chrome via BROWSER=<path>)
+node design/<id>/build.mjs            # skin.json; SVG builds also draw poses and write preview.html
+node design/<id>/build.mjs --render   # SVG builds: also preview.png (headless Edge, or Chrome via BROWSER=<path>)
 node design/voice.mjs                 # every voice, and that each skin.json matches its voice.json
 node design/lineup/build.mjs          # docs/images/skins-lineup.png (add a new character's id to SKINS first)
 node design/demo/build.mjs            # docs/images/demo.gif (a minute or two; Node 22, Edge or Chrome, on Windows)
@@ -85,7 +85,7 @@ The Ice Pack build also writes the icon SVGs in `design/icon/` (and with `--rend
   - no animal or sound-effect noises (quack, squeak, beep, "zzz"...), though interjections ("hm", "oh!") and actions ("\*yawn\*") are fine;
   - never a hint that the app watches the user: it only knows how long since the last keyboard or mouse input, so nothing about typing, clicks, their face, what they're doing or what's in their windows;
   - the default lines in `src/engine/phrases.ts` suit every character (no props, no noises).
-- **Bundled characters are generated.** Change `design/<id>/build.mjs` (art) or `design/<id>/voice.json` (lines) and rebuild, rather than editing `skins/<id>/` by hand: the build overwrites it, and `node design/voice.mjs` fails when `skin.json` and `voice.json` disagree. Don't commit `design/*/preview.png` (git-ignored; `--render` makes them).
+- **Bundled manifests are generated.** Change `design/<id>/build.mjs` (art and placement) or `design/<id>/voice.json` (lines) and rebuild rather than editing `skin.json`. The Bulbasaur, Charmander, Squirtle and Psyduck PNGs in `skins/<id>/poses/` are source assets, not generated previews. Keep them private; see [Making a release](README.md#making-a-release). Don't commit `design/*/preview.png`.
 - **Personal skins** live in the [user skins folder](docs/skins.md#where-skins-live), not the repository's `skins/`, which ships in the installers. `"library": "built-in"` changes only how Settings groups a local pack.
 - **Considerate on the desktop:**
   - the overlay is click-through everywhere except over a character;
