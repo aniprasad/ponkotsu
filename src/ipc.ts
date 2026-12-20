@@ -6,10 +6,10 @@
  */
 import { invoke } from "@tauri-apps/api/core";
 import { emitTo, listen, type UnlistenFn } from "@tauri-apps/api/event";
-import type { EngineOptions } from "./engine/types";
+import type { DuckInfo, EngineOptions } from "./engine/types";
 import type { Rect } from "./geometry";
 import type { ScreenLayout, WindowSnapshot, WindowTracking } from "./overlay/types";
-import type { Character, LineCategory, SkinSource } from "./skins/types";
+import type { Character, LineCategory, Personality, SkinSource, Vec2 } from "./skins/types";
 
 /** A skin folder found by the backend (`list_skins`, see `skins.rs`). */
 export interface SkinFolder {
@@ -32,6 +32,8 @@ export type TrayAction =
   | { type: "remove-duck"; duckId: number }
   | { type: "set-all-skins"; skinId: string }
   | { type: "set-paused"; paused: boolean }
+  | { type: "toggle-toss" }
+  | { type: "toggle-crown-tag" }
   | { type: "reload-skins" };
 
 /** What the tray menu shows; sent with `set_tray_state` after every change. */
@@ -40,6 +42,10 @@ export interface TrayState {
   ducks: TrayDuck[];
   /** Shows "Resume" instead of "Pause". */
   paused: boolean;
+  /** Shows "End Taskbar Toss" while the challenge is running. */
+  toss: boolean;
+  /** Shows "End Crown Tag" while the challenge is running. */
+  crownTag: boolean;
   /** Enables the "Add" submenu. */
   canAdd: boolean;
   /** Enables the "Remove" submenu. */
@@ -225,8 +231,13 @@ export const SETTINGS_EVENTS = {
   state: "settings:state",
 } as const;
 
+export type CharacterChange =
+  | Extract<TrayAction, { type: "add-duck" | "remove-duck" }>
+  | { type: "change-duck"; duckId: number; skinId: string };
+
 /** A change asked for by the settings window. */
 export type SettingsChange =
+  | CharacterChange
   /** Some options; the others keep their value. */
   | { type: "options"; options: Partial<EngineOptions> }
   /** Every option back to its default. The user's lines are kept. */
@@ -236,6 +247,9 @@ export type SettingsChange =
 
 /** What the settings window shows. */
 export interface SettingsState {
+  /** The current line-up, including separate ids for duplicates. */
+  ducks: DuckInfo[];
+  characterError: string | null;
   /** The options in effect (numbers already clamped). */
   options: EngineOptions;
   /** Whether the OS reports the idle time, which "Notice when I'm away" and break reminders need. */
@@ -252,12 +266,15 @@ export interface SettingsState {
   skins?: SettingsSkin[];
 }
 
-/** A character (skin) as listed under "Your lines". */
+/** A skin in the character picker and "Your lines". */
 export interface SettingsSkin {
   id: string;
   name: string;
   source: SkinSource;
   character: Character;
+  personality: Personality;
+  pixelArt: boolean;
+  eyes: { color: string; radius: number; positions: Vec2[] } | null;
   /** The skin's own lines from `skin.json`, by category (shown read-only). */
   lines: Partial<Record<LineCategory, string[]>>;
   /** URL of its idle image, for a small picture. */

@@ -268,6 +268,155 @@
     0 0 4px #fff;
 }
 
+/* --------------------------------------------------------- Taskbar Toss */
+
+.toss-board {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.toss-stack,
+.toss-sign {
+  position: absolute;
+  left: var(--target);
+  bottom: 0;
+}
+
+.toss-sign {
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 95%;
+  padding: 5px 12px 6px;
+  border-radius: 13px;
+  border: 2px solid #33240f;
+  box-shadow: 0 2px 0 #33240f55;
+  color: #33240f;
+  background: #fffdf5;
+  text-align: center;
+  font: 700 13px/1.3 "Segoe UI", system-ui, sans-serif;
+}
+
+.toss-tip {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.toss-cup {
+  --paint: #f97860;
+  position: absolute;
+  width: var(--cup);
+  height: var(--cup);
+  filter: drop-shadow(0 2px 1px #33240f45);
+}
+
+.toss-cup:nth-child(2),
+.toss-cup:nth-child(6) {
+  --paint: #ffbf38;
+}
+
+.toss-cup:nth-child(4),
+.toss-cup:nth-child(5) {
+  --paint: #49c7ba;
+}
+
+.toss-cup::before,
+.toss-cup::after {
+  position: absolute;
+  content: "";
+  inset: 0 1px;
+  clip-path: polygon(17% 0, 83% 0, 96% 86%, 100% 86%, 100% 100%, 0 100%, 0 86%, 4% 86%);
+  background: #39271c;
+}
+
+.toss-cup::after {
+  inset: 2px 3px;
+  background:
+    linear-gradient(100deg, transparent 20%, #ffffff66 21% 29%, transparent 30% 70%, #5f372323 71%),
+    linear-gradient(#fff8df 0 8%, var(--paint) 8% 33%, #fff8df 33% 56%, var(--paint) 56% 88%, #fff8df 88%);
+}
+
+.toss-dot {
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  border: 1px solid #39271c;
+  background: #ffe29a;
+  box-shadow: 0 0 0 1px #fff9;
+}
+
+/* ------------------------------------------------------------ Crown Tag */
+
+.crown-tag,
+.crown-tag-crown,
+.crown-tag-sign {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+.crown-tag {
+  z-index: 150;
+}
+
+.crown-tag-crown {
+  width: 42px;
+  height: 30px;
+  filter: drop-shadow(0 1px 0 #fff2ac) drop-shadow(0 1px 1px #33240f80);
+}
+
+.crown-tag-crown::before,
+.crown-tag-crown::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 16%, 29% 43%, 50% 0, 71% 43%, 100% 16%, 90% 100%, 10% 100%);
+  background: #432810;
+}
+
+.crown-tag-crown::after {
+  inset: 4px 3px 2px;
+  background:
+    radial-gradient(circle at 48% 51%, #fff5c6 0.8px, transparent 1px),
+    radial-gradient(circle at 50% 55%, #ff4655 2.5px, #852527 2.7px 3.7px, transparent 4px),
+    linear-gradient(110deg, transparent 24%, #fff9c388 25% 35%, transparent 36%),
+    linear-gradient(#fff8ae, #ffdf2e 34%, #ffae08 73%, #914709 74% 80%, #fff18c 81% 87%, #ffc31d 88%);
+}
+
+.crown-tag-sign {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: max-content;
+  padding: 2px 3px 2px 10px;
+  border: 2px solid #ffdf79;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px #33240f80;
+  color: #fffdf5;
+  background: #382421;
+  font: 700 12px/1.3 "Segoe UI", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.crown-tag-time {
+  width: 34px;
+  border-radius: 10px;
+  background: #ffdf79;
+  color: #33240f;
+  line-height: 18px;
+  text-align: center;
+}
+
+.crown-tag-time.last {
+  background: #ff8c70;
+}
+
 /* -------------------------------------------------------------- paused */
 
 .duck-layer.paused *,

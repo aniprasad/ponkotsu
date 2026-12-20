@@ -246,6 +246,20 @@ export const LINES = {
 const two = (...lines: string[]): ChatScript => ({ with: "any", people: 2, lines });
 const three = (...lines: string[]): ChatScript => ({ with: "any", people: 3, lines });
 
+/** A pair keeps its own little routine while both are out. Either one can start it. */
+export const IN_JOKES = [
+  ["password?", "I forgot.", "correct."],
+  ["roll call.", "here.", "here too.", "perfect attendance."],
+  ["same spot tomorrow?", "how will I find it?", "I'll be here."],
+  ["our secret handshake?", "...I forgot the moves.", "flawless."],
+  ["shall we do the thing?", "...", "just like we practised."],
+];
+
+export const AFTER_COMFORT = {
+  helper: ["how's that head now?", "lighter.", "good.", "thanks for staying."],
+  patient: ["you sat with me when my head hurt.", "I did.", "I saved you a seat."],
+};
+
 /**
  * Conversations anyone can start. Speakers take turns: the one that starts
  * it says line 1, then the partner (then the third, in 3-person chats), and
@@ -261,6 +275,8 @@ export const CHATS: readonly ChatScript[] = [
   two("is the floor warm?", "it's a taskbar", "oh."),
   two("you look familiar", "do I?", "...huh?"),
   two("going anywhere?", "left. maybe right.", "good plan"),
+  { ...two("walk with me?", "is this a parade?", "it is now."), after: "parade" },
+  { ...two("just a little nap?", "I'll keep watch.", "...with your eyes shut?", "yes."), after: "nap" },
   two("I had a thought", "and?", "it's gone now"),
   two("so many windows", "close some?", "can't. no hands."),
   two("hello", "hello", "...", "bye"),
@@ -284,7 +300,7 @@ export const CHATS: readonly ChatScript[] = [
   three("who's in charge?", "not me.", "not me.", "...oh no."),
   three("three of us now.", "a crowd.", "a flock?", "a headache."),
   three("did anyone see that?", "see what?", "what?", "...never mind."),
-  three("let's do something.", "like what?", "nap?", "agreed."),
+  { ...three("let's do something.", "like what?", "nap?", "agreed."), after: "nap" },
   three("we should name this spot.", "spot.", "good name.", "...spot."),
 ];
 

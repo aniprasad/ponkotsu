@@ -9,7 +9,8 @@
  *   trace    natural life of five characters (30 simulated minutes by default), state hashed every second
  *   trace2   the same plus scripted pokes, throws, drops, resizes, add/remove, parades, chats, pauses and
  *            away/back every 15 s (20 minutes by default), state hashed every 0.5 s
- * Each prints one line of JSON. "final" is a hash of everything the characters did and said: for a change that
+ *   play     assertions for friendships, chat outcomes, invitations, Taskbar Toss and Crown Tag
+ * Each prints one line of JSON. The traces' "final" hashes everything the characters did and said: for a change that
  * shouldn't alter behaviour, run the same seed before and after it and compare. See docs/testing.md.
  */
 import { spawnSync } from "node:child_process";
@@ -28,7 +29,7 @@ const flag = (name) => {
 };
 const scenario = args.find((arg, i) => !arg.startsWith("--") && !args[i - 1]?.startsWith("--"));
 if (!scenario || !existsSync(join(HERE, `${scenario}.ts`))) {
-  console.error("usage: node tools/sim/run.mjs <trace | trace2> --seed <n> [--minutes <n>]");
+  console.error("usage: node tools/sim/run.mjs <trace | trace2 | play> --seed <n> [--minutes <n>]");
   process.exit(2);
 }
 

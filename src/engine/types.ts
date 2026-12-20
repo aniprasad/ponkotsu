@@ -94,8 +94,8 @@ export interface EngineContext {
  * passed around directly, e.g. `overlay.setHitTest(engine.hitTest)`.
  */
 export interface Engine {
-  /** Drops in a new character wearing `skin`. Returns its id, or null (and does nothing) at `limits.max`. */
-  addDuck(skin: Skin): DuckId | null;
+  /** Drops in a new character, near its inviter if given. Returns its id, or null at `limits.max`. */
+  addDuck(skin: Skin, invitedBy?: DuckId): DuckId | null;
   /**
    * Removes that character, or the newest one when `id` is omitted. Returns
    * false (and does nothing) at `limits.min` or for an unknown id.
@@ -120,6 +120,12 @@ export interface Engine {
   /** Freezes or resumes every character. */
   setPaused(paused: boolean): void;
   isPaused(): boolean;
+  /** Temporary pull-back throws at a stack of paper cups. */
+  setToss(enabled: boolean): void;
+  isTossEnabled(): boolean;
+  /** Poke the crowned character in time. Starting either game ends the other. */
+  setCrownTag(enabled: boolean): void;
+  isCrownTagEnabled(): boolean;
   /**
    * Changes some options; the rest keep their value. Applies live. Numbers
    * are clamped to their range; unknown keys, wrong types and NaN are ignored.

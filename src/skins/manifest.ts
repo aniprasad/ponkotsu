@@ -78,7 +78,7 @@ const TOP_LEVEL_FIELDS = [
 ];
 const EYE_FIELDS = ["color", "radius", "range", "positions"];
 const CHARACTER_FIELDS = ["kind", "prop"];
-const CHAT_FIELDS = ["with", "people", "lines"];
+const CHAT_FIELDS = ["with", "people", "lines", "after"];
 const FACINGS: Facing[] = ["front", "left", "right"];
 
 export function parseManifest(text: string): ManifestResult {
@@ -409,6 +409,7 @@ function parseChats(value: unknown, self: Character, warnings: string[]): ChatSc
 function parseChat(entry: unknown, where: string, self: Character, warnings: string[]): ChatScript | null {
   let partner = "any";
   let people: 2 | 3 = 2;
+  let after: ChatScript["after"];
   let rawLines: unknown;
   if (Array.isArray(entry)) {
     rawLines = entry;
@@ -430,6 +431,8 @@ function parseChat(entry: unknown, where: string, self: Character, warnings: str
       }
       people = entry.people;
     }
+    if (entry.after === "nap" || entry.after === "parade") after = entry.after;
+    else if (entry.after !== undefined) warnings.push(`"${where}.after" ignored: expected "nap" or "parade"`);
     rawLines = entry.lines;
   } else {
     warnings.push(`"${where}" skipped: it must be a list of lines, or an object with "lines"`);
@@ -461,7 +464,7 @@ function parseChat(entry: unknown, where: string, self: Character, warnings: str
     noteLine(text, `${where}, line ${i + 1}`, i % people === 0 ? self : null, warnings);
     lines.push(text);
   }
-  return { with: partner, people, lines };
+  return { with: partner, people, lines, after };
 }
 
 /** Warns about a usable line that is too long, or that uses a placeholder this character has no value for. */

@@ -1,6 +1,6 @@
 import { dispatchWindow, domLog } from "./env";
 import { createHash } from "node:crypto";
-import { errorsSeen, skins, start } from "./setup";
+import { errorsSeen, pointer, skins, start } from "./setup";
 
 // Like trace (needs a seed), but every 15 s it also does something natural life rarely covers: pokes, throws,
 // gentle drops, bonks, resizes, size changes, add/remove, parades, chats, pause, away/back. The scenario's own
@@ -25,34 +25,24 @@ const step = (seconds: number) => {
     snap();
   }
 };
-const ev = (x: number, y: number, extra: Record<string, unknown> = {}) => ({
-  button: 0,
-  buttons: 1,
-  isPrimary: true,
-  pointerId: 1,
-  clientX: x,
-  clientY: y,
-  preventDefault() {},
-  ...extra,
-});
 const duck = (i: number) => W.ducks[i % W.ducks.length] as any;
 const poke = (i: number) => {
   const d = duck(i);
   const h = d.headOnScreen();
-  d.view.el.dispatch("pointerdown", ev(h.x, h.y));
-  dispatchWindow("pointerup", ev(h.x, h.y, { buttons: 0 }));
+  d.view.el.dispatch("pointerdown", pointer(h.x, h.y));
+  dispatchWindow("pointerup", pointer(h.x, h.y, 0));
 };
 /** Picks one up and moves it by (dx, dy) in `n` steps of 1/60 s; `still` seconds without moving before the release. */
 const fling = (i: number, dx: number, dy: number, n: number, still: number) => {
   const d = duck(i);
   const h = d.headOnScreen();
-  d.view.el.dispatch("pointerdown", ev(h.x, h.y));
+  d.view.el.dispatch("pointerdown", pointer(h.x, h.y));
   for (let k = 1; k <= n; k++) {
-    dispatchWindow("pointermove", ev(h.x + (dx * k) / n, h.y + (dy * k) / n));
+    dispatchWindow("pointermove", pointer(h.x + (dx * k) / n, h.y + (dy * k) / n));
     run(1 / 60);
   }
   if (still > 0) run(still);
-  dispatchWindow("pointerup", ev(h.x + dx, h.y + dy, { buttons: 0 }));
+  dispatchWindow("pointerup", pointer(h.x + dx, h.y + dy, 0));
 };
 const actions: ((k: number) => void)[] = [
   (k) => poke(k),

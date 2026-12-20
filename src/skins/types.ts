@@ -184,6 +184,8 @@ export interface ChatScript {
   with: string;
   /** How many take part. 3-person chats always use "any". */
   people: 2 | 3;
+  /** What the group agreed to do, only if they finish the conversation. */
+  after?: "nap" | "parade";
   /**
    * Speakers take turns in order: the character that starts it says line 1,
    * then speaker 2, then speaker 3 if there is one, and round again.

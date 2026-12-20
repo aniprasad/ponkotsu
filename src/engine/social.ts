@@ -10,17 +10,86 @@
  * with the characters' chattiness (or sleepiness), and cooldowns plus the
  * world's ambient-line budget keep it from getting chatty.
  */
+import type { ChatOptions } from "./chat";
 import type { Duck } from "./duck";
 import { Parade } from "./parade";
+import { AFTER_COMFORT, IN_JOKES } from "./phrases";
 import type { Surface } from "./surfaces";
 import { TUNING as T } from "./tuning";
 import { chance, clamp, pick, pickWeightedItem, rand, shuffled } from "./util";
+import type { PickedChat } from "./voice";
 import type { World } from "./world";
 
 export type VisitPurpose = "comfort" | "nap";
 
+interface Friendship {
+  closeness: number;
+  helper: number | null;
+  joke: string[];
+}
+
 export class Social {
+  private readonly friends = new Map<string, Friendship>();
+
   constructor(private readonly world: World) {}
+
+  // --------------------------------------------------------- friendships
+
+  /** By individual, not skin. Only completed moments count, never an attempted visit or an interrupted chat. */
+  private together(a: Duck, b: Duck, comfort = false): Friendship {
+    const key = this.world.pairKey("friends", a, b);
+    const bond = this.friends.get(key) ?? { closeness: 0, helper: null, joke: pick(IN_JOKES) };
+    bond.closeness = Math.min(T.friendship.max, bond.closeness + (comfort ? T.friendship.comfort : 1));
+    if (comfort) bond.helper = a.id;
+    this.friends.set(key, bond);
+    return bond;
+  }
+
+  forget(duck: Duck): void {
+    for (const other of this.world.ducks) this.friends.delete(this.world.pairKey("friends", duck, other));
+  }
+
+  private closeness(a: Duck, b: Duck): number {
+    return this.friends.get(this.world.pairKey("friends", a, b))?.closeness ?? 0;
+  }
+
+  /** A stroll still gives newcomers a chance. */
+  companion(duck: Duck): Duck | undefined {
+    const candidates = this.world.ducks
+      .filter((other) => other.surface === duck.surface && this.world.canChat(duck, other))
+      .map((other) => ({ other, weight: 1 + this.closeness(duck, other) }));
+    return pickWeightedItem(candidates)?.other;
+  }
+
+  reunion(a: Duck, b: Duck, recent: readonly string[]): PickedChat | null {
+    const key = this.world.pairKey("friends", a, b);
+    const bond = this.friends.get(key);
+    if (!bond) return null;
+    if (bond.helper !== null) {
+      return { key: `comfort:${key}`, lines: bond.helper === a.id ? AFTER_COMFORT.helper : AFTER_COMFORT.patient };
+    }
+    if (bond.closeness < T.friendship.jokeAfter || recent[0] === key || !chance(T.friendship.jokeChance)) return null;
+    return { key, lines: bond.joke };
+  }
+
+  finishedChat(members: Duck[], after: ChatOptions["after"], t: number): void {
+    if (after === "idle") return; // A hello from across the screen.
+    for (let i = 0; i < members.length; i++) {
+      for (let j = i + 1; j < members.length; j++) {
+        const bond = this.together(members[i], members[j]);
+        if (members.length === 2) bond.helper = null;
+      }
+    }
+    if (after === "wander" || t < this.world.quietUntil) return;
+    const [first] = members;
+    if (!members.every((d) => d.isFree() && d.surface === first.surface && this.world.spotFree(d, d.x))) return;
+    if (after === "nap") {
+      first.startSleep(t);
+      for (const other of members.slice(1)) other.startSleep(t, first);
+    } else if (!this.world.presence.isSleepy()) {
+      this.startParade(first, t, false, members);
+    }
+  }
 
   // ------------------------------------------------------------- arrivals
 
@@ -30,17 +99,18 @@ export class Social {
   }
 
   /** A character finished falling. Newcomers get greeted. */
-  landed(duck: Duck, t: number, arriving: boolean): void {
+  landed(duck: Duck, t: number, arriving: boolean, inviter?: Duck): void {
     const spectacle = this.world.spectacle;
     if (spectacle?.duck === duck) spectacle.until = t + T.social.watchFor;
-    if (arriving) this.greet(duck);
+    if (arriving) this.greet(duck, inviter);
   }
 
-  private greet(newcomer: Duck): void {
+  private greet(newcomer: Duck, inviter?: Duck): void {
     const w = this.world;
     if (!w.ready("greet")) return;
-    const greeter = this.nearest(newcomer, (duck) => duck.isFree(), T.social.greetRange);
-    if (!greeter || !chance(T.social.greetChance * greeter.chattiness)) return;
+    const host = inviter?.isFree() && inviter.surface === newcomer.surface ? inviter : null;
+    const greeter = host ?? this.nearest(newcomer, (duck) => duck.isFree(), T.social.greetRange);
+    if (!greeter || (!host && !chance(T.social.greetChance * greeter.chattiness))) return;
     w.coolDown("greet", T.social.greetCooldown);
     w.later(rand(T.social.greetDelay), () => {
       if (!greeter.isFree() || !newcomer.isFree() || greeter.surface !== newcomer.surface) return;
@@ -75,7 +145,7 @@ export class Social {
           return walk <= Math.min(T.social.comfortMaxTravel * duck.comforting, left * 0.8);
         },
         T.social.comfortRange,
-        (duck) => duck.comforting,
+        (duck) => duck.comforting * (1 + this.closeness(duck, sufferer) * T.friendship.reach),
       );
       if (!friend || !chance(T.social.comfortChance * friend.chattiness * friend.comforting)) return;
       if (!friend.visit(sufferer, "comfort", w.now)) return;
@@ -87,6 +157,7 @@ export class Social {
   /** A friend walked up to someone: comfort it, or lie down next to it. */
   visitArrived(visitor: Duck, target: Duck, purpose: VisitPurpose, t: number): void {
     const w = this.world;
+    this.together(visitor, target, purpose === "comfort");
     if (purpose === "nap") {
       visitor.startSleep(t, target);
       return;
@@ -122,7 +193,12 @@ export class Social {
   napNear(duck: Duck, t: number): boolean {
     if (!chance(T.nap.nearChance * clamp(duck.sleepiness(), 0.25, 1.6))) return false;
     const range = T.nap.nearRange * (1 + this.world.presence.level() * T.activity.nearReach);
-    const sleeper = this.nearest(duck, (other) => other.activity === "sleep", range);
+    const sleeper = this.nearest(
+      duck,
+      (other) => other.activity === "sleep",
+      range,
+      (other) => 1 + this.closeness(duck, other) * T.friendship.reach,
+    );
     return sleeper !== null && duck.visit(sleeper, "nap", t);
   }
 
@@ -286,21 +362,21 @@ export class Social {
     return false;
   }
 
-  /** Starts follow-the-leader with `leader` if it's time (or `force`d) and someone is free to follow. */
-  startParade(leader: Duck, t: number, force: boolean): boolean {
+  /** Chat partners have already agreed to march, but still need room and a break between parades. */
+  startParade(leader: Duck, t: number, force: boolean, invited?: Duck[]): boolean {
     const w = this.world;
     if (w.parade || !leader.isFree()) return false;
-    if (!force && (t < w.quietUntil || !w.ready("parade") || !chance(T.parade.chance * leader.chattiness * leader.leading))) {
-      return false;
-    }
-    const willing = w.ducks
+    if (!force && (t < w.quietUntil || !w.ready("parade"))) return false;
+    const agreed = force || invited !== undefined;
+    if (!agreed && !chance(T.parade.chance * leader.chattiness * leader.leading)) return false;
+    const willing = (invited ?? w.ducks)
       .filter(
         (duck) =>
           duck !== leader &&
           duck.surface === leader.surface &&
           duck.isFree() &&
           Math.abs(duck.x - leader.x) <= T.parade.joinRange &&
-          (force || chance(T.parade.joinChance * clamp(duck.chattiness, 0.3, 1.2))),
+          (agreed || chance(T.parade.joinChance * clamp(duck.chattiness, 0.3, 1.2))),
       )
       .sort((a, b) => Math.abs(a.x - leader.x) - Math.abs(b.x - leader.x));
     // It marches away from its followers, so only those already behind it join

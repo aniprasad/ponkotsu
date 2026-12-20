@@ -56,7 +56,8 @@ cargo test --locked
 
 ```sh
 node tools/sim/run.mjs trace2 --seed 3 --minutes 10
-# {"seed":"3","minutes":10,"actions":40,"linesSaid":144,"final":"bbc9b0faed07d624","errors":[]}
+# {"seed":"3","minutes":10,"actions":40,"linesSaid":141,"final":"6e71edbd52331fdf","errors":[]}
+node tools/sim/run.mjs play --seed 3  # friendships, chat outcomes, invitations, Taskbar Toss and Crown Tag
 ```
 
 That `final` hash is the current baseline. `trace` is natural life only (30 simulated minutes by default); `trace2` adds a scripted poke, throw, resize, parade and so on every 15 s (20 minutes by default). For a change that shouldn't alter behaviour, run a few seeds of both before and after it: every `final` must match and `errors` must stay empty. More in [docs/testing.md](docs/testing.md#engine-simulator).

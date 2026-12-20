@@ -52,7 +52,7 @@ flowchart LR
 | `src-tauri/src/windows_watch.rs` | Window tracking for sitting on windows (Windows only): a scan of the desktop's top-level windows (positions, sizes and flags only), the tracking modes, and the `overlay-windows` event. |
 | `src-tauri/src/qa_window.rs` | Test windows (debug builds on Windows only): small non-activating windows for characters to sit on, opened and moved by tests over CDP (see [testing.md](testing.md#testing-in-the-running-app)). |
 | `src-tauri/src/win32.rs` | Raw Win32 declarations shared by the two above. |
-| `src-tauri/src/tray.rs` | Tray icon and menu (Add ▸, Remove ▸, Change everyone to ▸, Pause, Settings…, Open skins folder, Quit). Clicks become `tray-action` events; `set_tray_state` updates the menu. |
+| `src-tauri/src/tray.rs` | Tray icon and menu (Add ▸, Remove ▸, Change everyone to ▸, Taskbar Toss, Crown Tag, Pause, Settings…, Open skins folder, Quit). Clicks become `tray-action` events; `set_tray_state` updates the menu. |
 | `src-tauri/src/cpu.rs` | Samples overall CPU usage once a second (`sysinfo`). |
 | `src-tauri/src/idle.rs` | Samples the OS idle time (seconds since the last keyboard or mouse input; never which keys) every 2 s and sends it to the overlay as `user-idle`. Windows and macOS. |
 | `src-tauri/src/skins.rs` | Finds skin folders and reads their `skin.json`; opens the user skins folder. |
@@ -67,7 +67,7 @@ flowchart LR
 | `src/skins/` | Skin types, `skin.json` validation (including each character's voice and personality), image loading, state fallbacks, and the user's own lines (`customLines.ts`: checks, and adding them to a skin's lines). |
 | `src/engine/` | The characters: behaviour, group life, physics and drawing. `types.ts` is its public interface; see [Engine](#engine-srcengine). |
 | `src/main.ts` | Wiring: creates the overlay, loads skins (one shared `Skin` per id, with the user's lines), starts the engine with the saved characters and options, passes on the idle time, handles tray actions and the right-click menu, reports tray state. The only writer of the settings and of the user's lines (for the settings window). |
-| `src/duckMenu.ts` | The right-click menu on a character (Tauri's JS menu API): Change to ▸, Remove and Settings…. |
+| `src/duckMenu.ts` | The right-click menu on a character (Tauri's JS menu API): Invite a friend, Change to ▸, Remove and Settings…. |
 | `src/settings.ts` | The saved settings: which characters are out (one skin id each) and the options (localStorage). |
 | `settings.html`, `src/settings-ui/` | The settings window: a second Vite page. |
 | `skins/` | Bundled skins, shipped as app resources. Format: [skins.md](skins.md). |
@@ -129,13 +129,14 @@ characters in `ducks` (one loaded skin each, in order) and returns the
 
 | Member | Purpose |
 |---|---|
-| `addDuck(skin)` | Drops in a new character. Returns its id, or `null` at `limits.max`. |
+| `addDuck(skin, invitedBy?)` | Drops in a new character, near the inviter if given its id. Returns the new id, or `null` at `limits.max`. |
 | `removeDuck(id?)` | Removes that character (or the newest): it says bye and hops off. `false` at `limits.min`. |
 | `setDuckSkin(id, skin)`, `setAllSkins(skin)` | Swap skins in place (with a little hop). |
 | `replaceSkin(skin)` | After a reload: everyone wearing `skin.id` gets the new object. |
 | `ducks()`, `duckCount()`, `duckAt(x, y)` | `{ id, skinId, name }` per character, oldest first; who's under a point (for the right-click menu). |
 | `onChange(fn)` | Called once per batch of changes after characters are added, removed or change skin. |
 | `setPaused`, `isPaused`, `hitTest`, `destroy` | Pause (frozen, click-through), the overlay's hit test, cleanup. |
+| `setToss(enabled)`, `isTossEnabled()`, `setCrownTag(enabled)`, `isCrownTagEnabled()` | Taskbar Toss and Crown Tag. Starting one ends the other. Both start off; neither the game nor its score is saved. |
 | `setOptions(partial)`, `options()` | The user's `EngineOptions` (size, chattiness, sleepiness, CPU headaches, away naps, break reminders and how often (`breakEvery`), low power, climbing onto windows; `DEFAULT_ENGINE_OPTIONS`), applied live. Numbers are clamped (`breakEvery` snaps to the nearest of 30, 45, 60 or 90 minutes); junk is ignored. |
 | `setUserIdle(seconds \| null)` | The OS idle time (seconds since the last keyboard or mouse input, never which keys), every ~2 s; `null` when unknown. |
 
@@ -155,6 +156,8 @@ primary button, so a held character drops), and imports its own CSS.
 | `options.ts` | Merging and checking `EngineOptions`. |
 | `chat.ts` | Conversations between 2 or 3 characters. |
 | `parade.ts` | Follow-the-leader. |
+| `toss.ts` | Taskbar Toss: the pull-back gesture, dotted guide, stack of cups and score. |
+| `crownTag.ts` | Crown Tag: choosing who wears the crown, timing each turn and keeping score. |
 | `voice.ts` | Picks lines (the defaults plus the skin's own) and chats, and fills in placeholders. |
 | `world.ts` | Shared state: characters, chats, the parade, clocks, CPU, cooldowns, a task scheduler, per-skin caches, free spots, characters walking past each other and the bubble layout, plus the screens' layout and the window tops. |
 | `surfaces.ts` | Where characters can be: the screens' work areas (anything else is a dead zone), each screen's floor, ways between screens, and the visible parts of windows' top edges (`windowParts`, a pure function: real and fake windows go through it alike). |
@@ -178,6 +181,8 @@ stateDiagram-v2
   walk --> react: bumps into someone, or a clumsy one trips
   walk --> idle: turns back, or stops behind a slower walker
   chat --> walk: wander off
+  chat --> sleep: agreed to nap
+  chat --> parade: agreed to march
   idle --> confused: every 1-2 minutes
   confused --> idle
   idle --> parade: leads or joins follow-the-leader
@@ -289,7 +294,15 @@ movement, bubbles and the headache meter run alongside the activity.
     the next check.
   - A `null` idle time (unsupported platform) turns all of this off.
 - **Group life** (`social.ts`) runs on events, never every frame:
-  - a newcomer is greeted by the nearest free character, and answers;
+  - a newcomer can be greeted by the nearest free character, and answers.
+    An inviter gets first choice if free on the same surface;
+  - `Social` remembers pairs by individual id, not skin. A finished chat
+    (not a greeting) or a nap visit adds one step of closeness, a comfort
+    visit two, up to three. Close friends are more likely to seek each other
+    on a walk and count as nearer for naps and comfort. They can share a
+    running joke and remember who helped whom at their next one-to-one
+    chat. Aborted chats don't count. Removing someone drops its friendships;
+    none are saved;
   - a friend walks over to keep someone with a headache company (only if it
     can get there well before the friend would be better anyway). A keen
     comforter (`comforting`) counts as nearer by that factor, is willing to
@@ -307,7 +320,10 @@ movement, bubbles and the headache meter run alongside the activity.
   - a meeting near a third free character can become a 3-way chat: the two
     start talking once they're together (the starter must get there within
     `chat.maxApproach`, 5 s) and the third walks in and joins by its own first
-    line (`chat.joinWithin`, 9 s); chatting characters look at whoever is talking;
+    line (`chat.joinWithin`, 9 s); chatting characters look at whoever is talking.
+    Scripts can specify `after: "nap"` or `after: "parade"`. Only a completed
+    chat can lead to the action, with everyone free on the same surface.
+    A parade still needs room and respects the shared cooldown;
   - follow-the-leader: the leader marches away from its followers (only those
     already behind it join), and the line falls apart when it forgets where it
     was going. Characters with a high `leading` start one more often;
@@ -385,6 +401,25 @@ movement, bubbles and the headache meter run alongside the activity.
   above the feet) and swings like a pendulum; let go, it keeps the pointer's
   momentum. Picking up and letting go start from where the character is
   drawn, so nothing jumps.
+- **Taskbar Toss** (`toss.ts`, on demand from the tray): a drag pulls the
+  character back instead of dangling it. Pulling sideways adds lift because
+  the taskbar leaves little room to pull down. The guide uses the same
+  `fly` step as falling, only on pointer moves. A shot uses the current
+  screen's floor and walls, not window tops, so it doesn't ask for window
+  tracking. Each physics step checks for cup hits, bottom row first so a
+  lost support topples the cups above it. Only tumbling cups need extra
+  frames. The sign, cups and dots don't take clicks. Cancelling, pausing or
+  changing screens during a pull drops the character without firing.
+- **Crown Tag** (`crownTag.ts`, also from the tray): `Duck.poke` still
+  gives the usual reaction. Poking the crowned character within 3 s earns
+  a point and passes the crown to someone else. A wrong poke or timeout
+  resets the streak. With one player, the crown hides for 0.9–1.7 s
+  between turns; poking early breaks the streak. Only grounded characters
+  count, not those passing behind someone. If the target leaves or can't
+  be poked, the game picks again without penalty. The crown and score
+  follow the drawn pose and reserve space in the bubble layout, not the
+  hit test. The engine clock wakes for whole seconds on the countdown and
+  the end of a solo wait, never for extra animation frames.
 - **Screens and windows** (`surfaces.ts`): characters live on *surfaces*:
   each screen's floor (the bottom of its work area, from the overlay's
   `screens()`) and, on Windows, the visible parts of windows' top edges. Each
@@ -399,8 +434,8 @@ movement, bubbles and the headache meter run alongside the activity.
     at the same height (within 4 px), or a little hop down to a lower one (at
     most 700 px; it meant to, so no "oof"). A higher floor, or no screen
     beyond, and it turns around as at any edge. Newcomers drop in on the
-    primary screen; a character dragged or thrown onto another screen lands
-    and stays there.
+    primary screen, or on the inviter's screen for **Invite a friend**. A
+    character dragged or thrown normally onto another screen lands and stays there.
   - *Screens change* (`onScreens`; the newest `seq` wins): everyone moves with
     the overlay (`remap`) and with their screen; anyone whose screen is gone
     drops in again on the primary (without a greeting).
@@ -508,7 +543,7 @@ movement, bubbles and the headache meter run alongside the activity.
   default, and `nightOwl`, `false` by default; `DEFAULT_PERSONALITY`),
   `lines` (its own lines per
   category, added to the engine's defaults) and `chats` (conversations it can
-  start, normalised to `{ with, people, lines }`). `LINE_CATEGORIES` in
+  start, normalised to `{ with, people, lines, after? }`). `LINE_CATEGORIES` in
   `types.ts` is the canonical list of line categories, and `LINE_TOKENS` the
   placeholders. Problems in these fields are warnings: the skin stays usable.
   The format is in [skins.md](skins.md#voice-and-personality).
@@ -531,8 +566,11 @@ The tray menu is built in Rust from the state the frontend reports with
   ("Ice Pack 1", "Ice Pack 2"). Disabled at the minimum.
 - **Change everyone to ▸**: each skin (checked when every character wears it;
   invalid ones greyed out), then "Reload skins".
-- **Pause / Resume**, **Settings…**, **Open skins folder**, **Quit
-  Ponkotsu**. The tooltip says how many characters are out.
+- **Taskbar Toss / End Taskbar Toss**, **Crown Tag / End Crown Tag**: a game
+  can start with at least one character out and the engine running. It can
+  still be ended while paused.
+- **Pause / Resume**, **Settings…**, **Open skins folder**, **Quit Ponkotsu**.
+  The tooltip says how many characters are out.
 
 Clicks come back to the frontend as `tray-action` events, except
 "Settings…", "Open skins folder" and "Quit", which Rust handles. `main.ts`
@@ -540,8 +578,9 @@ runs the actions one at a time; menu ids that aren't the tray's are ignored
 by the Rust handler.
 
 Right-clicking a character opens a native popup menu, built with Tauri's JS
-menu API (`src/duckMenu.ts`): **Change to ▸** (each usable skin, the current
-one checked), **Remove** (disabled at the minimum) and **Settings…**.
+menu API (`src/duckMenu.ts`): **Invite a friend** (a surprise guest on that
+screen, disabled at the maximum), **Change to ▸** (each usable skin, the
+current one checked), **Remove** (disabled at the minimum) and **Settings…**.
 `engine.duckAt(x, y)` finds the character under the cursor. The overlay never
 shows the browser's context menu.
 
@@ -583,6 +622,9 @@ sequenceDiagram
   participant R as Rust
   W->>M: settings:get
   M->>W: settings:state (with skins)
+  W->>M: settings:set (add-duck, change-duck or remove-duck)
+  M->>M: update line-up, save and update tray
+  M->>W: settings:state
   W->>M: settings:set { type: "options", options }
   M->>M: engine.setOptions, save to localStorage
   M->>W: settings:state
@@ -592,12 +634,19 @@ sequenceDiagram
   M->>W: settings:state
 ```
 
-- `settings:state` carries the options in effect, whether the OS reports the
+- `settings:state` carries the current line-up and any `characterError`,
+  the options in effect, whether the OS reports the
   idle time (`activitySupported`) and whether the desktop's windows can be
   seen (`windowsSupported`: Windows only), the user's lines, why
   `custom-lines.json` can't be used (if so) and the last error. The skins (id,
-  name, kind and prop, their own lines and a picture) come only with the reply
+  name, kind and prop, personality, their own lines and an idle image with
+  pupil and pixel art details) come only with the reply
   to `settings:get` and after a skin reload, because they're large.
+- **Characters** (`characters.ts`) draws portraits with the idle pupils
+  and shows a short description. **Your lines** uses the same portrait so
+  skins with engine-drawn pupils don't have blank eyes. Custom skins use
+  their personality traits for the description.
+  Changes and removals use the individual id, even with identical skins.
 - Changes run in the same queue as the menu actions. The window keeps a
   control's new value until its own change comes back (at most 1.5 s), so an
   older state can't undo it, and the size slider sends at most 10 changes a
@@ -658,7 +707,7 @@ doesn't know are kept in the file.
 | `autostart_enabled` | `boolean`: whether Ponkotsu starts when the user signs in (as the OS reports it). |
 | `set_autostart { enabled }` | Turns it on or off; returns the new state. On Windows, on writes the quoted path; off removes every trace (also the `StartupApproved` mark). |
 | `save_focus`, `restore_focus` | Around a popup menu: remember the focused window, then give it the focus back if the overlay took it (Windows; no-ops elsewhere). |
-| `set_tray_state { state }` | `{ ducks: [{ id, skinId, name }], paused, canAdd, canRemove, skins: [{ id, name, error? }] }`. |
+| `set_tray_state { state }` | `{ ducks: [{ id, skinId, name }], paused, toss, crownTag, canAdd, canRemove, skins: [{ id, name, error? }] }`. |
 
 The settings window also calls `plugin:app|version`.
 
@@ -668,10 +717,10 @@ The settings window also calls `plugin:app|version`.
 | `overlay-screens` | A `ScreenLayout`, to the overlay whenever the displays change (added, removed, moved, resized, rescaled, a taskbar moved), measured against where the window really is. |
 | `overlay-windows` | A `WindowSnapshot`, to the overlay only while window tracking is on and only when something changed (Windows only). |
 | `user-idle` | `{ seconds: number \| null }`: the OS idle time, to the overlay about every 2 s (Windows and macOS; never sent elsewhere). |
-| `tray-action` | `{ type: "add-duck", skinId }` (`null` for "Surprise me"), `{ type: "remove-duck", duckId }`, `{ type: "set-all-skins", skinId }`, `{ type: "set-paused", paused }` or `{ type: "reload-skins" }`. "Settings…", "Open skins folder" and "Quit" are handled in Rust. |
+| `tray-action` | `{ type: "add-duck", skinId }` (`null` for "Surprise me"), `{ type: "remove-duck", duckId }`, `{ type: "set-all-skins", skinId }`, `{ type: "toggle-toss" }`, `{ type: "toggle-crown-tag" }`, `{ type: "set-paused", paused }` or `{ type: "reload-skins" }`. "Settings…", "Open skins folder" and "Quit" are handled in Rust. |
 | `settings:get` | Settings window → overlay page, no payload: please send `settings:state` with the skins. |
-| `settings:set` | Settings window → overlay page: `{ type: "options", options }`, `{ type: "reset" }` or `{ type: "lines", skinId, category, lines }`. |
-| `settings:state` | Overlay page → settings window, after every change: `{ options, activitySupported, windowsSupported, customLines, customLinesError, error, skins? }`. |
+| `settings:set` | Settings window → overlay page: `add-duck` or `remove-duck` as above, `{ type: "change-duck", duckId, skinId }`, `{ type: "options", options }`, `{ type: "reset" }` or `{ type: "lines", skinId, category, lines }`. |
+| `settings:state` | Overlay page → settings window, after every change: `{ ducks, characterError, options, activitySupported, windowsSupported, customLines, customLinesError, error, skins? }`. |
 
 ## How click-through works
 
@@ -786,7 +835,9 @@ click-through window gets no mouse events, so:
 
 - `npm run tauri dev` runs the app with hot reload. Webview console messages
   are forwarded to the terminal. Vite serves both pages: the overlay at `/`
-  and the settings window at `/settings.html`.
+  and the settings window at `/settings.html`. Vite announces HTML reloads
+  to both pages. A settings-only reload must leave the overlay's engine and
+  tray and settings listeners running.
 - In dev builds, `window.ponkotsu` (overlay, settings, engine, catalog, the
   loaded `skins` and the user's `customLines`) is available in the overlay's
   dev tools console: **Shift+right-click** a character, then Inspect (a plain

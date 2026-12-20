@@ -8,6 +8,8 @@ import "./settings.css";
 import { getVersion } from "@tauri-apps/api/app";
 import type { EngineOptions } from "../engine/types";
 import { backend, settingsBus, type SettingsChange, type SettingsSkin, type SettingsState } from "../ipc";
+import { setUpCharacters } from "./characters";
+import { byId } from "./dom";
 import { setUpLines } from "./lines";
 
 /** The choices' values; a saved value in between shows as the nearest one. */
@@ -43,6 +45,7 @@ async function main(): Promise<void> {
   const change = (next: SettingsChange): void => {
     settingsBus.change(next).catch((err) => console.error("[settings] could not send a change", err));
   };
+  const characters = setUpCharacters(change);
   const lines = setUpLines(change);
 
   // ------------------------------------------------------------ state
@@ -55,6 +58,7 @@ async function main(): Promise<void> {
       byId("connecting").hidden = true;
       byId("content").hidden = false;
     }
+    characters.render(next, skins);
     renderOptions(next);
     lines.render(next, skins);
   });
@@ -239,12 +243,6 @@ function radios(name: string): HTMLInputElement[] {
 function checkNearest(name: string, values: readonly number[], value: number): void {
   const nearest = values.reduce((best, v) => (Math.abs(v - value) < Math.abs(best - value) ? v : best));
   for (const radio of radios(name)) radio.checked = Number(radio.value) === nearest;
-}
-
-function byId<T extends HTMLElement = HTMLElement>(id: string): T {
-  const element = document.getElementById(id);
-  if (!element) throw new Error(`#${id} is missing from settings.html`);
-  return element as T;
 }
 
 function message(err: unknown): string {

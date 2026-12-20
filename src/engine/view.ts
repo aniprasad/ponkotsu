@@ -360,7 +360,7 @@ export class BubbleView {
 const written = new WeakMap<HTMLElement, Map<string, string>>();
 
 /** Sets a style property only when it changes (DOM writes are the expensive part). */
-function style(el: HTMLElement, property: string, value: string): void {
+export function style(el: HTMLElement, property: string, value: string): void {
   let values = written.get(el);
   if (!values) written.set(el, (values = new Map()));
   if (values.get(property) === value) return;

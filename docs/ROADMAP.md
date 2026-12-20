@@ -121,17 +121,25 @@ back on needs:
 - **Dev and installed copies** share the app identifier, so only one of them
   runs at a time, and they share their settings and skins folder.
 
+## Follow-ups
+
+- **Penalty Shootout:** after trying Crown Tag, try five shots at a little
+  goal on the taskbar. Launch one character past a keeper who glances
+  towards its dive. Use the same overlay, without opening a game window.
+- **A browser playground:** try Ponkotsu without installing it. The
+  [demo's pretend desktop](../design/demo/README.md) already runs the real
+  engine with a stand-in backend. Give it live controls for picking friends,
+  poking, throwing and Taskbar Toss instead of the recorded scene.
+- **More pair banter:** of the 136 distinct pairs in the bundled cast, 81
+  have targeted chats in only one direction and 40 have none. Let either
+  partner speak first when they meet, then fill the gaps in the voices.
+
 ## Ideas
 
 - **Sounds:** there are none, and lines deliberately avoid noises. Any sound
   would be opt-in.
-- **More banter:** the newer characters have chats meant for the original six;
-  the original six have none for the newer kinds yet.
 - **More characters:** the pipeline and rules are in
   [skins.md](skins.md#adding-a-bundled-character).
-- **A browser sandbox:** a page where people can play with the characters
-  without installing anything. The engine already runs outside the app (the
-  simulator runs it in Node).
 - **A simulator check in CI:** run `tools/sim/run.mjs` with a fixed seed and
   compare the hash with an expected value kept in the repo, updated whenever
   a change is meant to alter behaviour.

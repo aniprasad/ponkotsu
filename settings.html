@@ -14,7 +14,20 @@
 
       <div id="content" class="content" hidden>
         <section class="card" aria-labelledby="characters-title">
-          <h2 id="characters-title">Characters</h2>
+          <div class="character-head">
+            <h2 id="characters-title">Characters</h2>
+            <span id="character-count" class="count" role="status"></span>
+            <button id="add-character" type="button" class="primary" aria-haspopup="dialog">Add…</button>
+          </div>
+          <ul id="lineup" aria-label="Current characters"></ul>
+          <p id="character-error" class="problem" role="alert" hidden></p>
+          <dialog id="character-picker" aria-labelledby="picker-title">
+            <div class="character-head">
+              <h2 id="picker-title"></h2>
+              <button id="picker-cancel" type="button" autofocus>Cancel</button>
+            </div>
+            <div id="skin-choices"></div>
+          </dialog>
           <div class="field">
             <div class="field-head">
               <label for="size">Size</label>
@@ -125,7 +138,7 @@
             Give a character more to say. Your lines are added to the ones it already has, and it picks them more often.
           </p>
           <div class="pickers">
-            <img id="lines-preview" class="preview" alt="" hidden />
+            <span id="lines-preview" class="preview" aria-hidden="true" hidden></span>
             <div class="field">
               <label for="lines-skin">Character</label>
               <select id="lines-skin"></select>

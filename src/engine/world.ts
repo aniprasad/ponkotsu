@@ -8,15 +8,17 @@ import type { Point } from "../geometry";
 import type { Overlay } from "../overlay";
 import { resolveState, type ResolvedState, type Skin, type StateName } from "../skins";
 import { Chat, type ChatOptions } from "./chat";
+import type { CrownTag } from "./crownTag";
 import type { Duck } from "./duck";
 import { measure, measureArt, type ArtInfo, type Metrics } from "./metrics";
 import type { Parade } from "./parade";
 import { Presence } from "./presence";
 import { Social } from "./social";
+import type { TaskbarToss } from "./toss";
 import { TUNING as T } from "./tuning";
 import { DEFAULT_ENGINE_OPTIONS, type EngineOptions } from "./types";
 import { clamp, ease, pixelRatio, rand, type Range } from "./util";
-import type { BubbleView } from "./view";
+import type { Box, BubbleView } from "./view";
 import { pickChat } from "./voice";
 import { IDENTITY, Layout, windowParts, type Area, type Exit, type Remap, type ScreenLayout, type Surface, type WindowInfo } from "./surfaces";
 
@@ -40,6 +42,8 @@ export class World {
   readonly leaving: Duck[] = [];
   readonly chats = new Set<Chat>();
   parade: Parade | null = null;
+  toss: TaskbarToss | null = null;
+  crownTag: CrownTag | null = null;
   readonly social: Social;
   /** Engine clock in seconds (stops while paused). */
   now = 0;
@@ -524,13 +528,17 @@ export class World {
   startChat(members: Duck[], t: number): Chat | null {
     const places = Chat.plan(this, members);
     if (!places) return null;
-    const picked = pickChat(
-      members.map((duck) => duck.skin),
-      this.recentChats,
-    );
+    const reunion = members.length === 2 ? this.social.reunion(members[0], members[1], this.recentChats) : null;
+    const picked =
+      reunion ??
+      pickChat(
+        members.map((duck) => duck.skin),
+        this.recentChats,
+        !this.parade && this.ready("parade") && !this.presence.isSleepy(),
+      );
     if (!picked) return null;
     this.recentChats = [picked.key, ...this.recentChats.filter((key) => key !== picked.key)].slice(0, T.chat.memory);
-    return this.beginChat(members, picked.lines, t, { approach: true, after: "wander", places });
+    return this.beginChat(members, picked.lines, t, { approach: true, after: picked.after ?? "wander", places });
   }
 
   /** Starts an exchange whose lines are already filled in (greetings). */
@@ -602,7 +610,7 @@ export class World {
     for (const duck of this.ducks) if (duck.bubble.visible) bubbles.push(duck.bubble);
     for (const duck of this.leaving) if (duck.bubble.visible) bubbles.push(duck.bubble);
     bubbles.sort((a, b) => a.shownAt - b.shownAt);
-    const placed: BubbleView[] = [];
+    const placed: Box[] = this.crownTag?.obstacles() ?? [];
     const clear = (bubble: BubbleView) => !placed.some((other) => overlaps(other, bubble, gap));
     for (const bubble of bubbles) {
       if (!clear(bubble)) {
@@ -653,7 +661,7 @@ function fits(bubble: BubbleView, spot: { left: number; top: number }, gap: numb
   return bubble.headX >= spot.left + 12 && bubble.headX <= spot.left + bubble.width - 12;
 }
 
-function overlaps(a: BubbleView, b: BubbleView, gap: number): boolean {
+function overlaps(a: Box, b: Box, gap: number): boolean {
   return (
     a.left < b.left + b.width + gap &&
     b.left < a.left + a.width + gap &&

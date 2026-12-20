@@ -361,6 +361,137 @@ input[role="switch"]:checked::before {
   background: var(--on-accent);
 }
 
+/* ------------------------------------------------------- characters */
+
+.character-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.character-head h2 {
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.character-head button {
+  margin-left: auto;
+  padding: 4px 12px;
+}
+
+.character {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 6px;
+  text-align: left;
+}
+
+.portrait {
+  grid-area: 1 / 1 / 3 / 2;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: var(--accent);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.portrait canvas {
+  width: 48px;
+  height: 48px;
+}
+
+.character-name {
+  grid-area: 1 / 2;
+  align-self: end;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.character .hint {
+  grid-area: 2 / 2;
+  align-self: start;
+  margin: 0;
+  line-height: 1.3;
+}
+
+#lineup {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px;
+}
+
+#lineup .character {
+  grid-template-columns: 48px minmax(0, 1fr) auto auto;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+#lineup button {
+  grid-row: 1 / 3;
+  padding: 4px 6px;
+  font-size: 13px;
+}
+
+@media (max-width: 420px) {
+  #lineup button {
+    grid-row: 1;
+  }
+  #lineup .character-name {
+    align-self: center;
+  }
+  #lineup .hint {
+    grid-column: 2 / -1;
+  }
+}
+
+#character-error {
+  margin-bottom: 8px;
+}
+
+#character-picker {
+  width: 560px;
+  max-width: calc(100% - 24px);
+  max-height: calc(100% - 24px);
+  padding: 12px;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+#character-picker[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+#character-picker::backdrop {
+  background: rgb(0 0 0 / 0.35);
+}
+
+#skin-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(166px, 1fr));
+  gap: 8px;
+  padding: 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+#skin-choices .character {
+  padding: 6px;
+}
+
+#skin-choices [aria-current] {
+  border-color: var(--accent);
+  background: var(--mine);
+}
+
 /* ------------------------------------------------------- your lines */
 
 .pickers {
@@ -374,10 +505,10 @@ input[role="switch"]:checked::before {
   grid-template-columns: 1fr 1fr;
 }
 
-.preview {
+.preview .portrait,
+.preview canvas {
   width: 44px;
   height: 44px;
-  object-fit: contain;
 }
 
 /* Narrow windows: the picture and the character on one row, the situation below. */

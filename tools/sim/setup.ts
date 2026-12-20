@@ -79,6 +79,10 @@ if (process.env.SIM_TRAITS) {
   }
 }
 
+export const pointer = (x: number, y: number, buttons = 1) => ({
+  button: 0, buttons, isPrimary: true, pointerId: 1, clientX: x, clientY: y, preventDefault() {},
+});
+
 export const errorsSeen: string[] = [];
 console.error = (...args: unknown[]) => {
   errorsSeen.push(args.map((a) => (a instanceof Error ? a.stack?.split("\n").slice(0, 3).join(" | ") : String(a))).join(" "));

@@ -9,15 +9,17 @@
 import "./styles.css";
 import { showDuckMenu } from "./duckMenu";
 import { DEFAULT_ENGINE_OPTIONS, DUCK_LIMITS, startEngine, type DuckId, type Engine, type EngineOptions } from "./engine";
-import { backend, settingsBus, type CustomLines, type SettingsChange, type SettingsSkin } from "./ipc";
+import { backend, settingsBus, type CharacterChange, type CustomLines, type SettingsChange, type SettingsSkin } from "./ipc";
 import { createOverlay, type TrayAction, type TrayDuck, type TraySkin } from "./overlay";
 import { engineOptions, loadSettings, readOptions, saveSettings, startingDucks, DEFAULT_SKIN_ID } from "./settings";
 import {
   customLinesFor,
+  DEFAULT_PERSONALITY,
   LINE_CATEGORIES,
   loadSkin,
   previewImage,
   scanSkins,
+  SKIN_DEFAULTS,
   withCustomLines,
   type LinesByCategory,
   type Skin,
@@ -60,7 +62,10 @@ async function main(): Promise<void> {
     for (const unlisten of unlisteners) unlisten();
   };
   window.addEventListener("beforeunload", dispose);
-  import.meta.hot?.on("vite:beforeFullReload", dispose);
+  import.meta.hot?.on("vite:beforeFullReload", ({ path }) => {
+    // Vite notifies every page before it checks which HTML page will actually reload.
+    if (!path?.endsWith(".html") || path === "/index.html") dispose();
+  });
 
   // ------------------------------------------------------------- skins
 
@@ -153,13 +158,40 @@ async function main(): Promise<void> {
     started.onChange(() => {
       persist();
       void updateTray();
+      publishSettings(false);
     });
     persist();
   }
 
-  function addDuck(skin: Skin): void {
-    if (engine) engine.addDuck(skin);
-    else start([skin]);
+  function canAdd(): boolean {
+    return (engine?.duckCount() ?? 0) < DUCK_LIMITS.max && usableEntries().length > 0;
+  }
+
+  /** The tray, right-click menu and portrait picker share one serialised line-up. */
+  async function changeCharacter(change: CharacterChange, invitedBy?: DuckId): Promise<void> {
+    const running = engine;
+    let error: string | null = null;
+    if (change.type !== "add-duck" && !running?.ducks().some((duck) => duck.id === change.duckId)) {
+      error = "That character has already left.";
+    } else if (change.type === "remove-duck") {
+      if (!running?.removeDuck(change.duckId)) error = "One character always stays.";
+    } else if (change.type === "add-duck" && running && running.duckCount() >= DUCK_LIMITS.max) {
+      error = `No room for another friend. Up to ${DUCK_LIMITS.max} can be out at once.`;
+    } else {
+      const { skinId } = change;
+      let skin: Skin | null = null;
+      if (change.type === "add-duck" && skinId === null) skin = await surprise();
+      else if (typeof skinId === "string") skin = await getSkin(skinId);
+      if (!skin) error = "That skin couldn't be loaded. Check its images and reload skins from the tray.";
+      else if (change.type === "change-duck") running?.setDuckSkin(change.duckId, skin);
+      else if (running) running.addDuck(skin, invitedBy);
+      else start([skin]);
+    }
+    // On a running engine onChange saves and publishes the new line-up once.
+    if (!error && running) return;
+    if (error) console.warn(`[ponkotsu] ${error}`);
+    publishSettings(false, null, error);
+    await updateTray();
   }
 
   /**
@@ -209,9 +241,11 @@ async function main(): Promise<void> {
   // ---------------------------------------------------------- settings
 
   /** Sends the settings window what it shows (a no-op when it isn't open). */
-  function publishSettings(withSkins: boolean, error: string | null = null): void {
+  function publishSettings(withSkins: boolean, error: string | null = null, characterError: string | null = null): void {
     settingsBus
       .publish({
+        ducks: engine?.ducks() ?? [],
+        characterError,
         options: engine?.options() ?? engineOptions(settings.options),
         activitySupported,
         windowsSupported: overlay.windowsSupported(),
@@ -228,6 +262,15 @@ async function main(): Promise<void> {
       id: entry.id,
       name: entry.name,
       source: entry.source,
+      personality: { ...DEFAULT_PERSONALITY, ...entry.manifest.personality },
+      pixelArt: entry.manifest.pixelArt ?? false,
+      eyes: entry.manifest.eyes?.positions.idle
+        ? {
+            color: entry.manifest.eyes.color ?? SKIN_DEFAULTS.eyeColor,
+            radius: entry.manifest.eyes.radius ?? SKIN_DEFAULTS.eyeRadius,
+            positions: entry.manifest.eyes.positions.idle,
+          }
+        : null,
       character: {
         kind: entry.manifest.character?.kind ?? null,
         prop: entry.manifest.character?.prop ?? null,
@@ -240,6 +283,10 @@ async function main(): Promise<void> {
   /** Applies a change from the settings window, saves it and sends back the new state. */
   async function changeSettings(change: SettingsChange): Promise<void> {
     switch (change?.type) {
+      case "add-duck":
+      case "remove-duck":
+      case "change-duck":
+        return changeCharacter(change);
       case "options":
         if (isObject(change.options)) setOptions(change.options);
         break;
@@ -318,7 +365,9 @@ async function main(): Promise<void> {
       await overlay.setTrayState({
         ducks,
         paused: engine?.isPaused() ?? false,
-        canAdd: ducks.length < DUCK_LIMITS.max && usableEntries().length > 0,
+        toss: engine?.isTossEnabled() ?? false,
+        crownTag: engine?.isCrownTagEnabled() ?? false,
+        canAdd: canAdd(),
         canRemove: ducks.length > DUCK_LIMITS.min,
         skins: traySkins(),
       });
@@ -339,14 +388,9 @@ async function main(): Promise<void> {
 
   async function handle(action: TrayAction): Promise<void> {
     switch (action.type) {
-      case "add-duck": {
-        const skin = action.skinId === null ? await surprise() : await getSkin(action.skinId);
-        if (skin) addDuck(skin);
-        break;
-      }
+      case "add-duck":
       case "remove-duck":
-        engine?.removeDuck(action.duckId);
-        break;
+        return changeCharacter(action);
       case "set-all-skins": {
         const skin = await getSkin(action.skinId);
         if (skin) engine?.setAllSkins(skin);
@@ -354,6 +398,12 @@ async function main(): Promise<void> {
       }
       case "set-paused":
         engine?.setPaused(action.paused);
+        break;
+      case "toggle-toss":
+        engine?.setToss(!engine.isTossEnabled());
+        break;
+      case "toggle-crown-tag":
+        engine?.setCrownTag(!engine.isCrownTagEnabled());
         break;
       case "reload-skins": {
         const updated = await reloadSkins();
@@ -397,17 +447,12 @@ async function main(): Promise<void> {
     await showDuckMenu({
       skins: usableEntries().map((s) => ({ id: s.id, name: s.name })),
       skinId: duck.skinId,
+      canAdd: canAdd(),
       canRemove: engine.duckCount() > DUCK_LIMITS.min,
+      onInvite: () => enqueue("invite", () => changeCharacter({ type: "add-duck", skinId: null }, id)),
       onChangeTo: (skinId) =>
-        enqueue("change skin", async () => {
-          const skin = await getSkin(skinId);
-          if (skin) engine?.setDuckSkin(id, skin);
-          await updateTray();
-        }),
-      onRemove: () =>
-        enqueue("remove", async () => {
-          engine?.removeDuck(id);
-        }),
+        enqueue("change skin", () => changeCharacter({ type: "change-duck", duckId: id, skinId })),
+      onRemove: () => enqueue("remove", () => changeCharacter({ type: "remove-duck", duckId: id })),
       onSettings: () => {
         backend.openSettings().catch((err) => console.error("[ponkotsu] could not open the settings", err));
       },

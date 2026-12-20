@@ -324,9 +324,19 @@
     ["shh. eyes closed, ears open.", "are you asleep?", "...no comment."],
     ["want to stay up late?", "how late?", "owl late."],
     { "with": "duck", "lines": ["ducks sleep at night, right?", "mostly.", "so... who do I chat with?"] },
-    { "with": "capybara", "lines": ["you nap a lot too!", "hm. yes.", "nap buddies?", "...nap buddies."] },
+    {
+      "with": "capybara",
+      "after": "nap",
+      "lines": [
+        "you nap a lot too!",
+        "hm. yes.",
+        "nap buddies?",
+        "...nap buddies."
+      ]
+    },
     {
       "with": "fluff",
+      "after": "nap",
       "lines": [
         "want to nap together?",
         "...mm... nap...",

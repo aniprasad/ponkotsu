@@ -12,6 +12,8 @@ import {
   tokensFor,
 } from "../skins/customLines";
 import { LINE_CATEGORIES, TARGET_CATEGORIES, type LineCategory, type LineToken } from "../skins/types";
+import { portrait } from "./characters";
+import { byId } from "./dom";
 import { CATEGORY_GROUPS, CATEGORY_LABELS, TOKEN_HELP } from "./labels";
 
 /** The character picked first. */
@@ -25,7 +27,7 @@ export interface LinesSection {
 export function setUpLines(send: (change: SettingsChange) => void): LinesSection {
   const skinSelect = byId<HTMLSelectElement>("lines-skin");
   const categorySelect = byId<HTMLSelectElement>("lines-category");
-  const preview = byId<HTMLImageElement>("lines-preview");
+  const preview = byId("lines-preview");
   const unavailable = byId("lines-unavailable");
   const failure = byId("lines-error");
   const yours = byId<HTMLUListElement>("yours");
@@ -42,6 +44,7 @@ export function setUpLines(send: (change: SettingsChange) => void): LinesSection
 
   let state: SettingsState | null = null;
   let skins: readonly SettingsSkin[] = [];
+  let previewed: SettingsSkin | undefined;
   let skinsShown = "";
   /** After a delete, which line's Delete button gets the focus once the list is redrawn. */
   let focusAfterDelete: number | null = null;
@@ -69,9 +72,6 @@ export function setUpLines(send: (change: SettingsChange) => void): LinesSection
     }
   });
   addButton.addEventListener("click", add);
-  preview.addEventListener("error", () => {
-    preview.hidden = true;
-  });
 
   function fillCategories(): void {
     const listed = new Set<LineCategory>();
@@ -193,8 +193,11 @@ export function setUpLines(send: (change: SettingsChange) => void): LinesSection
     failure.hidden = error === null;
     failure.textContent = error ?? "";
 
-    preview.hidden = !skin?.image;
-    if (skin?.image && preview.getAttribute("src") !== skin.image) preview.src = skin.image;
+    if (previewed !== skin) {
+      previewed = skin;
+      preview.hidden = !skin?.image;
+      preview.replaceChildren(...(skin ? [portrait(skin)] : []));
+    }
 
     // Your lines, each with a Delete button.
     const mine = skin ? userLines(skin.id, category) : [];
@@ -296,10 +299,4 @@ export function setUpLines(send: (change: SettingsChange) => void): LinesSection
       draw();
     },
   };
-}
-
-function byId<T extends HTMLElement = HTMLElement>(id: string): T {
-  const element = document.getElementById(id);
-  if (!element) throw new Error(`#${id} is missing from settings.html`);
-  return element as T;
 }

@@ -5,6 +5,8 @@
 //! Remove ▸               each character that is out ("Ice Pack 1", "Ice Pack 2"...)
 //! Change everyone to ▸   each skin (checked if everyone uses it), ─, Reload skins
 //! ─
+//! Taskbar Toss / End Taskbar Toss
+//! Crown Tag / End Crown Tag
 //! Pause / Resume
 //! Settings…
 //! Open skins folder
@@ -15,7 +17,7 @@
 //! Menu clicks become `tray-action` events for the frontend (except
 //! "Settings…", "Open skins folder" and "Quit", handled here). The frontend
 //! owns the real state and reports it back with [`set_tray_state`]: the
-//! characters that are out, the skins, whether it's paused and whether
+//! characters that are out, the skins, the active game, whether it's paused and whether
 //! characters can be added or removed. The submenus are rebuilt only when
 //! their contents change.
 
@@ -42,6 +44,8 @@ mod item {
     pub const CHANGE_ALL: &str = "change-all";
     pub const SURPRISE: &str = "add-surprise";
     pub const PAUSE: &str = "pause";
+    pub const TOSS: &str = "taskbar-toss";
+    pub const CROWN_TAG: &str = "crown-tag";
     pub const RELOAD_SKINS: &str = "reload-skins";
     pub const SETTINGS: &str = "settings";
     pub const OPEN_SKINS_FOLDER: &str = "open-skins-folder";
@@ -74,6 +78,8 @@ pub enum TrayAction {
     SetPaused {
         paused: bool,
     },
+    ToggleToss,
+    ToggleCrownTag,
     ReloadSkins,
 }
 
@@ -84,6 +90,8 @@ pub struct TrayState {
     /// The characters that are out, in order.
     pub ducks: Vec<TrayDuck>,
     pub paused: bool,
+    pub toss: bool,
+    pub crown_tag: bool,
     /// Enables the "Add" submenu.
     pub can_add: bool,
     /// Enables the "Remove" submenu.
@@ -117,6 +125,8 @@ struct TrayMenu {
     add: Submenu<Wry>,
     remove: Submenu<Wry>,
     change_all: Submenu<Wry>,
+    toss: MenuItem<Wry>,
+    crown_tag: MenuItem<Wry>,
     pause: MenuItem<Wry>,
     inner: Mutex<TrayMenuInner>,
 }
@@ -132,6 +142,8 @@ pub fn setup(app: &AppHandle) -> tauri::Result<()> {
     let add = Submenu::with_id(app, item::ADD, "Add", false)?;
     let remove = Submenu::with_id(app, item::REMOVE, "Remove", false)?;
     let change_all = Submenu::with_id(app, item::CHANGE_ALL, "Change everyone to", true)?;
+    let toss = MenuItem::with_id(app, item::TOSS, "Taskbar Toss", false, None::<&str>)?;
+    let crown_tag = MenuItem::with_id(app, item::CROWN_TAG, "Crown Tag", false, None::<&str>)?;
     let pause = MenuItem::with_id(app, item::PAUSE, "Pause", true, None::<&str>)?;
     let settings = MenuItem::with_id(app, item::SETTINGS, "Settings…", true, None::<&str>)?;
     let open_folder = MenuItem::with_id(
@@ -150,6 +162,8 @@ pub fn setup(app: &AppHandle) -> tauri::Result<()> {
             &remove,
             &change_all,
             &PredefinedMenuItem::separator(app)?,
+            &toss,
+            &crown_tag,
             &pause,
             &settings,
             &open_folder,
@@ -162,6 +176,8 @@ pub fn setup(app: &AppHandle) -> tauri::Result<()> {
         add,
         remove,
         change_all,
+        toss,
+        crown_tag,
         pause,
         inner: Mutex::new(TrayMenuInner::default()),
     };
@@ -187,6 +203,8 @@ fn on_menu_event(app: &AppHandle, event: MenuEvent) {
     let tray_menu = app.state::<TrayMenu>();
     let action = match event.id().as_ref() {
         item::SURPRISE => TrayAction::AddDuck { skin_id: None },
+        item::TOSS => TrayAction::ToggleToss,
+        item::CROWN_TAG => TrayAction::ToggleCrownTag,
         item::PAUSE => TrayAction::SetPaused {
             paused: !tray_menu.inner.lock().unwrap().state.paused,
         },
@@ -244,6 +262,19 @@ impl TrayMenu {
         }
         self.add.set_enabled(state.can_add)?;
         self.remove.set_enabled(state.can_remove)?;
+        let can_play = !state.paused && !state.ducks.is_empty();
+        self.toss.set_enabled(state.toss || can_play)?;
+        self.toss.set_text(if state.toss {
+            "End Taskbar Toss"
+        } else {
+            "Taskbar Toss"
+        })?;
+        self.crown_tag.set_enabled(state.crown_tag || can_play)?;
+        self.crown_tag.set_text(if state.crown_tag {
+            "End Crown Tag"
+        } else {
+            "Crown Tag"
+        })?;
         self.pause
             .set_text(if state.paused { "Resume" } else { "Pause" })?;
         let everyone = common_skin(&state.ducks);
@@ -471,12 +502,22 @@ mod tests {
             }),
             r#"{"type":"set-all-skins","skinId":"pixel"}"#
         );
+        assert_eq!(json(TrayAction::ToggleToss), r#"{"type":"toggle-toss"}"#);
+        assert_eq!(
+            json(TrayAction::ToggleCrownTag),
+            r#"{"type":"toggle-crown-tag"}"#
+        );
         let state: TrayState = serde_json::from_str(
-            r#"{"ducks":[{"id":1,"skinId":"pixel","name":"Pixel"}],"paused":false,"canAdd":true,"canRemove":false,"skins":[{"id":"pixel","name":"Pixel"}]}"#,
+            r#"{"ducks":[{"id":1,"skinId":"pixel","name":"Pixel"}],"paused":false,"toss":true,"crownTag":false,"canAdd":true,"canRemove":false,"skins":[{"id":"pixel","name":"Pixel"}]}"#,
         )
         .unwrap();
         assert_eq!(state.ducks, [duck(1, "pixel", "Pixel")]);
-        assert!(state.can_add && !state.can_remove);
+        assert!(state.toss && !state.crown_tag && state.can_add && !state.can_remove);
         assert_eq!(state.skins[0].error, None);
+        let playing: TrayState = serde_json::from_str(
+            r#"{"ducks":[{"id":1,"skinId":"pixel","name":"Pixel"}],"paused":true,"toss":false,"crownTag":true,"canAdd":true,"canRemove":false}"#,
+        )
+        .unwrap();
+        assert!(playing.crown_tag && !playing.toss);
     }
 }

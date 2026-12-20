@@ -91,6 +91,7 @@ export interface PickedChat {
   key: string;
   /** Its lines, filled in for their speakers. */
   lines: string[];
+  after?: ChatScript["after"];
 }
 
 /**
@@ -99,7 +100,7 @@ export interface PickedChat {
  * for this partner (`with` is its kind or skin id) or anyone, and whose every
  * line can be filled in. Null if none fits.
  */
-export function pickChat(members: readonly Skin[], recent: readonly string[]): PickedChat | null {
+export function pickChat(members: readonly Skin[], recent: readonly string[], canParade: boolean): PickedChat | null {
   const [starter, partner] = members;
   const people = members.length;
   if (!starter || !partner) return null;
@@ -110,6 +111,7 @@ export function pickChat(members: readonly Skin[], recent: readonly string[]): P
   const options: (PickedChat & { weight: number })[] = [];
   for (const { script, own } of scripts) {
     if (script.people !== people || script.lines.length < people) continue;
+    if (script.after === "parade" && !canParade) continue;
     const target = script.with.trim().toLowerCase();
     const matched = target !== "any";
     // Banter for a particular partner only works between two.
@@ -119,10 +121,10 @@ export function pickChat(members: readonly Skin[], recent: readonly string[]): P
     const key = `${own ? starter.id : ""}:${script.lines.join("|")}`;
     const weight =
       (own ? OWN_CHAT_WEIGHT : 1) * (matched ? MATCHED_CHAT_WEIGHT : 1) * (recent.includes(key) ? RECENT_CHAT_WEIGHT : 1);
-    options.push({ key, lines: lines as string[], weight });
+    options.push({ key, lines: lines as string[], after: script.after, weight });
   }
   const picked = pickWeightedItem(options);
-  return picked ? { key: picked.key, lines: picked.lines } : null;
+  return picked ? { key: picked.key, lines: picked.lines, after: picked.after } : null;
 }
 
 /** Whether `target` (a chat's `with`) names this skin's kind or id. */

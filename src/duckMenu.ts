@@ -1,6 +1,6 @@
 /**
- * The right-click menu on a character: "Change to ▸" (every usable skin, the
- * one it wears checked), "Remove" and "Settings…". A native popup menu, built
+ * The right-click menu on a character: "Invite a friend", "Change to ▸"
+ * (the current skin checked), "Remove" and "Settings…". A native popup menu, built
  * with Tauri's menu API each time it opens.
  */
 import { CheckMenuItem, Menu, MenuItem, PredefinedMenuItem, Submenu } from "@tauri-apps/api/menu";
@@ -11,8 +11,10 @@ export interface DuckMenu {
   skins: { id: string; name: string }[];
   /** The skin the character wears. */
   skinId: string;
+  canAdd: boolean;
   /** Enables "Remove" (false when only the minimum number of characters is out). */
   canRemove: boolean;
+  onInvite(): void;
   onChangeTo(skinId: string): void;
   onRemove(): void;
   onSettings(): void;
@@ -41,12 +43,13 @@ export async function showDuckMenu(options: DuckMenu): Promise<void> {
       }),
     ),
   );
+  const invite = await MenuItem.new({ text: "Invite a friend", enabled: options.canAdd, action: () => options.onInvite() });
   const changeTo = await Submenu.new({ text: "Change to", items: skins, enabled: skins.length > 0 });
   const remove = await MenuItem.new({ text: "Remove", enabled: options.canRemove, action: () => options.onRemove() });
   const separator = await PredefinedMenuItem.new({ item: "Separator" });
   const settings = await MenuItem.new({ text: "Settings…", action: () => options.onSettings() });
-  const menu = await Menu.new({ items: [changeTo, remove, separator, settings] });
-  previous = [menu, changeTo, remove, separator, settings, ...skins];
+  const menu = await Menu.new({ items: [invite, changeTo, remove, separator, settings] });
+  previous = [menu, invite, changeTo, remove, separator, settings, ...skins];
 
   await backend.saveFocus().catch(() => {});
   try {

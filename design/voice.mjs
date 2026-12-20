@@ -178,8 +178,9 @@ function voiceProblems(voice, self, everyone) {
       const people = (isObject(chat) && chat.people) || 2;
       const partner = (isObject(chat) && chat.with) || 'any';
       if (isObject(chat)) {
-        for (const key of Object.keys(chat)) if (!['with', 'people', 'lines'].includes(key)) problems.push(`${where}: "${key}" is not a field`);
+        for (const key of Object.keys(chat)) if (!['with', 'people', 'after', 'lines'].includes(key)) problems.push(`${where}: "${key}" is not a field`);
         if (chat.people !== undefined && chat.people !== 2 && chat.people !== 3) problems.push(`${where}: "people" must be 2 or 3`);
+        if (chat.after !== undefined && !['nap', 'parade'].includes(chat.after)) problems.push(`${where}: "after" must be "nap" or "parade"`);
         if (!partners.has(partner)) problems.push(`${where}: "with": ${q(partner)} matches no bundled kind or skin id`);
         if (people === 3 && partner !== 'any') problems.push(`${where}: 3-person chats are always with "any"`);
       }
@@ -201,7 +202,11 @@ function blocks(voice) {
       const one = `    ${row(entry)}`;
       return one.length <= ROW ? one : ['    [', column(entry, '      '), '    ]'].join('\n');
     }
-    const head = [entry.with !== undefined && `"with": ${q(entry.with)}`, entry.people !== undefined && `"people": ${entry.people}`].filter(Boolean);
+    const head = [
+      entry.with !== undefined && `"with": ${q(entry.with)}`,
+      entry.people !== undefined && `"people": ${entry.people}`,
+      entry.after !== undefined && `"after": ${q(entry.after)}`,
+    ].filter(Boolean);
     const one = `    { ${[...head, `"lines": ${row(entry.lines)}`].join(', ')} }`;
     if (one.length <= ROW) return one;
     return ['    {', ...head.map((h) => `      ${h},`), '      "lines": [', column(entry.lines, '        '), '      ]', '    }'].join('\n');

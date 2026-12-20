@@ -49,7 +49,7 @@ node tools/sim/run.mjs trace2 --seed 3 --minutes 10
 ```
 
 ```json
-{"seed":"3","minutes":10,"actions":40,"linesSaid":144,"final":"bbc9b0faed07d624","errors":[]}
+{"seed":"3","minutes":10,"actions":40,"linesSaid":141,"final":"6e71edbd52331fdf","errors":[]}
 ```
 
 - **`trace`**: natural life of five characters, 30 simulated minutes by
@@ -60,6 +60,12 @@ node tools/sim/run.mjs trace2 --seed 3 --minutes 10
   changes, adding and removing characters, parades, chats, pause, and the
   user stepping away and coming back. 20 minutes by default, hashed every
   0.5 s.
+- **`node tools/sim/run.mjs play --seed 3`**: focused assertions instead of a
+  trace. Checks an interrupted chat, a shared nap, a parade, remembering a
+  helper among identical skins, an invitation, Taskbar Toss (aim, hitting
+  the stack past a window, scoring, restacking and cancellation), Crown Tag
+  (solo turns, dragging, hits, misses, pause, timeout and removal), and
+  switching between the two games.
 
 The hash covers every character's activity, exact position (and in `trace2`
 its speed), headache meter and bubble, the open chats, the parade, the number
@@ -135,6 +141,9 @@ port and drive its pages over the Chrome DevTools Protocol (CDP):
 
 Things that make app tests reliable and keep them out of the way:
 
+- **Dev hot reload:** with both pages open, save `settings.html` alone.
+  Settings should reconnect without the pets dropping in again. Check that
+  **Add** in the tray still adds a pet and updates the line-up in Settings.
 - **Drive the engine, not the mouse.** Use the debug hooks rather than OS input
   or CDP mouse events, and `qa.testWindow` windows rather than your own: the
   test then never takes the keyboard focus or moves anything of yours.
@@ -168,6 +177,16 @@ the draft release, on Windows 10 and Windows 11:
   uninstalling (nothing left running, no `Run` registry value left);
 - the tray menu: add five characters (and **Surprise me**), remove, change
   everyone, pause, reload skins, open the skins folder, quit;
+- **Invite a friend** from a character on a second screen; check the guest
+  arrives on that screen. Add, change and remove one of two identical
+  characters in **Settings → Characters**, and check the tray agrees;
+- **Taskbar Toss**: pull back, aim, release, clear a stack, then end the
+  game. The cups and guide should let clicks through. Normal dragging,
+  throwing and sitting on windows should be back;
+- **Crown Tag**: poke the crowned character and watch the crown switch.
+  Check that the clock stops during pause, a wrong poke breaks the streak,
+  and a lone character gets the crown back after a short wait. The score
+  and crown should let clicks through and leave room for speech;
 - poking, dragging, throwing, dropping a character onto another screen and
   onto a window, then dragging that window around;
 - every switch in Settings, **Reset settings to defaults**, and **Your lines**;

@@ -7,6 +7,7 @@
  * - `social.ts`: group life (greetings, comfort, yawns, startles, bumps,
  *   bonks, cheers, 3-way chats, parades, musings).
  * - `chat.ts`, `parade.ts`: conversations and follow-the-leader.
+ * - `toss.ts`, `crownTag.ts`: the optional tray games.
  * - `voice.ts`: picking lines and chats, filling in placeholders.
  * - `world.ts`: shared state, per-skin caches, cooldowns, scheduler, bubble layout.
  * - `view.ts`: DOM drawing (sprite, pupils, effects, shadow, bubbles).
@@ -20,10 +21,12 @@
 import "./engine.css";
 import type { Point, Rect } from "../geometry";
 import type { Skin } from "../skins";
+import { CrownTag } from "./crownTag";
 import { Duck, type Motion } from "./duck";
 import { Loop, type Tick } from "./loop";
 import { mergeOptions } from "./options";
 import { IDENTITY, type ScreenInfo, type ScreenLayout, type WindowInfo, type WindowSnapshot } from "./surfaces";
+import { TaskbarToss } from "./toss";
 import { TUNING as T } from "./tuning";
 import type { DuckId, DuckInfo, Engine, EngineContext, EngineOptions } from "./types";
 import { chance, clamp, rand } from "./util";
@@ -106,12 +109,14 @@ export function startEngine(ctx: EngineContext): Engine {
       motion = Math.max(motion, duck.update(t, dt)) as Motion;
       wakeAt = Math.min(wakeAt, duck.nextWake());
     }
+    if (world.toss?.update(t)) motion = 2;
     world.updatePasses();
     for (let i = world.leaving.length - 1; i >= 0; i--) {
       if (!world.leaving[i].gone) continue;
       world.leaving[i].remove();
       world.leaving.splice(i, 1);
     }
+    if (world.crownTag) wakeAt = Math.min(wakeAt, world.crownTag.update(t));
     world.renderAll(t);
     updateFocus(t, false);
     updateTracking();
@@ -130,6 +135,7 @@ export function startEngine(ctx: EngineContext): Engine {
     let fast = false;
     const ids: number[] = [];
     for (const duck of world.ducks) {
+      if (world.toss?.arenaFor(duck)) continue;
       if (duck.activity === "held" || (duck.activity === "fall" && !duck.isEntering()) || duck.isHopping()) {
         fast = true;
         break;
@@ -178,7 +184,14 @@ export function startEngine(ctx: EngineContext): Engine {
     realLayout = layout;
     if (fakeLayout) return;
     world.setScreens(layout, sync());
+    refitToss();
     refresh();
+  }
+
+  function refitToss(): void {
+    if (!world.toss) return;
+    endPress(true);
+    world.toss.reset();
   }
 
   /**
@@ -255,6 +268,7 @@ export function startEngine(ctx: EngineContext): Engine {
   function refresh(): void {
     // Sizes or who's out may have changed what fits on the window tops: anyone up there checks its spot.
     world.restand(loop.now());
+    world.crownTag?.update(loop.now());
     world.renderAll(loop.now());
     focusSent = null;
     loop.kick();
@@ -344,7 +358,10 @@ export function startEngine(ctx: EngineContext): Engine {
     const t = sync();
     press = { duck, pointerId: event.pointerId, x: event.clientX, y: event.clientY, picked: false };
     // Catching a falling character picks it up straight away.
-    if (duck.isAirborne()) press.picked = duck.pickUp(pointOf(event), t);
+    if (duck.isAirborne()) {
+      press.picked = duck.pickUp(pointOf(event), t);
+      if (press.picked) world.toss?.begin(duck, press);
+    }
     loop.kick();
   }
 
@@ -358,9 +375,11 @@ export function startEngine(ctx: EngineContext): Engine {
     const duck = press.duck;
     if (!press.picked && Math.hypot(event.clientX - press.x, event.clientY - press.y) >= T.drag.threshold) {
       press.picked = duck.pickUp(pointOf(event), sync());
+      if (press.picked) world.toss?.begin(duck, press);
     }
     if (press.picked) {
-      duck.drag(pointOf(event));
+      if (world.toss) world.toss.pull(pointOf(event));
+      else duck.drag(pointOf(event));
       loop.kick();
     }
   }
@@ -378,7 +397,8 @@ export function startEngine(ctx: EngineContext): Engine {
     const { duck, pointerId, picked } = press;
     press = null;
     const t = sync();
-    if (picked) duck.release(t);
+    if (picked && world.toss) world.toss.release(t, cancelled);
+    else if (picked) duck.release(t);
     else if (!cancelled) duck.poke(t);
     try {
       duck.view.el.releasePointerCapture(pointerId);
@@ -402,6 +422,7 @@ export function startEngine(ctx: EngineContext): Engine {
   const offResize = overlay.onResize(() => {
     // The screens may have changed with it: the newest layout decides (by `seq`).
     if (typeof desktop.screens === "function") applyLayout(desktop.screens());
+    refitToss();
     for (const duck of everyDuck()) duck.refit();
     refresh();
   });
@@ -438,10 +459,11 @@ export function startEngine(ctx: EngineContext): Engine {
 
   // ------------------------------------------------------------ public API
 
-  function addDuck(skin: Skin, enterDelay = 0): DuckId | null {
+  function addDuck(skin: Skin, enterDelay = 0, inviter?: Duck): DuckId | null {
     if (destroyed || world.ducks.length >= limits.max) return null;
     const t = sync();
-    const duck = new Duck(world, skin, world.pickSpot(world.metricsOf(skin)), t + enterDelay);
+    const x = inviter?.x ?? world.pickSpot(world.metricsOf(skin));
+    const duck = new Duck(world, skin, x, t + enterDelay, inviter);
     for (const other of world.ducks) world.coolDownPair(duck, other, T.chat.firstCooldown);
     world.ducks.push(duck);
     attach(duck);
@@ -478,6 +500,17 @@ export function startEngine(ctx: EngineContext): Engine {
     return world.ducks.find((duck) => duck.id === id);
   }
 
+  function setGame(game: "toss" | "crownTag", enabled: boolean): void {
+    if (destroyed || enabled === (world[game] !== null)) return;
+    endPress(true);
+    world.toss?.remove();
+    world.crownTag?.remove();
+    world.toss = enabled && game === "toss" ? new TaskbarToss(world, layer) : null;
+    world.crownTag = enabled && game === "crownTag" ? new CrownTag(world, layer) : null;
+    sync();
+    refresh();
+  }
+
   sync();
   world.coolDown("parade", rand(T.parade.first));
   ctx.ducks.slice(0, limits.max).forEach((skin, i) => addDuck(skin, T.enter.firstDelay + i * T.enter.stagger));
@@ -486,7 +519,7 @@ export function startEngine(ctx: EngineContext): Engine {
   scheduleClimb();
 
   const engine: Engine = {
-    addDuck: (skin) => addDuck(skin),
+    addDuck: (skin, invitedBy) => addDuck(skin, 0, invitedBy === undefined ? undefined : findDuck(invitedBy)),
     removeDuck,
     setDuckSkin(id, skin) {
       const duck = findDuck(id);
@@ -554,6 +587,10 @@ export function startEngine(ctx: EngineContext): Engine {
       }
     },
     isPaused: () => paused,
+    setToss: (enabled) => setGame("toss", enabled),
+    isTossEnabled: () => world.toss !== null,
+    setCrownTag: (enabled) => setGame("crownTag", enabled),
+    isCrownTagEnabled: () => world.crownTag !== null,
     setOptions(patch) {
       if (destroyed) return;
       const before = world.options;
@@ -597,6 +634,8 @@ export function startEngine(ctx: EngineContext): Engine {
       world.leaving.length = 0;
       world.chats.clear();
       world.parade = null;
+      world.toss = null;
+      world.crownTag = null;
       world.clearTasks();
       layer.remove();
     },
@@ -628,6 +667,7 @@ export function startEngine(ctx: EngineContext): Engine {
       },
       setWidth(width) {
         world.widthOverride = width === null ? null : Math.max(1, width);
+        refitToss();
         for (const duck of everyDuck()) duck.refit();
         refresh();
       },
@@ -639,6 +679,7 @@ export function startEngine(ctx: EngineContext): Engine {
               ? { seq: 0, scale: 1, size: overlay.size(), screens, remap: IDENTITY }
               : screens;
         world.setScreens(fakeLayout ?? realLayout, sync());
+        refitToss();
         refresh();
       },
       setWindows(windows) {

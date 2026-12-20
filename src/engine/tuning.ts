@@ -190,6 +190,27 @@ export const TUNING = {
     throwWindow: 0.09,
   },
 
+  /** Taskbar Toss: pulling sideways adds lift too, since there's little room below a taskbar pet. */
+  toss: {
+    pull: 140,
+    speed: 2000,
+    lift: 1250,
+    verticalGain: 12,
+    maxLift: 1550,
+    maxDistance: 950,
+    minDistance: 250,
+    cup: 40,
+    tumble: 0.7,
+    reset: 1.8,
+    dots: 32,
+  },
+
+  /** Crown Tag: time to poke the crowned character, and the gap between turns when playing alone. */
+  crownTag: {
+    duration: 3,
+    soloGap: [0.9, 1.7] as Range,
+  },
+
   /** Falling, throwing and landing. Bounce and squash are times bounciness. */
   fall: {
     gravity: 2600,
@@ -285,6 +306,16 @@ export const TUNING = {
     leaveDistance: [110, 260] as Range,
     /** How many recent conversations to avoid repeating. */
     memory: 6,
+  },
+
+  /** A shared chat or nap is one step closer; helping a friend counts more. */
+  friendship: {
+    max: 3,
+    comfort: 2,
+    /** Each step adds one ticket when seeking company, and this much reach for naps and comfort. */
+    reach: 0.2,
+    jokeAfter: 2,
+    jokeChance: 0.25,
   },
 
   /** Group life. Chances are times the character's chattiness unless noted. */

@@ -284,7 +284,7 @@
     { "with": "rubber duck", "lines": ["warm bath later?", "YES!", "...with yuzu.", "YES!!"] },
     { "with": "mallard", "lines": ["you seem tense.", "I'm fine.", "...sit with me.", "...fine."] },
     { "with": "pixel", "lines": ["you're shaking.", "I'm processing!", "process slower."] },
-    { "with": "fluff", "lines": ["...nap?", "...nap.", "*dozes off*"] },
+    { "with": "fluff", "after": "nap", "lines": ["...nap?", "...nap.", "*dozes off*"] },
     { "with": "ice-pack", "lines": ["how's the head?", "it hurts.", "mm. mine has a yuzu.", "...does that help?", "no. but it smells nice."] },
     { "with": "capybara", "lines": ["...", "...", "nice."] },
     { "people": 3, "lines": ["let's all just... sit.", "okay.", "okay.", "..."] }

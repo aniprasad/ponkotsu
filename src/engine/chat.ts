@@ -3,6 +3,7 @@
  * saying the lines of a short script (already filled in for them), looking
  * at whoever is talking, then go their separate ways.
  */
+import type { ChatScript } from "../skins";
 import type { Duck } from "./duck";
 import { TUNING as T } from "./tuning";
 import { clamp } from "./util";
@@ -11,8 +12,8 @@ import type { World } from "./world";
 export interface ChatOptions {
   /** Walk up to each other first (meetings), or talk where they stand (greetings). */
   approach: boolean;
-  /** Afterwards: wander off in different directions, or just stand there. */
-  after: "wander" | "idle";
+  /** Afterwards: wander off, stand there, or do what they just agreed on. */
+  after: "wander" | "idle" | NonNullable<ChatScript["after"]>;
   /** Where each member stands to talk (`Chat.plan`); planned on the first update if missing. */
   places?: (number | null)[];
 }
@@ -174,15 +175,16 @@ export class Chat {
     return [starterX, null, thirdX];
   }
 
-  /** Everyone goes their separate ways: the leftmost to the left, the rightmost to the right. */
+  /** Let everyone out of the chat before starting any shared activity. */
   private finish(t: number): void {
     this.over = true;
     this.world.endChat(this);
     const sorted = [...this.members].sort((a, b) => a.x - b.x);
     sorted.forEach((member, i) => {
-      const side = this.options.after === "idle" ? 0 : i === 0 ? -1 : i === sorted.length - 1 ? 1 : 0;
+      const side = this.options.after !== "wander" ? 0 : i === 0 ? -1 : i === sorted.length - 1 ? 1 : 0;
       member.chatOver(t, side);
     });
+    this.world.social.finishedChat(this.members, this.options.after, t);
   }
 
   private end(t: number, quitter: Duck | null): void {

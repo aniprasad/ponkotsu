@@ -315,7 +315,15 @@
   },
   "chats": [
     ["hi! I'm {name}! who are you?", "...you know who I am.", "I know! I just like asking!"],
-    ["want to be in my parade?", "what's it for?", "parades don't need a reason!"],
+    {
+      "after": "parade",
+      "lines": [
+        "want to be in my parade?",
+        "what's it for?",
+        "parades don't need a reason!",
+        "...I'm in."
+      ]
+    },
     ["guess what?", "...okay, what?", "you're my favourite!", "...oh. thanks!", "that's all! carry on!"],
     ["my {prop} cools my head when it hurts.", "does it work?", "it's cold and it's aqua! so yes."],
     ["let's count friends!", "one?", "two! we're two! hooray!"],
@@ -341,7 +349,16 @@
         "a happy little furnace!"
       ]
     },
-    { "people": 3, "lines": ["parade! everybody in a line!", "who's in front?", "you are, obviously.", "hooray!"] },
+    {
+      "people": 3,
+      "after": "parade",
+      "lines": [
+        "parade! everybody in a line!",
+        "who's in front?",
+        "you are, obviously.",
+        "hooray!"
+      ]
+    },
     { "people": 3, "lines": ["everyone say hello on three!", "one...", "two...", "HELLO! ...oops, too early."] }
   ]
 }

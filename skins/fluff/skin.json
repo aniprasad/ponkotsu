@@ -298,16 +298,25 @@
   },
   "chats": [
     ["you're warm...", "am I?", "mm. stay there...", "..."],
-    ["is it nap time?", "...now?", "mm... always."],
+    { "after": "nap", "lines": ["is it nap time?", "...now?", "mm... always."] },
     ["I had a dream...", "about what?", "...I forgot. it was fluffy."],
     { "with": "duck", "lines": ["do ducks nap on water...?", "...sometimes?", "mm... a water bed..."] },
-    { "with": "capybara", "lines": ["can I nap on you...?", "...go ahead.", "*dozes off*"] },
+    { "with": "capybara", "after": "nap", "lines": ["can I nap on you...?", "...go ahead.", "*dozes off*"] },
     { "with": "rubber duck", "lines": ["you're so shiny...", "and bouncy!", "...too awake for me..."] },
     { "with": "pixel", "lines": ["your fluff is pointy...", "they're pixels!", "...soft pixels?", "no!"] },
     { "with": "mallard", "lines": ["you look grumpy...", "I'm awake. same thing.", "...want a nap?", "...maybe."] },
     { "with": "ice-pack", "lines": ["isn't your head cold...?", "always.", "I could be your hat...", "...please no."] },
-    { "with": "fluff", "lines": ["you're fluffy too...", "we're a pillow now...", "*dozes off*", "*dozes off too*"] },
-    { "people": 3, "lines": ["let's all nap...", "now?", "here?", "*dozes off*"] },
+    {
+      "with": "fluff",
+      "after": "nap",
+      "lines": [
+        "you're fluffy too...",
+        "we're a pillow now...",
+        "*dozes off*",
+        "*dozes off too*"
+      ]
+    },
+    { "people": 3, "after": "nap", "lines": ["let's all nap...", "now?", "here?", "*dozes off*"] },
     { "people": 3, "lines": ["who's the warmest?", "not me.", "not me.", "...I'll check. *flop*"] }
   ]
 }

@@ -23,8 +23,8 @@ button at the bottom of **Settings**), which creates the folder if needed.
   default duck, copy `ice-pack` into your skins folder and edit the copy (see
   [Customise what a character says](#customise-what-a-character-says)).
 - After adding or editing files, choose **tray menu → Change everyone to →
-  Reload skins**. Then add your character with **tray menu → Add**, or
-  right-click a character on screen and pick it under **Change to**.
+  Reload skins**. Then pick its portrait in **Settings → Characters → Add…**,
+  use **tray menu → Add**, or right-click a character and pick **Change to**.
 
 ## Files
 
@@ -185,7 +185,7 @@ Ponkotsu can't use is skipped with a warning (see
   "chats": [
     ["you're not a duck.", "...I'm aware."],
     { "with": "duck", "lines": ["do you float?", "only on purpose."] },
-    { "people": 3, "lines": ["so.", "so.", "...so."] }
+    { "people": 3, "after": "nap", "lines": ["nap?", "here?", "good idea."] }
   ]
 }
 ```
@@ -251,10 +251,14 @@ object:
 | `lines` | (required) | The script. The starter says line 1, the partner line 2, the third character line 3 (in 3-person chats), then round again. |
 | `with` | `"any"` | Who it can be started with: a `character.kind` (`"duck"`), a skin id (`"rubber-duck"`) or `"any"`. Case doesn't matter. |
 | `people` | `2` | `2` or `3`. 3-person chats are always `"with": "any"`. |
+| `after` | wander off | `"nap"` to fall asleep side by side, or `"parade"` for the starter to lead the others away. Only after the last line, if there's room and everyone is free. |
 
 A chat needs at least one line per person; use `"..."` for a silent turn. A
 chat with an empty line or an unknown placeholder is skipped with a warning,
 because dropping just that line would mix up whose turn it is.
+An unknown `after` is ignored with a warning, keeping the conversation.
+Poking or picking up a speaker interrupts the chat and cancels the plan.
+Parade invitations wait for the usual break between parades.
 
 ### Placeholders
 

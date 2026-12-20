@@ -15,11 +15,13 @@ Ponkotsu is a free, open-source desktop pet for **Windows 10 and 11**. Its 17 ch
 ## Features
 
 - 🦆 **Lives on your taskbar.** Characters drop in from above, then waddle along the top of your taskbar and turn around at the edges. They blink, stop every minute or two to wonder (a "?" or a thought like "...huh?"), and nap every few minutes (Zzz).
-- 👯 **Up to five at once.** Mix and match characters from the tray, or let **Surprise me** pick, preferably someone who isn't out yet. Ponkotsu remembers your line-up.
+- 👯 **Up to five at once.** Pick by portrait and personality in **Settings → Characters**, add from the tray, or right-click someone and choose **Invite a friend**. Ponkotsu remembers your line-up.
 - 🎭 **Personalities.** Each character walks, naps, talks and bounces in its own way, and some are harder to give a headache than others. Capybara is slow and unbothered, Pixel is fast and jittery, Ice Pack gets headaches easily, Night Owl livens up after dark, Red Panda is a bit clumsy, and Corgi Pup loves leading parades.
 - 💬 **Their own voices.** Each character has about 200 lines of its own, plus banter for particular pairs. It's all in speech bubbles: there's no sound.
 - 🏘️ **Group life.** When a few are out, they:
   - greet newcomers and chat in twos and threes
+  - make friends over chats, naps and comfort visits, seek each other out and pick up little running jokes
+  - sometimes do what they just agreed on: curl up for a nap or set off on a parade
   - comfort a friend with a headache (it helps!)
   - catch each other's yawns and nap side by side
   - jump when you poke a neighbour
@@ -30,7 +32,9 @@ Ponkotsu is a free, open-source desktop pet for **Windows 10 and 11**. Its 17 ch
 - 👉 **Pokeable.** Click a character and it hops with a "!" or a "can I help you?". Keep poking and it gets grumpier; poke one that's napping and it wakes up startled.
 - 🤕 **Headache meter.** Pokes push it up fast, and a busy CPU (above ~75% for a while) adds to it slowly. Too much and it shakes, sweats and moans "my head...". Every character suffers in its own style, from a jiggling ice pack to dizzy spiral eyes. Leave it alone and it slowly recovers, a little dazed.
 - ✋ **Pick it up and throw it.** Drag a character and it dangles and swings from your cursor. Let go, or fling it, and it bounces off the screen edges and lands with a squash.
-- 🖥️ **All your screens.** Every screen gets its own floor along the bottom, on top of its taskbar if it has one. New characters drop in on your main screen. Drag or throw one to another screen and it lives there. Now and then they walk across to the next screen if its floor is at the same height, or hop down if it's lower. A higher one makes them turn back. Unplug a screen and its characters come back to the main one.
+- 🥤 **Taskbar Toss.** Turn it on from the tray, pull a character back, aim along the dots and let go. See how many paper cups you can knock down in one throw.
+- 👑 **Crown Tag.** Poke the character wearing the golden crown before it jumps to someone else. How long a streak can you keep?
+- 🖥️ **All your screens.** Every screen gets its own floor along the bottom, on top of its taskbar if it has one. New characters drop in on your main screen unless a friend invites them over. Drag or throw one to another screen and it lives there. Now and then they walk across to the next screen if its floor is at the same height, or hop down if it's lower. A higher one makes them turn back. Unplug a screen and its characters come back to the main one.
 - 🪟 **Sits on your windows.** Drop or throw a character onto the top of a window and it sits, naps, muses or strolls along up there. Most app windows work, as long as they aren't maximised or full-screen and have some room above them. Drag the window and the character rides along. It falls off if the window is closed, minimised, maximised or covered, and after a few minutes it hops down by itself. It keeps clear of the minimise, maximise and close buttons. Turn on **Climb onto windows by themselves** in [Settings](#settings) and now and then one hops up by itself, never onto the window you're using.
 - 👀 **Keeps an eye on you.** Eyes follow your cursor when you get close.
 - 💤 **Notices when you're away.** After about 5 minutes without keyboard or mouse input, the characters doze off one by one. When you're back, they wake up one by one, and one or two say hello (at most once every 10 minutes). After a long stretch at the computer without a break, one of them gently suggests taking one, at most once every 90 minutes (or every 30, 45 or 60 minutes, if you choose). Noticing when you're away and break reminders each have their own switch in [Settings](#settings).
@@ -60,7 +64,7 @@ When Ponkotsu starts, your characters drop onto the taskbar (a single Ice Pack d
 - **Poke** a character by clicking it. Gently: it already has a headache.
 - **Drag** it to pick it up. Let go to drop it, or give it a fling. You can drop it on another screen or on top of a window.
 - **Move your cursor** close and it will watch you.
-- **Right-click** it for its own menu: **Change to** turns it into another character, **Remove** sends it on its way, and **Settings…** opens the [settings window](#settings).
+- **Right-click** it for its own menu: **Invite a friend** drops a surprise character onto the taskbar nearby, **Change to** turns it into another character, **Remove** sends it on its way, and **Settings…** opens the [settings window](#settings).
 
 Everything else lives in the tray icon's menu:
 
@@ -69,14 +73,30 @@ Everything else lives in the tray icon's menu:
 | **Add** | Adds the character you pick, or a random one with **Surprise me**. Up to five can be out at once. |
 | **Remove** | Removes the character you pick (same-named ones are numbered: "Ice Pack 1", "Ice Pack 2"). One always stays. |
 | **Change everyone to** | Turns everyone into the same character. **Reload skins**, at the bottom, picks up new or changed skins. |
+| **Taskbar Toss** / **End Taskbar Toss** | Starts a round of [Taskbar Toss](#taskbar-toss), or clears the cups and brings back normal dragging. |
+| **Crown Tag** / **End Crown Tag** | Starts or ends [Crown Tag](#crown-tag). You can play even with just one character. |
 | **Pause** / **Resume** | Freezes everyone and lets clicks pass through them, handy for presentations and screen sharing |
 | **Settings…** | Opens the [settings window](#settings) |
 | **Open skins folder** | Opens the folder where custom skins live |
 | **Quit Ponkotsu** | Bye, everyone 👋 |
 
+Starting either game ends the other. **Pause** freezes the game too. Your score lasts until you end the game, switch games or quit.
+
+### Taskbar Toss
+
+Drag any character **away from the cups**. Pull further for a stronger throw, or a little down for a higher arc. Release to launch it. The dots show the first arc; another character can still get in the way! A shot stays on that screen and flies past window tops. The cups and dots don't block clicks.
+
+Knock out a bottom cup and the ones it supports tumble too. Clear all six and another stack appears. The sign keeps count of cups and throws. A click without a drag still pokes.
+
+### Crown Tag
+
+Poke the **character**, not the crown, within three seconds. Each hit scores a point and sends the crown to a different character. Poke the wrong one and you've just annoyed it! That or running out of time breaks your streak, but you keep your points.
+
+With just one character, the crown disappears for a moment between turns. Wait for it to come back: poking too soon breaks your streak too. Dragging and throwing still work as usual and don't score. The crown and score let clicks through.
+
 ### Settings
 
-Choose **Settings…** in the tray menu or a character's right-click menu. Every change applies right away and is remembered. Closing the window doesn't quit Ponkotsu.
+Choose **Settings…** in the tray menu or a character's right-click menu. Under **Characters**, choose **Add…** or **Change…** to see the portraits and a little about each character. **Surprise me** prefers someone who isn't out yet. **Remove** sends one home. Every change applies right away and is remembered. Closing the window doesn't quit Ponkotsu.
 
 | Setting | Default | What it does |
 | --- | --- | --- |
@@ -98,7 +118,8 @@ At the bottom, **Reset settings to defaults…** asks first, then puts the setti
 ### Good to know
 
 - Poking or dragging a character never takes the keyboard focus, so it won't interrupt your typing.
-- **Screens:** characters can live on every screen. New ones, and everyone when Ponkotsu starts, drop in on your main screen. If your screens use different scaling (a laptop at 150% next to a monitor at 100%, say), characters can look bigger or smaller on some of them.
+- **Friends:** two characters can remember who helped with a headache, even if they're both wearing the same skin. Their friendships last while they're out together. Changing skins keeps them; removing a character or restarting Ponkotsu gives it a fresh start.
+- **Screens:** everyone drops in on your main screen when Ponkotsu starts. **Invite a friend** uses the inviting character's screen. If your screens use different scaling (a laptop at 150% next to a monitor at 100%, say), characters can look bigger or smaller on some of them.
 
 ## Skins
 
@@ -108,7 +129,7 @@ At the bottom, **Reset settings to defaults…** asks first, then puts the setti
   <img src="docs/images/skins-lineup.png" width="1200" alt="The 17 bundled skins in two rows of characters, nine then eight, each row shown idle and then with a headache: Ice Pack, Fluff, Pixel, Mallard, Rubber Duck, Capybara, Tree Frog, Night Owl, Shy Hedgehog, Penguin, Peacock, Baby Elephant, Cat, Corgi Pup, Axolotl, Red Panda and Gel Blob">
 </p>
 
-Ponkotsu comes with 17 characters. Add any of them from the tray's **Add** menu, turn everyone into one with **Change everyone to**, or right-click a character and pick another under **Change to**.
+Ponkotsu comes with 17 characters. Pick one in **Settings → Characters** or from the tray's **Add** menu, turn everyone into one with **Change everyone to**, or right-click a character and pick another under **Change to**.
 
 - **Ice Pack** (default): a round duck with a permanent ice pack.
 - **Fluff**: a fuzzy duckling whose eyes spin into dizzy spirals.

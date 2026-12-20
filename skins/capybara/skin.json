@@ -312,7 +312,7 @@
     { "with": "rubber duck", "lines": ["warm bath later?", "YES!", "...with yuzu.", "YES!!"] },
     { "with": "mallard", "lines": ["you seem tense.", "I'm fine.", "...sit with me.", "...fine."] },
     { "with": "pixel", "lines": ["you're shaking.", "I'm processing!", "process slower."] },
-    { "with": "fluff", "lines": ["...nap?", "...nap.", "*dozes off*"] },
+    { "with": "fluff", "after": "nap", "lines": ["...nap?", "...nap.", "*dozes off*"] },
     {
       "with": "ice-pack",
       "lines": [
