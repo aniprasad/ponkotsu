@@ -223,6 +223,7 @@ park([150]);
 const crown = W.crownTag;
 engine.setGame("penalty");
 const penalty = W.penalty;
+run(0.6);
 assert.equal(crown.board.parent, null);
 assert.ok(!engine.isCrownTagEnabled() && !engine.isTossEnabled());
 assert.equal(engine.duckCount(), 1);
@@ -230,7 +231,7 @@ assert.ok(!engine.hitTest(penalty.target, W.floor() - 40));
 assert.equal(penalty.eyes.childElementCount, player.skin.states.idle.eyes.length);
 const original = player.skin;
 engine.setDuckSkin(player.id, skins.pixel);
-assert.ok(!penalty.glance.hidden && !penalty.eyes.childElementCount);
+assert.ok(!penalty.eyes.childElementCount);
 engine.setDuckSkin(player.id, original);
 engine.game()!.score = 99;
 assert.deepEqual(engine.game(), round(0, 0));
@@ -238,114 +239,157 @@ engine.setGame("penalty");
 engine.setToss(false);
 engine.setCrownTag(false);
 
-// Pokes, other falls, cancelled pulls and changes of screen must never consume shots.
+/** Aim directly, relative to the middle of the goal on its screen. */
+function aimAt(x: number, height: number, duck = player) {
+  const pitch = W.penalty;
+  const start = duck.headOnScreen();
+  assert.equal(engine.duckAt(start.x, start.y), duck.id);
+  duck.view.el.dispatch("pointerdown", pointer(start.x, start.y));
+  const point = pointer(pitch.target + x * pitch.scale, pitch.floor - height * pitch.scale);
+  dispatchWindow("pointermove", point);
+  assert.ok(!pitch.guide.hidden && pitch.aiming === duck);
+  return { ...point, buttons: 0 };
+}
+
+// Only a drag ending near the net shoots. Cancelling releases capture and costs nothing.
 poke(player);
 assert.ok(player.meter > 0);
-debug.launch(0, penalty.target + 50, W.floor() - 100);
-run(1);
-park([150]);
-debug.launch(0, 150, W.floor() - 100);
-dispatchWindow("pointerup", pull(player, -2));
-run(1);
-dispatchWindow("pointercancel", pull(player));
-run(1);
-pull(player);
+dispatchWindow("pointerup", pull(player, -40));
+dispatchWindow("pointercancel", aimAt(90, 60));
+aimAt(90, 60);
+dispatchWindow("blur", {});
+assert.equal(player.view.el.captured, null);
+aimAt(90, 60);
 engine.setPaused(true);
 assert.equal(player.view.el.captured, null);
+assert.ok(penalty.guide.hidden);
 engine.setPaused(false);
-run(1);
-const cancelled = pull(player);
+const cancelled = aimAt(-100, 85);
 debug.setWidth(1000);
 dispatchWindow("pointerup", cancelled);
-assert.ok(penalty.landing.hidden && penalty.dots.every((dot: HTMLElement) => dot.hidden));
+assert.ok(penalty.guide.hidden);
+debug.setWidth(960);
 run(1);
 assert.deepEqual(gameChanges.slice(startRound), [round(0, 0)]);
 
-// At x=150 on this screen, an 84px pull lands left of centre, 93px right.
-function shoot(open: boolean): void {
-  const right = open ? penalty.side < 0 : penalty.side > 0;
-  const up = pull(player, right ? -93 : -84);
-  const marker = Number.parseFloat(penalty.landing.style.left) + penalty.area.x0;
-  assert.ok(!penalty.landing.hidden && Math.abs(marker - penalty.target) < penalty.width / 2);
-  assert.equal(marker > penalty.target, right);
-  dispatchWindow("pointerup", up);
-}
-park([150]);
-debug.setWidth(960);
-shoot(true);
+// Draw the keeper right, then switch corners. It can't teleport across to make the save.
+const posts = penalty.target;
+const spot = player.headOnScreen().x;
+const bait = aimAt(105, 70);
+run(1.7);
+assert.ok(penalty.keeperX > 0);
+const opposite = pointer(2 * posts - bait.clientX, bait.clientY);
+dispatchWindow("pointermove", opposite);
 run(0.1);
+assert.ok(penalty.keeperX > 0);
+dispatchWindow("pointerup", { ...opposite, buttons: 0 });
+assert.equal(player.view.el.captured, null);
+assert.ok(penalty.guide.hidden);
+run(0.15);
+assert.ok(player.headOnScreen().x < spot);
+run(0.5);
+assert.equal(player.activity, "penalty");
+assert.ok(player.isGrounded());
 engine.setPaused(true);
 const midDive = penalty.keeper.style.props.get("transform");
+const midFlight = penalty.football.style.props.get("transform");
 run(2);
 assert.equal(penalty.keeper.style.props.get("transform"), midDive);
+assert.equal(penalty.football.style.props.get("transform"), midFlight);
 assert.deepEqual(engine.game(), round(0, 0));
 engine.setPaused(false);
-run(2);
+run(0.25);
+assert.match(penalty.label.textContent, /Goal!/);
 assert.deepEqual(engine.game(), round(1, 1));
-park([150]);
-shoot(false);
-run(2);
-assert.match(penalty.label.textContent, /Saved/);
-park([150]);
-dispatchWindow("pointerup", pull(player, -78)); // Short, then slides into the goal.
-run(2);
-assert.match(penalty.label.textContent, /Wide/);
-park([150]);
-dispatchWindow("pointerup", pull(player, -135)); // Wall bounce.
-run(2);
-
-// Move to a second display, then finish the round and leave the final score in place.
-debug.setScreens(screens);
-debug.launch(0, 1110, W.floor() - 5);
 run(1);
-park([1110]);
-shoot(true);
-assert.equal(penalty.area.id, "960");
+assert.equal(player.headOnScreen().x, spot);
+
+// Wait too long on the same corner and the keeper covers it, deflecting the ball.
+const heldAim = aimAt(105, 70);
+run(1.7);
+dispatchWindow("pointerup", heldAim);
+run(0.85);
+assert.match(penalty.label.textContent, /Saved/);
+const deflected = penalty.football.style.props.get("transform");
+run(0.2);
+assert.notEqual(penalty.football.style.props.get("transform"), deflected);
+run(1);
+dispatchWindow("pointerup", aimAt(-158, 74));
+run(0.9);
+assert.match(penalty.label.textContent, /Wide/);
+run(1);
+dispatchWindow("pointerup", aimAt(24, 155));
+run(0.9);
+assert.match(penalty.label.textContent, /Over/);
+run(1);
+assert.equal(penalty.target, posts);
+assert.deepEqual(engine.game(), round(1, 4));
+
+// A quick kick to the unguarded side beats the keeper. At full time pets are free again.
+dispatchWindow("pointerup", aimAt(-Math.sign(penalty.keeperX) * 107, 75));
 run(2);
 assert.match(penalty.label.textContent, /Full time/);
+assert.notEqual(player.activity, "penalty");
+assert.equal(player.x, 150);
 dispatchWindow("pointerup", pull(player));
+assert.equal(player.activity, "fall");
 run(3);
 assert.deepEqual(engine.game(), round(2, 5));
 assert.deepEqual(gameChanges.slice(startRound), [
   round(0, 0), round(1, 1), round(1, 2), round(1, 3), round(1, 4), round(2, 5),
 ]);
 
-// Replay with five players, shooting from the right. Only the keeper can block the goal.
-debug.setScreens(null);
+// Replay on a second display with five players. A spectator can take the kick.
+debug.setScreens(screens);
+debug.launch(0, 1110, W.floor() - 5);
+run(1);
 engine.setGame("penalty");
 assert.equal(penalty.board.parent, null);
 const replay = W.penalty;
+assert.equal(replay.area.id, "960");
 for (const id of ["bulbasaur", "charmander", "squirtle", "psyduck"]) assert.ok(engine.addDuck(makeSkin(id)));
-run(3);
-park([810, 600, 450, 285, 175]);
-debug.setWidth(960);
-dispatchWindow("pointerup", pull(player, replay.side < 0 ? 84 : 93));
-run(2);
+run(1);
+const replayGoal = replay.target;
+assert.ok(replayGoal > 960 && !engine.hitTest(replayGoal, replay.floor - 62));
+for (const duck of W.ducks) {
+  const head = duck.headOnScreen();
+  assert.equal(engine.duckAt(head.x, head.y), duck.id);
+}
+dispatchWindow("pointerup", aimAt(-Math.sign(replay.keeperX) * 105, 80, W.ducks[3]));
+// The new kicker has to reach the spot before the ball leaves.
+for (let i = 0; i < 90 && engine.game()?.score === 0; i++) run(1 / 60);
 assert.deepEqual(engine.game(), round(1, 1));
+run(0.18);
+assert.equal(replay.target, replayGoal);
+assert.ok(W.ducks.some((duck: typeof a) => duck !== W.ducks[3] && duck.look(W.now).state === "held"));
+run(1);
 
-// Removal, resizing and switching games disarm both pulls and unresolved shots.
-park([150, 300, 450, 600, 750]);
+// Removal, screen changes and switching games disarm aiming and unresolved kicks.
 const held = W.ducks[4];
-pull(held);
+aimAt(80, 70, held);
 assert.ok(engine.removeDuck(held.id));
 assert.equal(held.view.el.captured, null);
-dispatchWindow("pointerup", pull(player));
-run(0.1);
-debug.setWidth(1000);
-run(2);
-dispatchWindow("pointerup", pull(player));
+run(1);
+dispatchWindow("pointerup", aimAt(110, 76));
+run(0.4);
+debug.setScreens(null);
+debug.setWidth(720);
+run(1);
+dispatchWindow("pointerup", aimAt(110, 76));
 assert.ok(engine.removeDuck(player.id));
 run(2);
 assert.deepEqual(engine.game(), round(1, 1));
-pull(W.ducks[0]);
+aimAt(85, 72, W.ducks[0]);
 engine.setToss(true);
 assert.equal(replay.board.parent, null);
+assert.ok(W.ducks.every((duck: typeof a) => duck.activity !== "penalty" && duck.view.el.captured === null));
 assert.deepEqual(engine.game(), { id: "toss", score: 0, throws: 0, lastThrow: 0 });
 engine.setGame(null);
 assert.equal(gameChanges.at(-1), null);
 engine.setGame("penalty");
 const board = W.penalty.board;
-pull(W.ducks[0]);
+run(1);
+aimAt(-90, 42, W.ducks[0]);
 const last = W.ducks[0];
 engine.destroy();
 assert.equal(last.view.el.captured, null);

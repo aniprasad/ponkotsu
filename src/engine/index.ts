@@ -7,7 +7,7 @@
  * - `social.ts`: group life (greetings, comfort, yawns, startles, bumps,
  *   bonks, cheers, 3-way chats, parades, musings).
  * - `chat.ts`, `parade.ts`: conversations and follow-the-leader.
- * - `toss.ts`, `crownTag.ts`, `penalty.ts`: the optional tray games; `pullBack.ts` shares the launcher.
+ * - `toss.ts`, `crownTag.ts`, `penalty.ts`: the optional taskbar games.
  * - `voice.ts`: picking lines and chats, filling in placeholders.
  * - `world.ts`: shared state, per-skin caches, cooldowns, scheduler, bubble layout.
  * - `view.ts`: DOM drawing (sprite, pupils, effects, shadow, bubbles).
@@ -111,7 +111,7 @@ export function startEngine(ctx: EngineContext): Engine {
       motion = Math.max(motion, duck.update(t, dt)) as Motion;
       wakeAt = Math.min(wakeAt, duck.nextWake());
     }
-    if (world.launcher?.update(t)) motion = 2;
+    if (world.toss?.update(t) || world.penalty?.update(t, dt)) motion = 2;
     world.updatePasses();
     for (let i = world.leaving.length - 1; i >= 0; i--) {
       if (!world.leaving[i].gone) continue;
@@ -137,7 +137,7 @@ export function startEngine(ctx: EngineContext): Engine {
     let fast = false;
     const ids: number[] = [];
     for (const duck of world.ducks) {
-      if (world.launcher?.arenaFor(duck)) continue;
+      if (world.toss?.arenaFor(duck)) continue;
       if (duck.activity === "held" || (duck.activity === "fall" && !duck.isEntering()) || duck.isHopping()) {
         fast = true;
         break;
@@ -186,14 +186,15 @@ export function startEngine(ctx: EngineContext): Engine {
     realLayout = layout;
     if (fakeLayout) return;
     world.setScreens(layout, sync());
-    refitLauncher();
+    refitGame();
     refresh();
   }
 
-  function refitLauncher(): void {
-    if (!world.launcher) return;
+  function refitGame(): void {
+    const game = world.toss ?? world.penalty;
+    if (!game) return;
     endPress(true);
-    world.launcher.reset();
+    game.reset();
   }
 
   /**
@@ -271,7 +272,7 @@ export function startEngine(ctx: EngineContext): Engine {
     // Sizes or who's out may have changed what fits on the window tops: anyone up there checks its spot.
     world.restand(loop.now());
     world.crownTag?.update(loop.now());
-    world.penalty?.refreshKeeper();
+    world.penalty?.refresh();
     world.renderAll(loop.now());
     focusSent = null;
     loop.kick();
@@ -290,7 +291,7 @@ export function startEngine(ctx: EngineContext): Engine {
     if (!next.cpuHeadaches) world.cpuSample = 0;
     // Resized in place: the feet stay on the floor; spacing, bubbles and hit boxes follow the new metrics.
     if (next.sizeScale !== before.sizeScale) {
-      if (world.penalty) refitLauncher();
+      if (world.penalty) refitGame();
       for (const duck of everyDuck()) duck.refit();
       if (next.sizeScale > before.sizeScale) world.respace();
       // Then chats still walking up plan their places with the new gaps (around anyone respaced).
@@ -353,7 +354,7 @@ export function startEngine(ctx: EngineContext): Engine {
   function onDown(duck: Duck, event: PointerEvent): void {
     // Only the primary button pokes and drags; right-click opens the character's menu.
     if (event.button !== 0 || !event.isPrimary || press || paused || destroyed || !duck.present) return;
-    if (world.penalty?.inFlight === duck) return;
+    if (world.penalty?.busy) return;
     event.preventDefault();
     try {
       duck.view.el.setPointerCapture(event.pointerId);
@@ -365,7 +366,7 @@ export function startEngine(ctx: EngineContext): Engine {
     // Catching a falling character picks it up straight away.
     if (duck.isAirborne()) {
       press.picked = duck.pickUp(pointOf(event), t);
-      if (press.picked) world.launcher?.begin(duck, press);
+      if (press.picked) world.toss?.begin(duck, press);
     }
     loop.kick();
   }
@@ -379,18 +380,27 @@ export function startEngine(ctx: EngineContext): Engine {
     }
     const duck = press.duck;
     if (!press.picked && Math.hypot(event.clientX - press.x, event.clientY - press.y) >= T.drag.threshold) {
-      press.picked = duck.pickUp(pointOf(event), sync());
-      if (press.picked) world.launcher?.begin(duck, press);
+      const t = sync();
+      if (world.penalty?.active) {
+        world.penalty.begin(duck, t);
+        press.picked = true;
+      } else {
+        press.picked = duck.pickUp(pointOf(event), t);
+        if (press.picked) world.toss?.begin(duck, press);
+      }
     }
     if (press.picked) {
-      if (world.launcher?.aiming === duck) world.launcher.pull(pointOf(event));
+      if (world.penalty?.aiming === duck) world.penalty.aim(pointOf(event));
+      else if (world.toss?.aiming === duck) world.toss.pull(pointOf(event));
       else duck.drag(pointOf(event));
       loop.kick();
     }
   }
 
   function onUp(event: PointerEvent, cancelled: boolean): void {
-    if (press && event.pointerId === press.pointerId) endPress(cancelled);
+    if (!press || event.pointerId !== press.pointerId) return;
+    if (!cancelled && world.penalty?.aiming === press.duck) world.penalty.aim(pointOf(event));
+    endPress(cancelled);
   }
 
   /**
@@ -402,7 +412,8 @@ export function startEngine(ctx: EngineContext): Engine {
     const { duck, pointerId, picked } = press;
     press = null;
     const t = sync();
-    if (picked && world.launcher?.aiming === duck) world.launcher.release(t, cancelled);
+    if (picked && world.penalty?.aiming === duck) world.penalty.release(t, cancelled);
+    else if (picked && world.toss?.aiming === duck) world.toss.release(t, cancelled);
     else if (picked) duck.release(t);
     else if (!cancelled) duck.poke(t);
     try {
@@ -427,7 +438,7 @@ export function startEngine(ctx: EngineContext): Engine {
   const offResize = overlay.onResize(() => {
     // The screens may have changed with it: the newest layout decides (by `seq`).
     if (typeof desktop.screens === "function") applyLayout(desktop.screens());
-    refitLauncher();
+    refitGame();
     for (const duck of everyDuck()) duck.refit();
     refresh();
   });
@@ -520,9 +531,9 @@ export function startEngine(ctx: EngineContext): Engine {
   function setGame(id: GameId | null): void {
     if (destroyed || (id === (world.game?.id ?? null) && !world.penalty?.finished)) return;
     endPress(true);
+    sync();
     world.game?.remove();
     world.game = id ? new GAMES[id](world, layer, gameChanged) : null;
-    sync();
     refresh();
     gameChanged();
   }
@@ -634,7 +645,7 @@ export function startEngine(ctx: EngineContext): Engine {
     },
     destroy() {
       if (destroyed) return;
-      if (world.launcher?.aiming) endPress(true);
+      if (world.toss?.aiming || world.penalty?.active) endPress(true);
       destroyed = true;
       press = null;
       window.clearTimeout(notifyTimer);
@@ -693,7 +704,7 @@ export function startEngine(ctx: EngineContext): Engine {
       },
       setWidth(width) {
         world.widthOverride = width === null ? null : Math.max(1, width);
-        refitLauncher();
+        refitGame();
         for (const duck of everyDuck()) duck.refit();
         refresh();
       },
@@ -705,7 +716,7 @@ export function startEngine(ctx: EngineContext): Engine {
               ? { seq: 0, scale: 1, size: overlay.size(), screens, remap: IDENTITY }
               : screens;
         world.setScreens(fakeLayout ?? realLayout, sync());
-        refitLauncher();
+        refitGame();
         refresh();
       },
       setWindows(windows) {

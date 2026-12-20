@@ -190,7 +190,7 @@ export const TUNING = {
     throwWindow: 0.09,
   },
 
-  /** Taskbar Toss and Penalty Shootout: sideways pulls add lift; there's little room below a taskbar pet. */
+  /** Taskbar Toss: sideways pulls add lift; there's little room below a taskbar pet. */
   toss: {
     pull: 140,
     speed: 2000,
@@ -211,14 +211,39 @@ export const TUNING = {
     soloGap: [0.9, 1.7] as Range,
   },
 
-  /** Penalty Shootout: the opening between the posts, and the keeper's dive and recovery. */
+  /** Penalty Shootout. Pitch coordinates are relative to the centre of the goal, positive y up. */
   penalty: {
     shots: 5,
-    width: 228,
-    height: 104,
-    keeper: 76,
-    dive: 0.3,
-    recover: 0.38,
+    fieldWidth: 960,
+    fieldHeight: 262,
+    centre: 116,
+    width: 268,
+    height: 124,
+    line: 10,
+    player: 92,
+    sidelines: [-420, 200, -522, 302],
+    ballX: -280,
+    radius: 14,
+    gather: 0.48,
+    windUp: 0.17,
+    runUp: 0.28,
+    stride: 38,
+    recoil: 0.24,
+    flight: 0.48,
+    arc: 58,
+    contact: 0.065,
+    followThrough: 0.62,
+    cheer: 0.38,
+    stagger: 0.045,
+    aimMargin: 42,
+    keeper: 84,
+    lean: 23,
+    shuffle: 0.38,
+    readDelay: 0.32,
+    trackSpeed: 78,
+    dive: 0.24,
+    diveReach: 54,
+    gloveReach: 43,
   },
 
   /** Falling, throwing and landing. Bounce and squash are times bounciness. */

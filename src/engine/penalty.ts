@@ -1,165 +1,407 @@
-/** Penalty Shootout: land the first arc in the half the keeper isn't looking at. */
+/** Five kicks on one pitch. Only the real pets take input; the keeper borrows a pose. */
 import type { Point } from "../geometry";
 import type { Duck } from "./duck";
-import { PullBack } from "./pullBack";
-import type { Area } from "./surfaces";
+import { matchArea, type Area } from "./surfaces";
 import { TUNING as T } from "./tuning";
 import type { GameState } from "./types";
-import { chance, clamp, pixelRatio, sign } from "./util";
-import { div, renderEyes, style, type Box } from "./view";
+import { chance, clamp, lerp, pixelRatio, sign } from "./util";
+import { div, renderEyes, style, type Box, type Look } from "./view";
 import type { World } from "./world";
 
 const C = T.penalty;
+const ball = { x: C.ballX, y: C.radius + 2 };
+const half = C.width / 2;
+const restY = C.line + C.keeper / 2;
+const progress = (k: number) => clamp(k, 0, 1);
+const smooth = (k: number) => k * k * (3 - 2 * k);
 
-export class PenaltyShootout extends PullBack {
+type Result = "Goal!" | "Saved!" | "Wide!" | "Over!";
+
+interface Kick {
+  at: number;
+  aim: Point;
+  from: number;
+  dive: Point;
+  result?: Result;
+}
+
+/** The preview and the moving football follow exactly the same path. */
+function arc(to: Point, k: number): Point {
+  return { x: lerp(ball.x, to.x, k), y: lerp(ball.y, to.y, k) + 4 * C.arc * k * (1 - k) };
+}
+
+function place(el: HTMLElement, p: Point, extra = ""): void {
+  style(el, "transform", `translate(${p.x.toFixed(1)}px, ${(-p.y).toFixed(1)}px) translate(-50%, -50%)${extra}`);
+}
+
+export class PenaltyShootout {
   readonly id = "penalty";
+  private readonly board = div("penalty-board");
+  private readonly pitch = div("penalty-pitch");
+  private readonly goal = div("penalty-goal");
+  private readonly net = div("penalty-net");
   private readonly keeper = div("penalty-keeper");
   private readonly sprite = document.createElement("img");
   private readonly eyes = div("duck-eyes");
-  private readonly glance = div("penalty-glance");
+  private readonly football = div("penalty-ball");
+  private readonly shadow = div("penalty-shadow");
+  private readonly guide = div("penalty-guide");
+  private readonly dots = Array.from({ length: 13 }, () => div("toss-dot"));
+  private readonly ring = div("penalty-aim");
   private readonly label = div("penalty-label");
   private readonly tip = div("penalty-tip");
   private readonly attempts = Array.from({ length: C.shots }, () => div("penalty-attempt"));
-  private width: number = C.width;
-  private goalHeight: number = C.height;
-  private side = chance(0.5) ? -1 : 1;
-  private dive: { at: number; travel: number; landed?: number } | null = null;
+
+  private area: Area;
+  private target = 0;
+  private scale = 1;
+  private team: Duck[] = [];
+  private starts: number[] = [];
+  private gatherAt = 0;
+  private lean = chance(0.5) ? -C.lean : C.lean;
+  private keeperX = 0;
+  private aimAt = 0;
+  private readAt = 0;
+  private aimPoint: Point | null = null;
+  private kick: Kick | null = null;
   private shots = 0;
   private score = 0;
-  private result = "";
+  private playing = true;
+  aiming: Duck | null = null;
 
-  constructor(world: World, layer: HTMLElement, changed: () => void) {
-    super(world, layer, changed, "penalty-board", C.width / 2 + C.keeper / 2);
-    const goal = div("penalty-goal");
-    const sign = div("penalty-sign");
-    const score = div("penalty-score");
+  constructor(private readonly world: World, layer: HTMLElement, private readonly changed: () => void) {
+    const first = world.ducks[0];
+    this.area = first ? world.layout.areaNear(first.x, first.y - 1) : world.layout.primary;
     this.sprite.className = "penalty-sprite";
     this.sprite.alt = "";
     this.sprite.draggable = false;
-    this.keeper.append(this.sprite, this.eyes);
-    goal.append(div("penalty-net"), this.keeper, this.glance);
+    this.keeper.append(this.sprite, this.eyes, div("penalty-glove"), div("penalty-glove"));
+    this.goal.append(this.net, this.keeper);
+    const sign = div("penalty-sign");
+    const score = div("penalty-score");
     score.append(this.label, ...this.attempts);
     sign.append(score, this.tip);
-    this.landing = div("penalty-landing");
-    this.landing.hidden = true;
-    this.board.append(goal, sign, this.landing);
+    this.guide.append(...this.dots, this.ring);
+    this.pitch.append(this.goal, div("penalty-spot"), this.shadow, this.guide, this.football, sign);
+    this.board.append(this.pitch);
+    layer.append(this.board);
+    style(this.pitch, "--goal-width", `${C.width}px`);
+    style(this.pitch, "--goal-height", `${C.height}px`);
+    style(this.pitch, "--line", `${C.line}px`);
+    style(this.pitch, "--ball-x", `${C.ballX}px`);
+    style(this.pitch, "--ball-size", `${C.radius * 2}px`);
     this.reset();
+  }
+
+  get active(): boolean {
+    return this.playing;
+  }
+
+  get busy(): boolean {
+    return this.kick !== null;
   }
 
   get finished(): boolean {
     return this.shots === C.shots;
   }
 
-  get inFlight(): Duck | null {
-    return this.dive && this.dive.landed === undefined ? this.shot : null;
+  get floor(): number {
+    return this.area.y1;
+  }
+
+  get playerSize(): number {
+    return C.player * this.scale;
   }
 
   state(): GameState {
     return { id: this.id, score: this.score, shots: this.shots, finished: this.finished };
   }
 
-  protected override place(area: Area, from: number): void {
-    super.place(area, from);
-    this.width = clamp(area.x1 - area.x0 - 24, 1, C.width);
-    this.goalHeight = clamp(area.y1 - area.y0 - 80, 1, C.height);
-    style(this.board, "--goal-width", `${this.width}px`);
-    style(this.board, "--goal-height", `${this.goalHeight}px`);
-  }
-
   obstacles(): Box[] {
-    const height = this.goalHeight + 70;
-    return [{ left: this.target - this.width / 2 - 8, top: this.area.y1 - height, width: this.width + 16, height }];
+    const height = C.fieldHeight * this.scale;
+    const width = (C.width + 22) * this.scale;
+    return [{ left: this.target - width / 2, top: this.floor - height, width, height }];
   }
 
-  override reset(player?: Duck): void {
-    super.reset(player);
+  /** Only a layout change moves the posts. An unresolved shot is void, not a miss. */
+  reset(): void {
+    this.area = matchArea(this.area, this.world.layout) ?? this.world.layout.primary;
+    const { x0, x1, y0, y1 } = this.area;
+    this.scale = Math.min(1, (x1 - x0) / C.fieldWidth, (y1 - y0) / C.fieldHeight);
+    this.target = (x0 + x1) / 2 + C.centre * this.scale;
+    style(this.board, "left", `${x0}px`);
+    style(this.board, "top", `${y0}px`);
+    style(this.board, "width", `${x1 - x0}px`);
+    style(this.board, "height", `${y1 - y0}px`);
+    style(this.pitch, "transform", `translateX(${this.target - x0}px) scale(${this.scale})`);
     this.ready();
   }
 
   private ready(): void {
-    if (this.dive?.landed !== undefined && !this.finished) this.side = chance(0.5) ? -1 : 1;
-    this.dive = null;
-    this.board.classList.remove("diving");
-    this.refreshKeeper();
-    this.showScore();
+    this.aiming = null;
+    this.aimPoint = null;
+    this.guide.hidden = true;
+    this.kick = null;
+    if (this.finished) {
+      this.dismiss();
+      this.board.classList.add("finished");
+      this.tip.textContent = "Play again in Settings → Games";
+      return;
+    }
+    style(this.net, "transform", "");
+    this.drawBall(ball, 0, 1);
+    this.label.textContent = this.shots ? `${this.score} of ${this.shots} scored` : "Penalty Shootout";
+    this.tip.textContent = "Drag from a pet to the net";
+    this.label.className = "penalty-label";
   }
 
-  /** Borrow only a pose, not a player. Even a skin with painted eyes can lean and show a glance. */
-  refreshKeeper(): void {
-    if (this.shot && !this.shot.present) return this.reset();
+  /** A roster change should not move the goal or interrupt another pet's kick. */
+  refresh(): void {
+    if (!this.active) return;
     const ducks = this.world.ducks;
-    const skin = (ducks.find((d) => d.skin.states.idle.eyes?.length) ?? ducks[0])?.skin;
-    if (!skin) return;
+    if (this.team[0] && !this.team[0].present && !this.kick?.result) this.ready();
+    if (ducks.length !== this.team.length || ducks.some((d) => d.activity !== "penalty")) {
+      this.lineUp(this.team[0]?.present ? this.team[0] : ducks[0]);
+    }
+    this.dressKeeper();
+  }
+
+  private lineUp(kicker: Duck): void {
+    // Swap only the two players changing places; the other fans stay put.
+    this.team = this.team.filter((d) => d.present);
+    for (const duck of this.world.ducks) if (!this.team.includes(duck)) this.team.push(duck);
+    const index = this.team.indexOf(kicker);
+    this.team[index] = this.team[0];
+    this.team[0] = kicker;
+    this.gatherAt = this.world.now;
+    this.starts = this.team.map((duck, i) => {
+      const box = duck.view.box;
+      const x = (box.left + box.width / 2 - this.target) / this.scale;
+      if (duck.activity !== "penalty") duck.joinPenalty(this.world.now);
+      const edge = (C.fieldWidth - C.player) / 2;
+      return box.width ? clamp(x, -edge - C.centre, edge - C.centre) : this.spot(i);
+    });
+  }
+
+  private spot(index: number): number {
+    if (index > 0) return C.sidelines[index - 1];
+    return ball.x - this.team[0].metrics.body * 0.36 / this.scale;
+  }
+
+  private dismiss(): void {
+    this.playing = false;
+    for (const duck of this.team) {
+      if (duck.present && duck.activity === "penalty") {
+        duck.stand(this.world.now);
+        duck.refit();
+      }
+    }
+    this.team = [];
+  }
+
+  /** Pose the actual characters (and therefore their hit boxes), without throwing or resaving them. */
+  posePlayer(duck: Duck, look: Look, t: number): void {
+    const index = this.team.indexOf(duck);
+    if (index < 0) return;
+    const spot = this.spot(index);
+    const gather = progress((t - this.gatherAt) / C.gather);
+    let x = lerp(this.starts[index], spot, smooth(gather));
+    let step = gather < 1 && Math.abs(this.starts[index] - spot) > 5 ? gather * 4 : 0;
+    let tilt = 0;
+    if (index === 0) {
+      if (this.aiming) {
+        const back = progress((t - this.aimAt) / C.windUp);
+        x -= C.stride * smooth(back);
+        tilt = -7 * back;
+        if (back < 1) step = back * 2;
+      } else if (this.kick) {
+        const run = progress((t - this.kick.at) / C.runUp);
+        const back = progress((t - this.aimAt) / C.windUp);
+        const follow = progress((t - this.kick.at - C.runUp) / C.recoil);
+        x += lerp(-C.stride * smooth(back), 10, run * run) - 10 * smooth(follow);
+        tilt = lerp(-7 * back, 13, run) * (1 - follow);
+        step = run < 1 ? run * 2 : 0;
+      }
+    }
+    const facing = sign(-spot);
+    let lift = look.lift;
+    if (step > 0) {
+      look.state = "walk";
+      look.time = step / duck.resolve("walk").fps;
+      lift += Math.abs(Math.sin(step * Math.PI)) * 5 * this.scale;
+    }
+    if (this.kick?.result) {
+      const elapsed = t - this.kick.at - C.runUp - C.flight - index * C.stagger;
+      const reaction = Math.sin(Math.PI * progress(elapsed / C.cheer));
+      if (this.kick.result === "Goal!") {
+        lift += 20 * reaction * this.scale * Math.sqrt(duck.bounciness);
+        if (reaction > 0.1) look.state = "held";
+      } else {
+        if (reaction > 0.1) look.state = "confused";
+        tilt -= facing * 10 * reaction;
+        if (!duck.skin.pixelArt) look.scaleY *= 1 - 0.08 * reaction;
+      }
+    }
+    if (!duck.skin.pixelArt) look.rotate += tilt;
+    look.mirror = duck.skin.facing === "left" ? facing > 0 : duck.skin.facing === "right" && facing < 0;
+    look.lookX = facing * (duck.skin.eyes?.range ?? 0) * 0.72;
+    look.x = look.shadowX = this.target + x * this.scale;
+    look.y = this.floor - lift;
+    look.lift = lift;
+  }
+
+  begin(duck: Duck, t: number): void {
+    if (!this.active || this.busy) return;
+    if (duck !== this.team[0]) this.lineUp(duck);
+    this.aiming = duck;
+    this.aimAt = t;
+    this.world.lastInteraction = t;
+    this.label.textContent = `Shot ${this.shots + 1} of ${C.shots}`;
+  }
+
+  /** One-to-one aiming: the pointer, sight and eventual point of impact agree. */
+  aim(point: Point): void {
+    const x = (point.x - this.target) / this.scale;
+    const y = (this.floor - point.y) / this.scale;
+    if (Math.abs(x) > half + C.aimMargin || y < 0 || y > C.height + C.line + C.aimMargin) {
+      this.aimPoint = null;
+      this.guide.hidden = true;
+      this.tip.textContent = "Drag into the goal to aim";
+      return;
+    }
+    const aim = { x, y: Math.max(y, C.line + C.radius * 0.75) };
+    if (!this.aimPoint) this.readAt = this.world.now + C.readDelay;
+    this.aimPoint = aim;
+    this.guide.hidden = false;
+    this.dots.forEach((dot, i) => place(dot, arc(aim, (i + 1) / (this.dots.length + 1))));
+    place(this.ring, aim);
+    const outside = this.miss(aim) !== null;
+    this.ring.classList.toggle("outside", outside);
+    this.tip.textContent = outside ? "Outside the goal" : "Release to kick";
+  }
+
+  release(t: number, cancelled: boolean): void {
+    const aim = this.aimPoint;
+    if (cancelled || !aim) {
+      this.ready();
+      return;
+    }
+    this.aiming = null;
+    this.guide.hidden = true;
+    const from = this.keeperX;
+    const dx = clamp(aim.x - from, -C.diveReach, C.diveReach);
+    const dive = {
+      x: clamp(from + dx, -half + C.gloveReach, half - C.gloveReach),
+      y: clamp(aim.y, restY, C.height + C.line - C.keeper * 0.35),
+    };
+    const at = Math.max(t, this.gatherAt + C.gather - C.runUp);
+    this.kick = { at, aim, from, dive };
+    this.tip.textContent = `${this.score} ${this.score === 1 ? "goal" : "goals"}`;
+  }
+
+  private miss(aim: Point): Result | null {
+    if (Math.abs(aim.x) > half) return "Wide!";
+    return aim.y > C.line + C.height ? "Over!" : null;
+  }
+
+  private resolve(kick: Kick): void {
+    const { aim, dive } = kick;
+    const caught = Math.hypot(aim.x - dive.x, aim.y - dive.y) <= C.gloveReach;
+    kick.result = this.miss(aim) ?? (caught ? "Saved!" : "Goal!");
+    const goal = kick.result === "Goal!";
+    const mark = this.attempts[this.shots++];
+    mark.textContent = goal ? "✓" : "×";
+    mark.classList.add(goal ? "goal" : "miss");
+    if (goal) this.score++;
+    this.label.className = `penalty-label ${goal ? "goal" : "miss"}`;
+    this.label.textContent = this.finished ? `Full time · ${this.score}/${C.shots}` : kick.result;
+    this.tip.textContent = this.finished ? kick.result : `${this.score} of ${this.shots} scored`;
+    this.changed();
+  }
+
+  private dressKeeper(): void {
+    const skin = (this.world.ducks[1] ?? this.world.ducks[0]).skin;
     const idle = skin.states.idle;
-    const fit = Math.min(C.keeper / Math.max(skin.canvas.width, skin.canvas.height), this.goalHeight / skin.canvas.height);
+    const fit = C.keeper / Math.max(skin.canvas.width, skin.canvas.height);
     const scale = skin.pixelArt ? Math.floor(fit * pixelRatio()) / pixelRatio() || fit : fit;
-    const mirror = skin.facing === "left" ? this.side > 0 : skin.facing === "right" && this.side < 0;
+    const side = sign(this.keeperX || this.lean);
+    const mirror = skin.facing === "left" ? side > 0 : skin.facing === "right" && side < 0;
     if (this.sprite.getAttribute("src") !== idle.frames[0]) this.sprite.src = idle.frames[0];
     this.keeper.classList.toggle("pixel-art", skin.pixelArt);
     style(this.keeper, "width", `${skin.canvas.width * scale}px`);
     style(this.keeper, "height", `${skin.canvas.height * scale}px`);
     style(this.keeper, "--mirror", mirror ? "-1" : "1");
-    const lookX = this.finished ? 0 : this.side * (skin.eyes?.range ?? 0);
-    renderEyes(this.eyes, { mirror, lookX, lookY: 0, eyesClosed: false }, idle.eyes ?? [], skin, scale);
-    this.glance.hidden = this.finished || !!this.dive;
-    style(this.glance, "transform", `translateX(${this.side * (C.keeper / 2 + 7)}px) scaleX(${this.side})`);
-    if (!this.dive) this.pose(0);
+    renderEyes(this.eyes, { mirror, lookX: side * (skin.eyes?.range ?? 0), lookY: 0, eyesClosed: false }, idle.eyes ?? [], skin, scale);
   }
 
-  private pose(progress: number): void {
-    const dx = this.side * progress * this.width / 4;
-    const dy = -12 * Math.sin(Math.PI * progress);
-    const tilt = this.keeper.classList.contains("pixel-art") ? 0 : this.side * ((this.finished ? 0 : 5) + 38 * progress);
-    style(this.keeper, "transform", `translateX(-50%) translate(${dx}px, ${dy}px) rotate(${tilt}deg) scaleX(var(--mirror))`);
+  private poseKeeper(x: number, y: number, tilt: number): void {
+    const turned = sign(x || this.lean) !== sign(this.keeperX || this.lean);
+    this.keeperX = x;
+    if (turned) this.dressKeeper();
+    const angle = this.keeper.classList.contains("pixel-art") ? 0 : tilt;
+    place(this.keeper, { x, y }, ` rotate(${angle.toFixed(1)}deg) scaleX(var(--mirror))`);
   }
 
-  private showScore(): void {
-    const goals = `${this.score}/${C.shots}`;
-    this.label.textContent = this.finished ? `Full time · ${goals}` : this.result ? `${this.result} · ${goals}` : "Penalty Shootout";
-    this.tip.textContent = this.finished ? `${this.result} All five shots taken` : "Pull back · Aim opposite the arrow";
-    this.board.classList.toggle("finished", this.finished);
+  private drawBall(p: Point, spin: number, size: number): void {
+    place(this.football, p, ` rotate(${spin.toFixed(1)}deg) scale(${size.toFixed(2)})`);
+    const shade = progress(1 - p.y / 190);
+    place(this.shadow, { x: p.x, y: 3 }, ` scale(${shade.toFixed(2)})`);
   }
 
-  override begin(duck: Duck, pointer: Point): void {
-    if (this.finished || this.inFlight) return;
-    if (this.dive) this.ready();
-    super.begin(duck, pointer);
-  }
-
-  protected launched(t: number, vx: number): void {
-    this.dive = { at: t, travel: sign(vx) };
-    this.glance.hidden = true;
-    this.board.classList.add("diving");
-    this.tip.textContent = `Shot ${this.shots + 1} of ${C.shots}`;
-  }
-
-  /** A wall is wide. The first touchdown decides everything; sliding and rebounds never count. */
-  hit(duck: Duck, t: number): void {
-    if (!this.dive || duck !== this.inFlight || !duck.present) return;
-    const wall = duck.vx * this.dive.travel < 0;
-    if (!wall && duck.y < this.area.y1) return;
-    this.dive.landed = t;
-    const offset = duck.x - this.target;
-    const wide = wall || Math.abs(offset) > this.width / 2;
-    const goal = !wide && this.side * offset < 0;
-    this.result = wide ? "Wide!" : goal ? "Goal!" : "Saved!";
-    const mark = this.attempts[this.shots++];
-    mark.textContent = goal ? "✓" : "×";
-    mark.classList.add(goal ? "goal" : "miss");
-    if (goal) this.score++;
-    this.showScore();
-    this.changed();
-  }
-
-  protected animate(t: number): boolean {
-    if (!this.dive) return false;
-    const out = clamp((t - this.dive.at) / C.dive, 0, 1);
-    const back = this.dive.landed === undefined ? 0 : (t - this.dive.landed) / C.recover;
-    if (back >= 1 || (!this.shot && this.dive.landed === undefined)) {
-      this.ready();
-      return false;
+  /** The keeper shuffles, reads a held aim, then commits to a reachable dive at release. */
+  update(t: number, dt: number): boolean {
+    if (!this.active) return false;
+    const kick = this.kick;
+    if (!kick) {
+      const reading = t >= this.readAt ? this.aimPoint : null;
+      const want = reading ? clamp(reading.x, -C.diveReach, C.diveReach) : this.lean;
+      // Only move as far as this frame permits, even after a long hold followed by a feint.
+      const step = Math.min(dt, this.world.maxStep) * (reading ? C.trackSpeed : C.lean / C.shuffle);
+      const dx = want - this.keeperX;
+      const moving = Math.abs(dx) > step;
+      const x = moving ? this.keeperX + sign(dx) * step : want;
+      const bob = moving ? Math.abs(Math.sin(2 * Math.PI * x / C.lean)) * 3 : 0;
+      this.poseKeeper(x, restY + bob, x * 0.18);
+      return moving || t < this.gatherAt + C.gather || (this.aiming !== null && t < this.aimAt + C.windUp)
+        || (this.aimPoint !== null && !reading);
     }
-    this.pose(Math.sin(out * Math.PI / 2) * (1 - back * back));
-    return out < 1 || this.dive.landed !== undefined;
+    const time = t - kick.at - C.runUp;
+    const flight = progress(time / C.flight);
+    const dive = progress((time - C.flight + C.dive) / C.dive);
+    const after = progress((time - C.flight - C.contact) / C.followThrough);
+    if (flight === 1 && !kick.result) this.resolve(kick);
+    const stretch = Math.sin(dive * Math.PI / 2);
+    const hold = 1 - smooth(after);
+    const dx = kick.dive.x - kick.from;
+    this.poseKeeper(
+      lerp(kick.from, kick.dive.x, stretch) * hold,
+      lerp(restY, kick.dive.y, stretch * hold) + 10 * Math.sin(Math.PI * dive),
+      lerp(kick.from * 0.18, dx * 0.72, stretch) * hold,
+    );
+    let p = arc(kick.aim, flight);
+    if (kick.result === "Goal!") {
+      const ripple = Math.sin(after * Math.PI * 3) * (1 - after);
+      style(this.net, "transform", `scale(${1 + 0.045 * ripple}, ${1 + 0.095 * ripple})`);
+      p.y = lerp(p.y, C.line + C.radius, after * after);
+    } else if (kick.result === "Saved!") {
+      p.x -= 180 * after;
+      p.y = lerp(p.y, C.radius, after) + 180 * after * (1 - after);
+    } else if (kick.result === "Wide!") {
+      p.x += sign(p.x) * 110 * after;
+      p.y = lerp(p.y, C.radius, after * after);
+    } else if (kick.result === "Over!") {
+      p.y += 60 * after;
+    }
+    this.drawBall(p, flight * 540 + after * 240, (1 - 0.22 * flight) * progress((1 - after) * 4));
+    if (after < 1) return true;
+    this.lean = chance(0.5) ? -C.lean : C.lean;
+    this.ready();
+    if (this.active) this.dressKeeper();
+    return this.active;
+  }
+
+  remove(): void {
+    if (this.active) this.dismiss();
+    this.board.remove();
   }
 }

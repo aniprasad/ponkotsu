@@ -422,16 +422,27 @@
 
 /* ---------------------------------------------------- Penalty Shootout */
 
+.penalty-board {
+  z-index: 110;
+}
+
+.penalty-pitch {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  transform-origin: 0 0;
+}
+
 .penalty-goal,
 .penalty-sign {
   position: absolute;
-  left: var(--target);
+  left: 0;
   transform: translateX(-50%);
   width: var(--goal-width);
 }
 
 .penalty-goal {
-  bottom: 3px;
+  bottom: var(--line);
   height: var(--goal-height);
   background: #172b3c;
   border: 7px solid #fffcec;
@@ -456,98 +467,116 @@
   inset: 2px;
   border-radius: 3px;
   background:
-    repeating-linear-gradient(45deg, #e5ffff55 0 1.3px, transparent 1.5px 12px),
-    repeating-linear-gradient(-45deg, #e5ffff55 0 1.3px, transparent 1.5px 12px),
-    linear-gradient(#21526c, #36898e);
-  box-shadow: inset 0 4px 12px #10273699;
+    repeating-linear-gradient(45deg, #e5ffff40 0 1.3px, transparent 1.5px 12px),
+    repeating-linear-gradient(-45deg, #e5ffff40 0 1.3px, transparent 1.5px 12px),
+    linear-gradient(#204861, #36898e);
+  box-shadow: inset 0 5px 16px #10273699;
 }
 
-.penalty-net::before {
+.penalty-goal::after {
   content: "";
   position: absolute;
-  left: 50%;
-  height: 100%;
-  border-left: 2px dashed #fffcecbd;
-}
-
-.penalty-net::after {
-  content: "";
-  position: absolute;
-  inset: auto -11px -4px;
-  height: 13px;
+  inset: auto -10px -9px;
+  height: 15px;
   border: 2px solid #172b3c;
   border-radius: 6px 6px 3px 3px;
   background:
-    linear-gradient(90deg, transparent calc(50% - 1px), #fffcec 0 calc(50% + 1px), transparent 0),
     linear-gradient(transparent 5px, #fffcec 5px 7px, transparent 7px),
     repeating-linear-gradient(110deg, #68cc81 0 22px, #4fb772 22px 44px);
 }
 
 .penalty-keeper {
   position: absolute;
-  bottom: 5px;
+  z-index: 1;
+  top: calc(100% + var(--line));
   left: 50%;
   filter: drop-shadow(0 2px 1px #142d38aa);
 }
 
-/* A hint for small characters and those with painted eyes. */
-.penalty-glance {
+.penalty-glove {
   position: absolute;
-  bottom: 48%;
-  left: 50%;
-  margin-left: -10px;
-  width: 20px;
+  top: 44%;
+  left: -1px;
+  width: 13px;
   height: 15px;
-  filter: drop-shadow(0 1px 1px #172b3c);
+  border: 2px solid #18273c;
+  border-radius: 9px 9px 6px 6px;
+  background: linear-gradient(#fffdf1 60%, #d3e6f9 60% 77%, #ff7960 77%);
+  transform: rotate(-27deg);
 }
 
-.penalty-glance::before,
-.penalty-glance::after {
-  content: "";
+.penalty-glove:last-child {
+  left: auto;
+  right: -1px;
+  transform: rotate(27deg);
+}
+
+.penalty-spot,
+.penalty-shadow {
   position: absolute;
-  inset: 0 9px 0 0;
-  background: #ffe575;
-  clip-path: polygon(0 0, 46% 0, 100% 50%, 46% 100%, 0 100%, 54% 50%);
-}
-
-.penalty-glance::after {
-  transform: translateX(9px);
-}
-
-.penalty-board .toss-dot,
-.penalty-landing {
-  z-index: 1;
-}
-
-/* A football at the first touchdown, not where a bounce or slide might finish. */
-.penalty-landing {
-  position: absolute;
-  bottom: 3px;
-  transform: translateX(-50%);
-  width: 18px;
-  height: 18px;
+  width: 32px;
+  height: 7px;
   border-radius: 50%;
+  background: #172b3c66;
+}
+
+.penalty-spot {
+  bottom: 0;
+  left: var(--ball-x);
+  transform: translateX(-50%);
+  width: 46px;
+  height: 9px;
+  border: 2px solid #203441;
+  background: #fffcec;
+}
+
+.penalty-ball,
+.penalty-aim,
+.penalty-board .toss-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+}
+
+.penalty-ball {
+  box-sizing: border-box;
+  width: var(--ball-size);
+  height: var(--ball-size);
   border: 2px solid #162637;
-  box-shadow: 0 0 0 2px #ffe575, 0 1px 4px #172b3c99;
+  box-shadow: 0 0 0 2px #fffcec, 0 3px 5px #172b3c88, inset -3px -4px 0 #31599133;
   background:
-    radial-gradient(circle at 50% 0, #162637 2px, transparent 3px),
-    radial-gradient(circle at 0 35%, #162637 2px, transparent 3px),
-    radial-gradient(circle at 100% 35%, #162637 2px, transparent 3px),
-    radial-gradient(circle at 20% 95%, #162637 2px, transparent 3px),
-    radial-gradient(circle at 80% 95%, #162637 2px, transparent 3px),
+    radial-gradient(circle at 50% 0, #162637 3px, transparent 4px),
+    radial-gradient(circle at 0 35%, #162637 3px, transparent 4px),
+    radial-gradient(circle at 100% 35%, #162637 3px, transparent 4px),
+    radial-gradient(circle at 20% 95%, #162637 3px, transparent 4px),
+    radial-gradient(circle at 80% 95%, #162637 3px, transparent 4px),
     #fffcec;
 }
 
-.penalty-landing::before {
+.penalty-ball::before {
   content: "";
   position: absolute;
-  inset: 5px;
+  inset: 6px;
   background: #162637;
   clip-path: polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%);
 }
 
+.penalty-aim {
+  color: #ffdf63;
+  width: 26px;
+  height: 26px;
+  border: 3px solid currentColor;
+  background: radial-gradient(currentColor 3px, transparent 4px);
+  box-shadow: 0 0 0 1.5px #162637, inset 0 0 0 1.5px #162637, 0 2px 6px #16263766;
+}
+
+.penalty-aim.outside {
+  color: #ff7863;
+}
+
 .penalty-sign {
-  bottom: calc(var(--goal-height) + 18px);
+  bottom: calc(var(--goal-height) + var(--line) + 64px);
   z-index: 2;
   box-sizing: border-box;
   padding: 5px 10px 6px;
@@ -596,9 +625,20 @@
   color: #d2f7f2;
 }
 
-.penalty-board.diving .penalty-tip,
+.penalty-label.goal {
+  color: #72efaa;
+}
+
+.penalty-label.miss {
+  color: #ffaf9f;
+}
+
 .penalty-board.finished .penalty-label {
   color: #ffe575;
+}
+
+.penalty-board.finished .penalty-pitch > :not(.penalty-sign) {
+  display: none;
 }
 
 .penalty-board.finished .penalty-sign {

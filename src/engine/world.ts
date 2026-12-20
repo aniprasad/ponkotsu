@@ -110,10 +110,6 @@ export class World {
     );
   }
 
-  get launcher(): TaskbarToss | PenaltyShootout | null {
-    return this.game?.id === "crownTag" ? null : this.game;
-  }
-
   get toss(): TaskbarToss | null {
     return this.game?.id === "toss" ? this.game : null;
   }
@@ -134,7 +130,16 @@ export class World {
    * it stays crisp.
    */
   scaleOf(skin: Skin): number {
-    const scale = skin.scale * this.options.sizeScale;
+    let scale = skin.scale * this.options.sizeScale;
+    const match = this.penalty;
+    if (match?.active) {
+      const fit = match.playerSize / Math.max(skin.canvas.width, skin.canvas.height);
+      scale = Math.min(scale, fit);
+      if (skin.pixelArt) {
+        const ratio = pixelRatio();
+        return Math.min(Math.max(1, Math.round(scale * ratio)), Math.floor(fit * ratio) || fit * ratio) / ratio;
+      }
+    }
     if (!skin.pixelArt) return scale;
     const ratio = pixelRatio();
     return Math.max(1, Math.round(scale * ratio)) / ratio;

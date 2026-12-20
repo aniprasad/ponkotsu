@@ -34,7 +34,7 @@ Ponkotsu is a free desktop pet for **Windows 10 and 11** with [open-source code]
 - ✋ **Pick it up and throw it.** Drag a character and it dangles and swings from your cursor. Let go, or fling it, and it bounces off the screen edges and lands with a squash.
 - 🥤 **Taskbar Toss.** Pull a character back, aim along the dots and let go. See how many paper cups you can knock down in one throw.
 - 👑 **Crown Tag.** Poke the character wearing the golden crown before it jumps to someone else. How long a streak can you keep?
-- ⚽ **Penalty Shootout.** Five shots, one keeper. Watch which way it looks and land your pet on the other side of the goal.
+- ⚽ **Penalty Shootout.** Five kicks at a fixed goal. Draw the keeper to one side, switch corners and watch your pet kick the ball past it.
 - 🖥️ **All your screens.** Every screen gets its own floor along the bottom, on top of its taskbar if it has one. New characters drop in on your main screen unless a friend invites them over. Drag or throw one to another screen and it lives there. Now and then they walk across to the next screen if its floor is at the same height, or hop down if it's lower. A higher one makes them turn back. Unplug a screen and its characters come back to the main one.
 - 🪟 **Sits on your windows.** Drop or throw a character onto the top of a window and it sits, naps, muses or strolls along up there. Most app windows work, as long as they aren't maximised or full-screen and have some room above them. Drag the window and the character rides along. It falls off if the window is closed, minimised, maximised or covered, and after a few minutes it hops down by itself. It keeps clear of the minimise, maximise and close buttons. Turn on **Climb onto windows** in [Settings](#settings) and now and then one hops up by itself, never onto the window you're using.
 - 👀 **Keeps an eye on you.** Eyes follow your cursor when you get close.
@@ -98,9 +98,11 @@ With just one character, the crown disappears for a moment between turns. Wait f
 
 ### Penalty Shootout
 
-The arrow beside the keeper shows which half it will defend. Pull a character back, aim the landing marker at the **other half** and let go. Only the first landing counts. Hit a wall or land outside the goal and it’s wide, even if you slide in afterwards.
+**Drag from any pet to a spot in the net, then let go.** That pet takes a short run-up and kicks the football along the dots. A gold ring shows where the ball will arrive. Red means wide or over the bar. To cancel, drag away until the ring disappears before you let go.
 
-You get five attempts. The keeper borrows a pet’s look, not its place in your line-up, so you can play with just one character. The net and scoreboard let clicks through.
+The keeper leans one way and follows your aim if you hold it. Try aiming at one corner, waiting for the keeper to shuffle across, then switching to the other corner just before you release. A save knocks the ball away. A goal ripples the net and the crowd jumps.
+
+The ball and goal start in the same places for all five kicks. The keeper borrows a pet's look, not a place in your line-up, so you can play solo. Only the pets take clicks. After the fifth kick they go back to normal, and you can replay from **Settings → Games**.
 
 ### Settings
 

@@ -1,4 +1,4 @@
-/** A pull-back game borrows one real character and its screen, never a new hit area. */
+/** Taskbar Toss borrows one real character and its screen, never a new hit area. */
 import type { Point } from "../geometry";
 import { fly, type Duck } from "./duck";
 import type { Area } from "./surfaces";
@@ -22,7 +22,6 @@ export abstract class PullBack {
   protected area: Area;
   protected target = 0;
   protected shot: Duck | null = null;
-  protected landing: HTMLElement | null = null;
   private readonly dots = Array.from({ length: C.dots }, () => div("toss-dot"));
   private aim: Aim | null = null;
 
@@ -121,15 +120,10 @@ export abstract class PullBack {
       dot.style.transform = `translate(${p.x - area.x0}px, ${p.y - area.y0 - height / 2}px)`;
     }
     for (let i = used; i < this.dots.length; i++) this.dots[i].hidden = true;
-    if (this.landing) {
-      this.landing.hidden = p.x < left || p.x > right || p.y < area.y1;
-      this.landing.style.left = `${p.x - area.x0}px`;
-    }
   }
 
   private hideGuide(): void {
     for (const dot of this.dots) dot.hidden = true;
-    if (this.landing) this.landing.hidden = true;
   }
 
   release(t: number, cancelled: boolean): void {

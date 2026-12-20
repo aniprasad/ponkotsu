@@ -96,7 +96,7 @@ The Ice Pack build also writes the icon SVGs in `design/icon/` (and with `--rend
 - **Private.** The app learns only the idle time (seconds since the last input, never which keys) and, on Windows, where the desktop's windows are (position, size and a few flags), only while it needs them. It never reads window titles or contents, logs nothing about windows, and sends nothing anywhere. Keep it that way.
 - **Engine behaviour changes are deliberate:**
   - behaviour lives in `src/engine/`, which reaches the app only through the `Overlay` interface and the skins it's given; that's what lets the simulator and the demo run it;
-  - one game runs at a time (`setGame`); `pullBack.ts` shares the launcher between Toss and Shootout. Report score changes through `onGameChange`, not on every frame;
+  - one game runs at a time (`setGame`). Taskbar Toss uses `pullBack.ts` to launch a pet; `penalty.ts` stages the line-up and kicks a separate ball. Report score changes through `onGameChange`, not on every frame;
   - refactors, performance work and features behind an option that's off by default keep the simulator hashes; use a negative control before trusting a match (a deliberate tiny change, such as a friction value in `tuning.ts`, must change the hash);
   - the traces hash every line said by Ice Pack, Capybara, Rubber Duck, Pixel and Mallard, plus Fluff in `trace2`, so editing their lines can change the hashes;
   - when behaviour changes on purpose, update the baseline above and the example output in `docs/testing.md`.

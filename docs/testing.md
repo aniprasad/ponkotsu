@@ -67,8 +67,9 @@ node tools/sim/run.mjs trace2 --seed 3 --minutes 10
   on a second screen, Taskbar Toss (aim, hitting
   the stack past a window, scoring, restacking and cancellation), Crown Tag
   (solo turns, dragging, hits, misses, pause, timeout and removal),
-  Penalty Shootout (goals, saves, wide shots, screen changes, full time
-  and replay with the four PNG skins), switching games and score notifications.
+  Penalty Shootout (direct aim, feints, deflections, wide and high misses,
+  screen changes, full time and replay with the four PNG skins), switching
+  games and score notifications.
   It also checks that personal bests survive a lower-scoring replay and a
   simulated restart, starting from a v2 save with two identical characters.
 
@@ -193,9 +194,11 @@ the draft release, on Windows 10 and Windows 11:
   Check that the clock stops during pause, a wrong poke breaks the streak,
   and a lone character gets the crown back after a short wait. The score
   and crown should let clicks through and leave room for speech;
-- **Penalty Shootout**: check the landing marker, score on the open side,
-  get saved on the other, and check the result after five attempts. A
-  cancelled drag must not use a shot. Try with one pet and with five;
+- **Penalty Shootout**: drag from a pet, hold on a corner, switch sides and
+  release. Check the ball reaches the ring, the keeper can save a held shot,
+  and high and wide shots miss. Try one pet and five. The goal stays put
+  even when a spectator takes the next kick. Pause mid-flight, cancel an
+  aim without using a shot, and check normal dragging returns at full time;
 - poking, dragging, throwing, dropping a character onto another screen and
   onto a window, then dragging that window around;
 - in Settings, try the four tabs at the minimum width and in both themes.

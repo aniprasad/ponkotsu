@@ -157,9 +157,9 @@ primary button, so a held character drops), and imports its own CSS.
 | `options.ts` | Merging and checking `EngineOptions`. |
 | `chat.ts` | Conversations between 2 or 3 characters. |
 | `parade.ts` | Follow-the-leader. |
-| `pullBack.ts` | Pull-back gesture, screen selection, shot and dotted guide shared by both throwing games. |
+| `pullBack.ts` | Taskbar Toss's pull-back gesture, screen selection, shot and dotted guide. |
 | `toss.ts` | Taskbar Toss: the stack of cups and score. |
-| `penalty.ts` | Penalty Shootout: the net, keeper, dive and five attempts. |
+| `penalty.ts` | Penalty Shootout: the temporary team formation, direct aim, kick, keeper and five attempts. |
 | `crownTag.ts` | Crown Tag: choosing who wears the crown, timing each turn and keeping score. |
 | `voice.ts` | Picks lines (the defaults plus the skin's own) and chats, and fills in placeholders. |
 | `world.ts` | Shared state: characters, chats, the parade, clocks, CPU, cooldowns, a task scheduler, per-skin caches, free spots, characters walking past each other and the bubble layout, plus the screens' layout and the window tops. |
@@ -406,13 +406,12 @@ movement, bubbles and the headache meter run alongside the activity.
   drawn, so nothing jumps.
 - **Games** start from the tray or **Settings → Games**. `setGame` cancels
   any current press and removes the old game's board before switching.
-  Taskbar Toss and Penalty Shootout share `pullBack.ts`: a drag pulls the
-  character back instead of dangling it. Pulling sideways adds lift because
+- **Taskbar Toss** (`toss.ts`, `pullBack.ts`): a drag pulls the character
+  back instead of dangling it. Pulling sideways adds lift because
   the taskbar leaves little room to pull down. The guide uses the same `fly`
   step as falling, only on pointer moves. A shot uses the chosen screen's
   floor and walls, not window tops. Cancelling, pausing or changing screens
-  during a pull drops the character without firing.
-- **Taskbar Toss** (`toss.ts`): each physics step checks for cup hits,
+  during a pull drops the character without firing. Each physics step checks for cup hits,
   bottom row first so a lost support topples the cups above it. Only
   tumbling cups need extra frames. The sign, cups and dots don't take clicks.
 - **Crown Tag** (`crownTag.ts`): `Duck.poke` still
@@ -425,12 +424,23 @@ movement, bubbles and the headache meter run alongside the activity.
   follow the drawn pose and reserve space in the bubble layout, not the
   hit test. The engine clock wakes for whole seconds on the countdown and
   the end of a solo wait, never for extra animation frames.
-- **Penalty Shootout** (`penalty.ts`): the keeper uses an idle image from
-  the line-up, not a new character or hit area. It looks towards the half
-  it defends, then dives on release. The first touchdown in the opposite
-  half scores. A wall bounce or landing outside counts as wide; other pets
-  and windows don't intercept the shot. An interrupted pull doesn't use
-  an attempt. After five shots the result stays until replay or exit.
+- **Penalty Shootout** (`penalty.ts`): the goal and spot stay fixed on the
+  first pet's screen for five kicks. The `penalty` activity pauses wandering
+  while `posePlayer` places the real views and their hit boxes on the pitch.
+  Dragging from a spectator swaps it with the kicker. The pitch, ball and
+  keeper (a borrowed pose) add no hit areas or characters.
+  - The pointer maps directly into pitch coordinates. The guide and the
+    football use the same arc. A short drag, cancelled press or release
+    beyond the aiming area doesn't cost a shot.
+  - The keeper leans, shuffles towards a held aim at a limited speed, then
+    commits on release. The kicker runs up and the keeper dives during the
+    last part of the flight. Only arrival at the goal counts: outside the
+    posts or above the bar is a miss, within reach of the keeper is a save,
+    otherwise it's a goal. Net movement, rebounds and spectator reactions
+    run on the engine clock and can't score again.
+  - A layout change or removal of the kicker cancels an unresolved kick.
+    At full time or on exit the pets resume normal life on their own screens.
+    The final score stays until replay or exit.
 - **Screens and windows** (`surfaces.ts`): characters live on *surfaces*:
   each screen's floor (the bottom of its work area, from the overlay's
   `screens()`) and, on Windows, the visible parts of windows' top edges. Each

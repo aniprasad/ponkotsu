@@ -45,6 +45,7 @@ export type Activity =
   | "chat"
   | "visit"
   | "parade"
+  | "penalty"
   | "leave";
 
 /** How much animation a character needs: 0 = none (sleep until the next timer), 1 = slow (~20 fps), 2 = every frame. */
@@ -103,7 +104,7 @@ const ACHABLE: ReadonlySet<Activity> = new Set([
   "parade",
 ]);
 /** Activities with open eyes that can blink. */
-const BLINKY: ReadonlySet<Activity> = new Set(["idle", "walk", "confused", "dazed", "chat", "react", "visit", "parade"]);
+const BLINKY: ReadonlySet<Activity> = new Set(["idle", "walk", "confused", "dazed", "chat", "react", "visit", "parade", "penalty"]);
 /** Activities in which a character watches what's going on around it. */
 const WATCHING: ReadonlySet<Activity> = new Set(["idle", "walk", "confused", "dazed", "chat", "react", "visit", "parade"]);
 /**
@@ -132,7 +133,7 @@ function drawnAt(look: Pick<Look, "x" | "y" | "origin" | "mirror" | "rotate" | "
   return { x: look.x + dx * Math.cos(a) - dy * Math.sin(a), y: look.y + dx * Math.sin(a) + dy * Math.cos(a) };
 }
 
-/** One free-flight step, shared with the pull-back games' dotted guide. */
+/** One free-flight step, shared with Taskbar Toss's dotted guide. */
 export function fly(body: Point & { vx: number; vy: number }, h: number, maxSpeed: number): void {
   body.vy = Math.min(body.vy + T.fall.gravity * h, maxSpeed);
   body.vx *= Math.exp(-T.fall.airDrag * h);
@@ -526,7 +527,7 @@ export class Duck implements Stage {
     if (!this.present) return false;
     const box = this.view.box;
     // Standing on a window (or on a floor with another screen's taskbar below): clickable above the edge only.
-    if ((this.surface.kind === "window" || this.world.layout.multi) && this.isGrounded() && y > this.surface.y + 1) {
+    if ((this.surface.kind === "window" || this.world.layout.multi) && this.isGrounded() && y > this.floor() + 1) {
       return false;
     }
     return x >= box.left && x <= box.left + box.width && y >= box.top && y <= box.top + box.height;
@@ -631,6 +632,9 @@ export class Duck implements Stage {
         break;
       case "parade":
         motion = this.updateParade(t, step);
+        break;
+      case "penalty":
+        // The match places the players. Their blinks, hops and bubbles still run below.
         break;
       case "leave":
         motion = this.updateLeave(t);
@@ -1258,6 +1262,11 @@ export class Duck implements Stage {
     if (!this.isGrounded()) return;
     this.world.crownTag?.poke(this, t);
     switch (this.activity) {
+      case "penalty":
+        this.irritate(t, gain);
+        this.jolt(t, null);
+        this.sayLine(this.meter >= H.annoyed ? "annoyed" : "poke", t, { duration: 1.2 });
+        return;
       case "sleep":
         this.irritate(t, gain * 0.5);
         this.scheduleNap(t, T.nap.every);
@@ -1592,7 +1601,7 @@ export class Duck implements Stage {
   }
 
   private updateHeld(t: number, dt: number): Motion {
-    if (this.world.launcher?.aiming === this) return 0;
+    if (this.world.toss?.aiming === this) return 0;
     const hold = this.hold;
     if (!hold) {
       this.vx = 0;
@@ -1677,7 +1686,7 @@ export class Duck implements Stage {
     this.world.social.thrown(this, Math.min(speed, T.fall.maxSpeed));
   }
 
-  /** Puts it in the air at (x, y) with a velocity (pull-back games and dev tools). */
+  /** Puts it in the air at (x, y) with a velocity (Taskbar Toss and dev tools). */
   launch(t: number, x: number, y: number, vx: number, vy: number): void {
     if (!this.present) return;
     this.hold = null;
@@ -1711,7 +1720,7 @@ export class Duck implements Stage {
   private groundBelow(x = this.x, y = this.y): Surface {
     if (this.entering) return this.surface;
     const w = this.world;
-    const arena = w.launcher?.arenaFor(this);
+    const arena = w.toss?.arenaFor(this);
     if (arena) return arena.floor;
     const from = this.hopFrom;
     // Not back onto what it just hopped off (nor another part of that window).
@@ -1726,7 +1735,7 @@ export class Duck implements Stage {
 
   /** Walls while in the air: a newcomer stays above its floor; anyone else stays in the space screens show. */
   private airWalls(): [number, number] {
-    const arena = this.world.launcher?.arenaFor(this);
+    const arena = this.world.toss?.arenaFor(this);
     if (arena) return this.world.xRange(this.metrics, arena.floor);
     return this.entering || this.activity === "enter"
       ? this.world.xRange(this.metrics, this.surface)
@@ -1739,7 +1748,7 @@ export class Duck implements Stage {
     const m = this.metrics;
     const w = this.world;
     const maxSpeed = this.entering ? T.enter.maxSpeed : F.maxSpeed;
-    const arena = w.launcher?.arenaFor(this);
+    const arena = w.toss?.arenaFor(this);
     // What it would land on, the walls and the ceiling are looked up every step: it may fly past screens, windows and dead zones.
     let ground = this.groundBelow();
     let floor = ground.y;
@@ -1772,9 +1781,8 @@ export class Duck implements Stage {
         this.y = ceiling;
         this.vy = 0;
       }
-      if (arena) w.launcher?.hit(this, t);
-      // In a shootout only the keeper can block the goal, even with five characters out.
-      if (!this.entering && !this.climbing && !(arena && w.penalty)) this.checkBonk(t);
+      if (arena) w.toss?.hit(this, t);
+      if (!this.entering && !this.climbing) this.checkBonk(t);
       if (this.y >= floor) {
         this.y = floor;
         this.surface = ground;
@@ -2448,7 +2456,7 @@ export class Duck implements Stage {
         state = this.y >= this.groundAt(this.x, this.y) - 0.5 && this.vy === 0 ? "idle" : "held";
         break;
       case "held":
-        if (this.world.launcher?.aiming === this) {
+        if (this.world.toss?.aiming === this) {
           state = "held";
         } else if (this.hold) {
           state = "held";
@@ -2570,6 +2578,10 @@ export class Duck implements Stage {
       zzz,
       held: this.activity === "held",
     };
+    if (this.activity === "penalty" && this.world.penalty) {
+      this.groundLine = this.world.penalty.floor;
+      this.world.penalty.posePlayer(this, look, t);
+    }
     this.lastLook = look;
     return look;
   }
@@ -2596,6 +2608,20 @@ export class Duck implements Stage {
       if (tag?.carrier === this) tag.place(headAt, top + drawn, area);
       this.bubble.place(headAt, top + drawn, m.headRadius, area.x0, area.x1, area.y0);
     }
+  }
+
+  /** Keep the desktop position separate from the temporary line-up on the pitch. */
+  joinPenalty(t: number): void {
+    this.setActivity("penalty", t);
+    this.inviter = undefined;
+    this.hold = null;
+    this.surface = this.world.areaOf(this.surface).floor;
+    this.y = this.surface.y;
+    this.vx = this.vy = this.lift = this.liftV = this.swingDeg = 0;
+    this.jumping = false;
+    this.spin.reset(0);
+    this.bubble.hide();
+    if (this.world.spectacle?.duck === this) this.world.spectacle = null;
   }
 
   /** Skips the entrance: stands on the floor right away. */
