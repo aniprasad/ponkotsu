@@ -38,6 +38,7 @@ async function main(): Promise<void> {
   const loaded = new Map<string, Promise<Skin | null>>();
   /** Skins whose images failed to load, with the reason. */
   const unusable = new Map<string, string>();
+  let catalogChanged = false;
   let engine: Engine | null = null;
   /** The user's own lines (`custom-lines.json`), added to the skins as they load. */
   let customLines: CustomLines = {};
@@ -75,6 +76,7 @@ async function main(): Promise<void> {
       skin = entry
         ? loadSkin(entry, userLinesFor(entry)).catch((err) => {
             unusable.set(id, message(err));
+            catalogChanged = true;
             console.error(`[ponkotsu] ${message(err)}`);
             return null;
           })
@@ -176,8 +178,11 @@ async function main(): Promise<void> {
   async function changeCharacter(change: CharacterChange, invitedBy?: DuckId): Promise<void> {
     const running = engine;
     let error: string | null = null;
-    if (change.type !== "add-duck" && !running?.ducks().some((duck) => duck.id === change.duckId)) {
+    const individual = change.type === "change-duck" || change.type === "remove-duck";
+    if (individual && !running?.ducks().some((duck) => duck.id === change.duckId)) {
       error = "That character has already left.";
+    } else if (change.type === "set-all-skins" && !running) {
+      error = "Add a character before changing the line-up.";
     } else if (change.type === "remove-duck") {
       if (!running?.removeDuck(change.duckId)) error = "One character always stays.";
     } else if (change.type === "add-duck" && running && running.duckCount() >= DUCK_LIMITS.max) {
@@ -187,8 +192,9 @@ async function main(): Promise<void> {
       let skin: Skin | null = null;
       if (change.type === "add-duck" && skinId === null) skin = await surprise();
       else if (typeof skinId === "string") skin = await getSkin(skinId);
-      if (!skin) error = "That skin couldn't be loaded. Check its images and reload skins from the tray.";
+      if (!skin) error = "That skin couldn't be loaded. Check its images, then choose Characters → Reload skins.";
       else if (change.type === "change-duck") running?.setDuckSkin(change.duckId, skin);
+      else if (change.type === "set-all-skins") running?.setAllSkins(skin);
       else if (running) running.addDuck(skin, invitedBy);
       else start([skin]);
     }
@@ -250,6 +256,9 @@ async function main(): Promise<void> {
     withSkins: boolean,
     feedback: { error?: string | null; characterError?: string | null; reloadMessage?: string } = {},
   ): void {
+    // A lazy image load can fail even after a successful scan (including during Surprise me).
+    withSkins ||= catalogChanged;
+    catalogChanged = false;
     settingsBus
       .publish({
         ducks: engine?.ducks() ?? [],
@@ -265,13 +274,16 @@ async function main(): Promise<void> {
         customLinesError,
         error: null,
         ...feedback,
-        ...(withSkins ? { skins: settingsSkins() } : {}),
+        ...(withSkins ? {
+          skins: settingsSkins(),
+          skinProblems: [...catalog.broken.map((skin) => `${skin.name}: ${skin.errors[0]}`), ...unusable.values()],
+        } : {}),
       })
       .catch((err) => console.error("[ponkotsu] could not update the settings window", err));
   }
 
   function settingsSkins(): SettingsSkin[] {
-    return catalog.skins.map((entry) => ({
+    return usableEntries().map((entry) => ({
       id: entry.id,
       name: entry.name,
       source: entry.source,
@@ -293,6 +305,7 @@ async function main(): Promise<void> {
       case "add-duck":
       case "remove-duck":
       case "change-duck":
+      case "set-all-skins":
         return changeCharacter(change);
       case "reload-skins":
       case "set-paused":
@@ -418,12 +431,8 @@ async function main(): Promise<void> {
     switch (action.type) {
       case "add-duck":
       case "remove-duck":
+      case "set-all-skins":
         return changeCharacter(action);
-      case "set-all-skins": {
-        const skin = await getSkin(action.skinId);
-        if (skin) engine?.setAllSkins(skin);
-        break;
-      }
       case "set-paused":
         if (typeof action.paused !== "boolean") {
           console.warn("[ponkotsu] invalid pause request", action);

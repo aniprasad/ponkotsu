@@ -405,9 +405,9 @@ folder name: it becomes a new skin in the menus.
 
 ## Checking your skin
 
-- Invalid skins show up greyed out in the tray's **Change everyone to** menu
-  as "*name* (invalid)". Your skin keeps working if only some poses are
-  broken: those fall back to idle.
+- In **Settings → Characters**, expand the skipped skins below the line-up
+  to see what went wrong. Fix the files and choose **Reload skins**.
+  A broken idle image makes a skin unusable; other broken poses fall back to idle.
 - Problems in `library`, `pixelArt`, `grab`, `character`, `personality`, `lines` or
   `chats` never make a skin invalid: the part Ponkotsu can't use is skipped.
 - Lines in `custom-lines.json` that can't work (an unknown category or

@@ -68,7 +68,10 @@
             <h2>On your taskbar</h2>
             <span id="character-count" class="counter" role="status"></span>
             <span class="spacer"></span>
-            <button id="surprise-me" class="btn primary"><span data-icon="dice"></span>Surprise me</button>
+            <div class="toolset">
+              <button id="change-all" class="btn" aria-pressed="false"><span data-icon="swap"></span>Change everyone</button>
+              <button id="surprise-me" class="btn primary"><span data-icon="dice"></span>Surprise me</button>
+            </div>
           </div>
           <div class="scene">
             <div class="landscape" aria-hidden="true">
@@ -80,6 +83,10 @@
             <div id="lineup" class="stage" role="group" aria-label="Current characters"></div>
           </div>
           <p id="character-error" class="problem" role="alert" hidden></p>
+          <details id="skipped-skins" class="card problem" hidden>
+            <summary id="skipped-count"></summary>
+            <ul id="skin-problems"></ul>
+          </details>
           <div class="hrow between library">
             <h2>Character library</h2>
             <label class="find">

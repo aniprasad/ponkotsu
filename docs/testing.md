@@ -186,7 +186,9 @@ the draft release, on Windows 10 and Windows 11:
   everyone, pause, reload skins, open the skins folder, quit;
 - **Invite a friend** from a character on a second screen; check the guest
   arrives on that screen. Add, change and remove one of two identical
-  characters in **Settings → Characters**, and check the tray agrees;
+  characters in **Settings → Characters**. Try **Change everyone** with a
+  full line-up: cancelling should keep the old looks and choosing a portrait
+  should change all five without adding or removing anyone;
 - **Taskbar Toss**: pull back, aim, release, clear a stack, then end the
   game. The cups and guide should let clicks through. Normal dragging,
   throwing and sitting on windows should be back;

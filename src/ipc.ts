@@ -232,7 +232,7 @@ export const SETTINGS_EVENTS = {
 } as const;
 
 export type CharacterChange =
-  | Extract<TrayAction, { type: "add-duck" | "remove-duck" }>
+  | Extract<TrayAction, { type: "add-duck" | "remove-duck" | "set-all-skins" }>
   | { type: "change-duck"; duckId: number; skinId: string };
 
 /** A change asked for by the settings window. */
@@ -274,8 +274,10 @@ export interface SettingsState extends GameSummary {
   customLinesError: string | null;
   /** What went wrong with the last change, if anything (shown once). */
   error: string | null;
-  /** The characters whose lines can be edited. Only sent with the reply to `settings:get` and after a skin reload. */
+  /** Sent on startup, on request and when the catalogue changes. */
   skins?: SettingsSkin[];
+  /** Skipped manifests and failed images, sent with the catalogue. */
+  skinProblems?: string[];
 }
 
 /** The character library and dialogue editor only need the preview poses, not the full skin. */

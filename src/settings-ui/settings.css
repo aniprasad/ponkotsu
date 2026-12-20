@@ -414,6 +414,16 @@ h3 {
 
 /* Taskbar scene and portraits */
 
+#change-all[aria-pressed="true"] {
+  background: var(--tint);
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+#skin-problems {
+  padding-inline-start: 20px;
+}
+
 .scene {
   --portrait: 98px;
   --sky: 143px;
@@ -1520,6 +1530,15 @@ details[open] summary {
 }
 
 @container (max-width: 575px) {
+  .heading .toolset {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .heading .btn {
+    flex: 1;
+  }
+
   .gallery {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 9px;

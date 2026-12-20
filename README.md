@@ -110,7 +110,7 @@ Choose **Settings…** in the tray menu or a character's right-click menu. Chang
 
 If Settings keeps waiting for the pets and the tray controls stay greyed out, choose **Quit Ponkotsu** in the tray and start it again. Your saved line-up and settings stay put.
 
-- **Characters:** search by name or personality and hover over a portrait to preview its walk. Choose a new portrait to add a friend. If all five spots are taken, pick who to swap. Select a checked portrait or a pet on the skyline to change it, add another of the same kind, edit its dialogue or send it home. **Skins folder** and **Reload skins** are at the bottom.
+- **Characters:** search by name or personality and hover over a portrait to preview its walk. Pick a portrait or **Surprise me** to add a friend. If all five spots are taken, pick who to swap. Select a checked portrait or a pet on the skyline to change it, add another of the same kind, edit its dialogue or send it home. **Change everyone** lets you pick one look for the whole line-up. **Skins folder** and **Reload skins** are at the bottom.
 - **Games:** start, switch or stop games and see your scores and personal bests. After the fifth penalty, choose **Play again** for another round.
 - **Dialogue:** pick a character and a situation. Select a line to preview it, or type [one of your own](#your-own-lines).
 - **Preferences:** adjust the options below. **Reset preferences…** asks first, follows the system theme again and turns off startup at sign-in. It keeps your line-up, custom lines and personal bests.

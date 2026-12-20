@@ -658,7 +658,7 @@ sequenceDiagram
   participant R as Rust
   W->>M: settings:get
   M->>W: settings:state (with skins)
-  W->>M: settings:set (add-duck, change-duck or remove-duck)
+  W->>M: settings:set (add-duck, change-duck, set-all-skins or remove-duck)
   M->>M: update line-up, save and update tray
   M->>W: settings:state
   W->>M: settings:set { type: "options", options }
@@ -672,9 +672,9 @@ sequenceDiagram
 
 - The window asks for `settings:state` once a second until it gets a reply
   with `skins`. After five seconds it shows recovery steps but keeps asking.
-  The overlay sends the catalogue on startup, on `settings:get` and after
-  a successful skin reload, so an open window also catches up after a restart
-  of the overlay page.
+  The overlay sends the catalogue on startup, on `settings:get`, after
+  a successful reload and when a skin image fails to load. `skinProblems`
+  lists the reasons for any skipped skins.
 - `settings:state` carries the current line-up and any `characterError`,
   the pause flag, theme, game, best scores, any skin reload result,
   the options in effect, whether the OS reports the
@@ -685,7 +685,9 @@ sequenceDiagram
   and prop, personality, lines, `pixelArt` and the preview poses and eyes
   from `previewArt`. Only the walk needs more than the first frame.
 - **Characters** (`characters.ts`) manages the line-up by individual id,
-  even for identical skins. The searchable library groups bundled skins
+  even for identical skins. **Change everyone** uses the same picker to
+  apply one skin to the entire line-up in place (`engine.setAllSkins`).
+  The searchable library groups bundled skins
   and local skins marked `library: "built-in"` without changing their source
   or override rules. `portrait.ts` draws the poses with their own pupils.
   Only the hovered or focused portrait previews walking. Pausing, hiding the
@@ -767,8 +769,8 @@ The settings window also calls `plugin:app|version`.
 | `user-idle` | `{ seconds: number \| null }`: the OS idle time, to the overlay about every 2 s (Windows and macOS; never sent elsewhere). |
 | `tray-action` | `{ type: "add-duck", skinId }` (`null` for "Surprise me"), `{ type: "remove-duck", duckId }`, `{ type: "set-all-skins", skinId }`, `{ type: "toggle-game", game }` (game id), `{ type: "set-paused", paused }` or `{ type: "reload-skins" }`. "Settings…", "Open skins folder" and "Quit" are handled in Rust. |
 | `settings:get` | Settings window → overlay page, no payload: please send `settings:state` with the skins. |
-| `settings:set` | Settings window → overlay page: `add-duck`, `remove-duck`, `reload-skins` or `set-paused` as above, `{ type: "change-duck", duckId, skinId }`, `{ type: "set-game", game }` (game id or `null`), `{ type: "theme", theme }`, `{ type: "options", options }`, `{ type: "reset" }` or `{ type: "lines", skinId, category, lines }`. |
-| `settings:state` | Overlay page → settings window: `{ ducks, characterError, paused, theme, game, bests, reloadMessage?, options, activitySupported, windowsSupported, customLines, customLinesError, error, skins? }`. |
+| `settings:set` | Settings window → overlay page: `add-duck`, `remove-duck`, `set-all-skins`, `reload-skins` or `set-paused` as above, `{ type: "change-duck", duckId, skinId }`, `{ type: "set-game", game }` (game id or `null`), `{ type: "theme", theme }`, `{ type: "options", options }`, `{ type: "reset" }` or `{ type: "lines", skinId, category, lines }`. |
+| `settings:state` | Overlay page → settings window: `{ ducks, characterError, paused, theme, game, bests, reloadMessage?, options, activitySupported, windowsSupported, customLines, customLinesError, error, skins?, skinProblems? }`. |
 | `settings:game` | Overlay page → settings window: `{ game, bests }`, where `game` is the current `GameState` snapshot or `null`. |
 
 ## How click-through works
