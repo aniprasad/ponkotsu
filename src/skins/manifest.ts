@@ -1,7 +1,6 @@
 /**
- * Parsing and validation of `skin.json`. Produces clear, user-facing messages
- * because skin authors only see them in the dev tools console (and invalid
- * skins as disabled entries in the tray).
+ * Parsing and validation of `skin.json`. Settings shows why a skin was
+ * skipped; the dev tools console also includes warnings.
  */
 import type { Size } from "../geometry";
 import {

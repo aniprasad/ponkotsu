@@ -1,7 +1,7 @@
 import type { Point, Rect, Size } from "../geometry";
-import type { TrayAction, TrayDuck, TrayState, TraySkin } from "../ipc";
+import type { TrayAction, TrayState } from "../ipc";
 
-export type { Point, Rect, Size, TrayAction, TrayDuck, TrayState, TraySkin };
+export type { Point, Rect, Size, TrayAction, TrayState };
 
 /**
  * Answers "is this overlay point (CSS px) over something the user can grab?",
@@ -163,7 +163,7 @@ export interface Overlay {
 
   /** Tray menu clicks. */
   onTrayAction(listener: (action: TrayAction) => void): Unsubscribe;
-  /** Reports app state so the tray menu matches it. Call after every change. */
+  /** Reports changes to the character count, pause flag or current game. */
   setTrayState(state: TrayState): Promise<void>;
 
   /** Shows the window and starts click-through handling. Call once, after the first render. */

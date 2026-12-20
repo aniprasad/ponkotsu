@@ -486,7 +486,7 @@ export const TUNING = {
     userShare: 0.3,
   },
 
-  /** Leaving (removed from the tray or the right-click menu). */
+  /** Leaving (sent home from Settings or removed from the right-click menu). */
   leave: {
     duration: 0.45,
     hopSpeed: 320,

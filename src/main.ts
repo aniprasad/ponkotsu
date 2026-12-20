@@ -10,7 +10,7 @@ import "./styles.css";
 import { showDuckMenu } from "./duckMenu";
 import { DEFAULT_ENGINE_OPTIONS, DUCK_LIMITS, startEngine, type DuckId, type Engine, type EngineOptions } from "./engine";
 import { backend, settingsBus, type CharacterChange, type CustomLines, type SettingsChange, type SettingsSkin } from "./ipc";
-import { createOverlay, type TrayAction, type TrayDuck, type TraySkin } from "./overlay";
+import { createOverlay, type TrayState } from "./overlay";
 import { engineOptions, loadSettings, readOptions, recordBest, saveSettings, startingDucks, DEFAULT_SKIN_ID } from "./settings";
 import {
   customLinesFor,
@@ -170,11 +170,7 @@ async function main(): Promise<void> {
     persist();
   }
 
-  function canAdd(): boolean {
-    return (engine?.duckCount() ?? 0) < DUCK_LIMITS.max && usableEntries().length > 0;
-  }
-
-  /** The tray, right-click menu and portrait picker share one serialised line-up. */
+  /** The right-click menu and portrait picker share one serialised line-up. */
   async function changeCharacter(change: CharacterChange, invitedBy?: DuckId): Promise<void> {
     const running = engine;
     let error: string | null = null;
@@ -205,13 +201,8 @@ async function main(): Promise<void> {
     await updateTray();
   }
 
-  /**
-   * Rescans the skins (and re-reads the user's lines) and gives every
-   * character its skin's fresh copy. Returns true when characters were
-   * updated: the engine then reports the reload through `onChange` (which
-   * saves and updates the tray) once.
-   */
-  async function reloadSkins(): Promise<boolean> {
+  /** Rescans the skins and the user's lines and refreshes each character in place. */
+  async function reloadSkins(): Promise<void> {
     await loadCustomLines();
     catalog = await scanSkins();
     loaded.clear();
@@ -219,7 +210,8 @@ async function main(): Promise<void> {
     const running = engine;
     if (!running) {
       start(await savedSkins());
-      return false;
+      await updateTray();
+      return;
     }
     // Load everything first, then swap in one synchronous pass, so the
     // engine's change debounce sees a single change.
@@ -227,7 +219,6 @@ async function main(): Promise<void> {
     const fresh = await Promise.all(inUse.map((id) => getSkin(id)));
     // Skins that were removed or broke since: those characters change to another one.
     const fallback = fresh.includes(null) ? await firstUsable() : null;
-    let swapped = false;
     inUse.forEach((skinId, i) => {
       const skin = fresh[i] ?? fallback;
       if (!skin) return;
@@ -238,9 +229,7 @@ async function main(): Promise<void> {
           if (duck.skinId === skinId) running.setDuckSkin(duck.id, skin);
         }
       }
-      swapped = true;
     });
-    return swapped;
   }
 
   function persist(): void {
@@ -299,7 +288,7 @@ async function main(): Promise<void> {
     }));
   }
 
-  /** Applies a change from the settings window, saves it and sends back the new state. */
+  /** Applies a Settings or tray request and sends back the new state. */
   async function changeSettings(change: SettingsChange): Promise<void> {
     switch (change?.type) {
       case "add-duck":
@@ -307,9 +296,28 @@ async function main(): Promise<void> {
       case "change-duck":
       case "set-all-skins":
         return changeCharacter(change);
-      case "reload-skins":
+      case "reload-skins": {
+        try {
+          await reloadSkins();
+        } catch (err) {
+          const problem = `Couldn't reload skins: ${message(err)}`;
+          publishSettings(false, { characterError: problem, reloadMessage: problem });
+          throw err;
+        }
+        const skipped = catalog.broken.length + unusable.size;
+        const count = usableEntries().length;
+        const reloadMessage = `${count} ${count === 1 ? "skin" : "skins"} available${skipped ? ` · ${skipped} skipped` : ""}`;
+        publishSettings(true, { reloadMessage });
+        return;
+      }
       case "set-paused":
-        return handle(change);
+        if (typeof change.paused !== "boolean") {
+          console.warn("[ponkotsu] invalid pause request", change);
+          return;
+        }
+        engine?.setPaused(change.paused);
+        await updateTray();
+        break;
       case "set-game": {
         const { game } = change;
         if (game !== null && game !== "toss" && game !== "crownTag" && game !== "penalty") {
@@ -394,76 +402,26 @@ async function main(): Promise<void> {
 
   // ------------------------------------------------------------- tray
 
-  function traySkins(): TraySkin[] {
-    return [
-      ...catalog.skins.map((s) => ({ id: s.id, name: s.name, error: unusable.get(s.id) })),
-      ...catalog.broken.map((b) => ({ id: b.id, name: b.name, error: b.errors[0] ?? "invalid skin" })),
-    ].sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
-  }
-
-  async function sendTrayState(): Promise<void> {
-    const ducks: TrayDuck[] = (engine?.ducks() ?? []).map(({ id, skinId, name }) => ({ id, skinId, name }));
-    try {
-      await overlay.setTrayState({
-        ducks,
-        paused: engine?.isPaused() ?? false,
-        game: engine?.game()?.id ?? null,
-        canAdd: canAdd(),
-        canRemove: ducks.length > DUCK_LIMITS.min,
-        skins: traySkins(),
-      });
-    } catch (err) {
-      console.error("[ponkotsu] could not update the tray", err);
-    }
-  }
-
-  /** Sends the tray state once for all the changes made in the same tick. */
-  let trayUpdate: Promise<void> | null = null;
+  // Skin swaps and replays don't change the tray. Keep distinct updates in order.
+  let lastTray: TrayState | null = null;
+  let trayUpdate = Promise.resolve();
   function updateTray(): Promise<void> {
-    trayUpdate ??= Promise.resolve().then(() => {
-      trayUpdate = null;
-      return sendTrayState();
-    });
-    return trayUpdate;
-  }
-
-  async function handle(action: TrayAction): Promise<void> {
-    switch (action.type) {
-      case "add-duck":
-      case "remove-duck":
-      case "set-all-skins":
-        return changeCharacter(action);
-      case "set-paused":
-        if (typeof action.paused !== "boolean") {
-          console.warn("[ponkotsu] invalid pause request", action);
-          return;
-        }
-        engine?.setPaused(action.paused);
-        publishSettings(false);
-        break;
-      case "toggle-game":
-        engine?.setGame(engine.game()?.id === action.game ? null : action.game);
-        break;
-      case "reload-skins": {
-        let updated: boolean;
-        try {
-          updated = await reloadSkins();
-        } catch (err) {
-          const problem = `Couldn't reload skins: ${message(err)}`;
-          publishSettings(false, { characterError: problem, reloadMessage: problem });
-          throw err;
-        }
-        const skipped = catalog.broken.length + unusable.size;
-        const count = usableEntries().length;
-        const reloadMessage = `${count} ${count === 1 ? "skin" : "skins"} available${skipped ? ` · ${skipped} skipped` : ""}`;
-        publishSettings(true, { reloadMessage });
-        // The engine's single `onChange` for the reload updates the tray.
-        if (updated) return;
-        break;
-      }
+    const state: TrayState = {
+      duckCount: engine?.duckCount() ?? 0,
+      paused: engine?.isPaused() ?? false,
+      game: engine?.game()?.id ?? null,
+    };
+    if (lastTray?.duckCount === state.duckCount && lastTray.paused === state.paused && lastTray.game === state.game) {
+      return trayUpdate;
     }
-    // Not every change is an engine change (pausing, a skin that failed to load...).
-    await updateTray();
+    lastTray = state;
+    trayUpdate = trayUpdate
+      .then(() => overlay.setTrayState(state))
+      .catch((err) => {
+        if (lastTray === state) lastTray = null;
+        console.error("[ponkotsu] could not update the tray", err);
+      });
+    return trayUpdate;
   }
 
   /** Runs menu actions one at a time, in order. */
@@ -472,7 +430,15 @@ async function main(): Promise<void> {
     queue = queue.then(task).catch((err) => console.error(`[ponkotsu] ${label} failed`, err));
   }
 
-  overlay.onTrayAction((action) => enqueue(`tray action ${action.type}`, () => handle(action)));
+  overlay.onTrayAction((action) => {
+    enqueue(`tray action ${action.type}`, async () => {
+      if (action.type === "set-paused") return changeSettings(action);
+      // A delayed click must never start a game or end a different one.
+      if (action.type === "end-game" && engine?.game()?.id === action.game) {
+        await changeSettings({ type: "set-game", game: null });
+      }
+    });
+  });
 
   // Every sample goes to the engine, which decides what to do with it.
   overlay.onUserIdle((seconds) => {
@@ -492,10 +458,11 @@ async function main(): Promise<void> {
   async function openDuckMenu(id: DuckId): Promise<void> {
     const duck = engine?.ducks().find((d) => d.id === id);
     if (!engine || !duck) return;
+    const skins = usableEntries().map((s) => ({ id: s.id, name: s.name }));
     await showDuckMenu({
-      skins: usableEntries().map((s) => ({ id: s.id, name: s.name })),
+      skins,
       skinId: duck.skinId,
-      canAdd: canAdd(),
+      canAdd: engine.duckCount() < DUCK_LIMITS.max && skins.length > 0,
       canRemove: engine.duckCount() > DUCK_LIMITS.min,
       onInvite: () => enqueue("invite", () => changeCharacter({ type: "add-duck", skinId: null }, id)),
       onChangeTo: (skinId) =>
@@ -524,7 +491,7 @@ async function main(): Promise<void> {
   catalog = await scanSkins();
   start(await savedSkins());
   if (!engine) {
-    console.error("[ponkotsu] no usable skin found; add one and choose Change everyone to > Reload skins");
+    console.error("[ponkotsu] no usable skin found; add one and choose Settings → Characters → Reload skins");
   }
 
   if (import.meta.env.DEV) {

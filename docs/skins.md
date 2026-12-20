@@ -15,16 +15,16 @@ one-image skin can still do everything. Add more poses whenever you like.
 The app data folder is `%APPDATA%\dev.ponkotsu.desktop\`, so your skins go in
 `%APPDATA%\dev.ponkotsu.desktop\skins\<skin-id>\`.
 
-Choose **Settings → Characters → Skins folder** or **tray menu → Open skins
-folder**. Both create the folder if needed.
+Choose **Settings → Characters → Skins folder**. This creates the folder if
+needed.
 
 - The folder name is the skin's **id**.
 - A skin of yours with the same id as a bundled skin replaces it. To tweak the
   default duck, copy `ice-pack` into your skins folder and edit the copy (see
   [Customise what a character says](#customise-what-a-character-says)).
-- After adding or editing files, choose **Reload skins** under **Characters**
-  or **tray menu → Change everyone to**. Pick the portrait in the library,
-  use **tray menu → Add**, or right-click a character and pick **Change to**.
+- After adding or editing files, choose **Reload skins** under **Characters**.
+  Pick the portrait in the library, choose **Change everyone** first to
+  swap the whole line-up, or right-click a character and pick **Change to**.
 - **Yours** shows custom skins by default. A local pack can use
   `"library": "built-in"` to appear alongside the bundled cast in **Built-in**.
   This is just a filter: the files stay local, the same checks apply and
@@ -86,7 +86,7 @@ my-duck/
 
 | Field | Required | Default | Meaning |
 |---|---|---|---|
-| `name` | no | folder name | Shown in the tray and right-click menus, and as `{name}` in lines. |
+| `name` | no | folder name | Shown in Settings and the right-click menu, and as `{name}` in lines. |
 | `author` | no | | Credit. |
 | `library` | no | based on folder | `"built-in"` groups an installed pack with the bundled cast in Settings. No effect on loading or overrides. |
 | `height` | no | `96` | On-screen height of the image canvas in screen points (CSS px), 16 to 512. The width follows from the canvas's aspect ratio. |
@@ -325,7 +325,7 @@ column says who `{other}` is; in categories without one, lines that use
 | `lost` | It's the leader and forgot where it was going. | |
 | `lateNight` | Now and then late at night (11 pm to 5 am on your clock); night owls more often. | |
 | `muse` | It thinks out loud while standing around. | |
-| `bye` | You choose **Send home** in **Settings → Characters** or **Remove** in the tray or right-click menu. | the nearest friend on the same surface |
+| `bye` | You choose **Send home** in **Settings → Characters** or **Remove** in the character's right-click menu. | the nearest friend on the same surface |
 | `welcomeBack` | You're back at your PC after being away (5 minutes without keyboard or mouse input): one or two characters say hello, at most once every 10 minutes. Needs "Notice when I'm away". | |
 | `breakNudge` | After a long stretch of use without a break (90 minutes by default; 30, 45 or 60 if chosen in Settings), one character suggests one, at most once per that interval. Needs "Gentle break reminders". | |
 | `windowLand` | It lands on top of a window you dropped or threw it onto. | |
@@ -376,7 +376,7 @@ The easy way is the settings window:
   `skins` folder; see [Where skins live](#where-skins-live)), as
   `{ "<skin id>": { "<category>": ["a line", ...] } }` with the
   [category names](#line-categories). You can edit it by hand too: then
-  choose **tray menu → Change everyone to → Reload skins**. If the file can't
+  choose **Settings → Characters → Reload skins**. If the file can't
   be read, Ponkotsu leaves it alone (your lines are left out until it's
   fixed) and the settings window says what's wrong.
 - **Reset preferences** keeps your lines.
@@ -386,14 +386,14 @@ The easy way is the settings window:
 For more than extra lines (its chats or personality, or changing the lines it
 comes with), make your own copy of the character:
 
-1. **Tray menu → Open skins folder.**
+1. Choose **Settings → Characters → Skins folder**.
 2. Copy the bundled skin's folder into it, keeping the folder name (for
    example `capybara`). The bundled skins are in the `skins` folder of this
    repository, and in the `skins` folder next to `ponkotsu.exe` where Ponkotsu
    is installed.
 3. Edit `skin.json` in your copy: add or change its `lines` and `chats` (and
    its `personality`, if you like).
-4. **Tray menu → Change everyone to → Reload skins.** Your copy has the same
+4. Choose **Settings → Characters → Reload skins**. Your copy has the same
    id as the bundled skin, so it replaces it: every character wearing that skin
    now uses your lines.
 

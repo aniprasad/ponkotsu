@@ -52,7 +52,7 @@ flowchart LR
 | `src-tauri/src/windows_watch.rs` | Window tracking for sitting on windows (Windows only): a scan of the desktop's top-level windows (positions, sizes and flags only), the tracking modes, and the `overlay-windows` event. |
 | `src-tauri/src/qa_window.rs` | Test windows (debug builds on Windows only): small non-activating windows for characters to sit on, opened and moved by tests over CDP (see [testing.md](testing.md#testing-in-the-running-app)). |
 | `src-tauri/src/win32.rs` | Raw Win32 declarations shared by the two above. |
-| `src-tauri/src/tray.rs` | Tray icon and menu (Add ▸, Remove ▸, Change everyone to ▸, the three games, Pause, Settings…, Open skins folder, Quit). Clicks become `tray-action` events; `set_tray_state` updates the menu. |
+| `src-tauri/src/tray.rs` | Tray icon and menu (Settings…, Pause / Resume, End Game when applicable, Quit Ponkotsu). `set_tray_state` updates the menu and tooltip. |
 | `src-tauri/src/cpu.rs` | Samples overall CPU usage once a second (`sysinfo`). |
 | `src-tauri/src/idle.rs` | Samples the OS idle time (seconds since the last keyboard or mouse input; never which keys) every 2 s and sends it to the overlay as `user-idle`. Windows and macOS. |
 | `src-tauri/src/skins.rs` | Finds skin folders and reads their `skin.json`; opens the user skins folder. |
@@ -404,7 +404,7 @@ movement, bubbles and the headache meter run alongside the activity.
   above the feet) and swings like a pendulum; let go, it keeps the pointer's
   momentum. Picking up and letting go start from where the character is
   drawn, so nothing jumps.
-- **Games** start from the tray or **Settings → Games**. `setGame` cancels
+- **Games** start from **Settings → Games**. `setGame` cancels
   any current press and removes the old game's board before switching.
 - **Taskbar Toss** (`toss.ts`, `pullBack.ts`): a drag pulls the character
   back instead of dangling it. Pulling sideways adds lift because
@@ -578,25 +578,17 @@ movement, bubbles and the headache meter run alongside the activity.
 
 ### Tray and right-click menu (`tray.rs`, `src/duckMenu.ts`, `main.ts`)
 
-The tray menu is built in Rust from the state the frontend reports with
-`set_tray_state`, after every change:
+Rust builds one native tray menu. **Settings…** and **Quit Ponkotsu** work
+before the overlay starts. The overlay sends `set_tray_state` on startup
+and when the character count, pause flag or game id changes. This enables
+**Pause / Resume** once there's a character and updates the tooltip.
+Rust inserts **End Game** when a game starts and removes it when the game
+is cleared. Switching games, pausing or reaching full time leaves one entry.
 
-- **Add ▸**: each usable skin, then "Surprise me" (a random skin, preferably
-  one that isn't out yet). Disabled at the maximum.
-- **Remove ▸**: each character that is out; same-named ones are numbered
-  ("Ice Pack 1", "Ice Pack 2"). Disabled at the minimum.
-- **Change everyone to ▸**: each skin (checked when every character wears it;
-  invalid ones greyed out), then "Reload skins".
-- **Taskbar Toss**, **Crown Tag**, **Penalty Shootout**: a game
-  can start with at least one character out and the engine running. It can
-  still be ended while paused.
-- **Pause / Resume**, **Settings…**, **Open skins folder**, **Quit Ponkotsu**.
-  The tooltip says how many characters are out.
-
-Clicks come back to the frontend as `tray-action` events, except
-"Settings…", "Open skins folder" and "Quit", which Rust handles. `main.ts`
-runs the actions one at a time; menu ids that aren't the tray's are ignored
-by the Rust handler.
+Pause and End Game clicks become `tray-action` events. `main.ts` queues them
+with Settings changes and only ends a game if its id still matches the click.
+Ending a paused game leaves the pets paused. Rust handles Settings and Quit
+directly and ignores menu ids from the character popup.
 
 Right-clicking a character opens a native popup menu, built with Tauri's JS
 menu API (`src/duckMenu.ts`): **Invite a friend** (a surprise guest on that
@@ -685,8 +677,11 @@ sequenceDiagram
   and prop, personality, lines, `pixelArt` and the preview poses and eyes
   from `previewArt`. Only the walk needs more than the first frame.
 - **Characters** (`characters.ts`) manages the line-up by individual id,
-  even for identical skins. **Change everyone** uses the same picker to
-  apply one skin to the entire line-up in place (`engine.setAllSkins`).
+  numbering pets with the same name. **Surprise me** prefers a skin that
+  isn't out yet. **Change everyone** uses the same picker to apply one skin
+  to the entire line-up in place (`engine.setAllSkins`). **Skins folder**
+  opens the user's folder and **Reload skins** refreshes the catalogue,
+  the user's lines and any skins in use.
   The searchable library groups bundled skins
   and local skins marked `library: "built-in"` without changing their source
   or override rules. `portrait.ts` draws the poses with their own pupils.
@@ -757,7 +752,7 @@ doesn't know are kept in the file.
 | `autostart_enabled` | `boolean`: whether Ponkotsu starts when the user signs in (as the OS reports it). |
 | `set_autostart { enabled }` | Turns it on or off; returns the new state. On Windows, on writes the quoted path; off removes every trace (also the `StartupApproved` mark). |
 | `save_focus`, `restore_focus` | Around a popup menu: remember the focused window, then give it the focus back if the overlay took it (Windows; no-ops elsewhere). |
-| `set_tray_state { state }` | `{ ducks: [{ id, skinId, name }], paused, game, canAdd, canRemove, skins: [{ id, name, error? }] }`. `game` is a game id or `null`. |
+| `set_tray_state { state }` | Updates the menu and tooltip from `{ duckCount, paused, game }`. `game` is a game id or `null`. |
 
 The settings window also calls `plugin:app|version`.
 
@@ -767,9 +762,9 @@ The settings window also calls `plugin:app|version`.
 | `overlay-screens` | A `ScreenLayout`, to the overlay whenever the displays change (added, removed, moved, resized, rescaled, a taskbar moved), measured against where the window really is. |
 | `overlay-windows` | A `WindowSnapshot`, to the overlay only while window tracking is on and only when something changed (Windows only). |
 | `user-idle` | `{ seconds: number \| null }`: the OS idle time, to the overlay about every 2 s (Windows and macOS; never sent elsewhere). |
-| `tray-action` | `{ type: "add-duck", skinId }` (`null` for "Surprise me"), `{ type: "remove-duck", duckId }`, `{ type: "set-all-skins", skinId }`, `{ type: "toggle-game", game }` (game id), `{ type: "set-paused", paused }` or `{ type: "reload-skins" }`. "Settings…", "Open skins folder" and "Quit" are handled in Rust. |
+| `tray-action` | `{ type: "set-paused", paused }` or `{ type: "end-game", game }` (the current game id). |
 | `settings:get` | Settings window → overlay page, no payload: please send `settings:state` with the skins. |
-| `settings:set` | Settings window → overlay page: `add-duck`, `remove-duck`, `set-all-skins`, `reload-skins` or `set-paused` as above, `{ type: "change-duck", duckId, skinId }`, `{ type: "set-game", game }` (game id or `null`), `{ type: "theme", theme }`, `{ type: "options", options }`, `{ type: "reset" }` or `{ type: "lines", skinId, category, lines }`. |
+| `settings:set` | Settings window → overlay page: `{ type: "add-duck", skinId }` (`null` for "Surprise me"), `{ type: "remove-duck", duckId }`, `{ type: "change-duck", duckId, skinId }`, `{ type: "set-all-skins", skinId }`, `{ type: "reload-skins" }`, `{ type: "set-paused", paused }`, `{ type: "set-game", game }` (game id or `null`), `{ type: "theme", theme }`, `{ type: "options", options }`, `{ type: "reset" }` or `{ type: "lines", skinId, category, lines }`. |
 | `settings:state` | Overlay page → settings window: `{ ducks, characterError, paused, theme, game, bests, reloadMessage?, options, activitySupported, windowsSupported, customLines, customLinesError, error, skins?, skinProblems? }`. |
 | `settings:game` | Overlay page → settings window: `{ game, bests }`, where `game` is the current `GameState` snapshot or `null`. |
 

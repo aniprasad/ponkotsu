@@ -16,7 +16,7 @@ export const DUCK_LIMITS: Readonly<DuckLimits> = { min: 1, max: 5 };
 /** Identifies a character for as long as it's out. Ids are never reused. */
 export type DuckId = number;
 
-/** A character on screen, as listed in the tray and the right-click menu. */
+/** A character on screen, as listed in Settings. */
 export interface DuckInfo {
   id: DuckId;
   /** Id of the skin it wears. */
@@ -113,7 +113,7 @@ export interface Engine {
   removeDuck(id?: DuckId): boolean;
   /** Swaps one character's skin in place (it keeps its spot and what it's doing). */
   setDuckSkin(id: DuckId, skin: Skin): void;
-  /** Swaps every character to `skin` ("Change everyone to"). */
+  /** Swaps every character to `skin` ("Change everyone"). */
   setAllSkins(skin: Skin): void;
   /** After a reload: every character wearing a skin with `skin.id` gets this new object. */
   replaceSkin(skin: Skin): void;

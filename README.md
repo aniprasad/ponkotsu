@@ -15,7 +15,7 @@ Ponkotsu is a free desktop pet for **Windows 10 and 11** with [open-source code]
 ## Features
 
 - 🦆 **Lives on your taskbar.** Characters drop in from above, then waddle along the top of your taskbar and turn around at the edges. They blink, stop every minute or two to wonder (a "?" or a thought like "...huh?"), and nap every few minutes (Zzz).
-- 👯 **Up to five at once.** Pick by portrait and personality in **Settings → Characters**, add from the tray, or right-click someone and choose **Invite a friend**. Ponkotsu remembers your line-up.
+- 👯 **Up to five at once.** Pick by portrait and personality in **Settings → Characters**, or right-click someone and choose **Invite a friend**. Ponkotsu remembers your line-up.
 - 🎭 **Personalities.** Each character walks, naps, talks and bounces in its own way, and some are harder to give a headache than others. Capybara is slow and unbothered, Pixel is fast and jittery, Ice Pack gets headaches easily, Night Owl livens up after dark, Red Panda is a bit clumsy, and Corgi Pup loves leading parades.
 - 💬 **Their own voices.** The original 17 have about 200 lines each, plus banter for particular pairs. The four newcomers add a few lines of their own to the shared dialogue. It's all in speech bubbles: there's no sound.
 - 🏘️ **Group life.** When a few are out, they:
@@ -41,7 +41,7 @@ Ponkotsu is a free desktop pet for **Windows 10 and 11** with [open-source code]
 - 💤 **Notices when you're away.** After about 5 minutes without keyboard or mouse input, the characters doze off one by one. When you're back, they wake up one by one, and one or two say hello (at most once every 10 minutes). After a long stretch at the computer without a break, one of them gently suggests taking one, at most once every 90 minutes (or every 30, 45 or 60 minutes, if you choose). Noticing when you're away and break reminders each have their own switch in [Settings](#settings).
 - 🔒 **Private.** To notice when you're away, Ponkotsu only asks the OS for the number of seconds since your last keyboard or mouse input. To let characters sit on your windows, it only looks at where they are: their position and size, plus a few facts such as whether one is maximised or the one you're using. It never sees which keys you press or what you type, never hooks the keyboard, never reads window titles or what's in your windows, and nothing leaves your computer.
 - 🎨 **21 characters, or your own.** Pick from the [bundled characters](#bundled-skins) or make your own: every behaviour works even with a single idle image, and a skin can bring its own lines and personality.
-- 🧊 **Tray and right-click menus.** Add, remove, change and pause characters from the tray, or right-click one to change or remove just that one.
+- 🧊 **Tray and right-click menus.** Pause everyone or end a game from the tray. Right-click a character to change or remove just that one.
 - ⚙️ **Settings window.** See your line-up against a sunset or moonlit skyline, search the character library, start a game, preview [new lines](#your-own-lines) in a speech bubble or change how your pets behave. **Pause** and **Resume** are always at the top.
 
 **What's next:** see the [roadmap](docs/ROADMAP.md).
@@ -71,18 +71,12 @@ The tray icon's menu has these controls:
 
 | Menu item | What it does |
 | --- | --- |
-| **Add** | Adds the character you pick, or a random one with **Surprise me**. Up to five can be out at once. |
-| **Remove** | Removes the character you pick (same-named ones are numbered: "Ice Pack 1", "Ice Pack 2"). One always stays. |
-| **Change everyone to** | Turns everyone into the same character. **Reload skins**, at the bottom, picks up new or changed skins. |
-| **Taskbar Toss** / **End Taskbar Toss** | Starts a round of [Taskbar Toss](#taskbar-toss), or clears the cups and brings back normal dragging. |
-| **Crown Tag** / **End Crown Tag** | Starts or ends [Crown Tag](#crown-tag). You can play even with just one character. |
-| **Penalty Shootout** / **End Penalty Shootout** | Take [five shots at goal](#penalty-shootout) on your taskbar. |
-| **Pause** / **Resume** | Freezes everyone and lets clicks pass through them, handy for presentations and screen sharing |
-| **Settings…** | Opens the [settings window](#settings) |
-| **Open skins folder** | Opens the folder where custom skins live |
+| **Settings…** | Opens [Settings](#settings) to manage characters and skins, start a game, edit dialogue or change preferences. |
+| **Pause** / **Resume** | Freezes everyone, including any game, and lets clicks pass through. Resume picks up where you left off. |
+| **End Game** | Appears only while a game or its final score is on the desktop. Clears it without changing the pause setting. |
 | **Quit Ponkotsu** | Bye, everyone 👋 |
 
-Start a game from the tray or **Settings → Games**. Only one runs at a time. **Pause** freezes the game too. You can still stop it while paused, but you'll need to **Resume** to start another. Switching games or quitting ends the round. Ponkotsu remembers your best throw, longest streak and most goals on this computer.
+Start [Taskbar Toss](#taskbar-toss), [Crown Tag](#crown-tag) or [Penalty Shootout](#penalty-shootout) from **Settings → Games**. Only one runs at a time. You can stop a paused game, but you'll need to **Resume** to start another. Switching games or quitting ends the round. Ponkotsu remembers your best throw, longest streak and most goals on this computer.
 
 ### Taskbar Toss
 
@@ -108,9 +102,9 @@ The ball and goal start in the same places for all five kicks. The keeper borrow
 
 Choose **Settings…** in the tray menu or a character's right-click menu. Changes apply straight away. Closing Settings leaves your pets and any game running. The moon or sun in the header switches the window between light and dark.
 
-If Settings keeps waiting for the pets and the tray controls stay greyed out, choose **Quit Ponkotsu** in the tray and start it again. Your saved line-up and settings stay put.
+If Settings keeps waiting for the pets, choose **Quit Ponkotsu** in the tray and start it again. Your saved line-up and settings stay put.
 
-- **Characters:** search by name or personality and hover over a portrait to preview its walk. Pick a portrait or **Surprise me** to add a friend. If all five spots are taken, pick who to swap. Select a checked portrait or a pet on the skyline to change it, add another of the same kind, edit its dialogue or send it home. **Change everyone** lets you pick one look for the whole line-up. **Skins folder** and **Reload skins** are at the bottom.
+- **Characters:** search by name or personality and hover over a portrait to preview its walk. Pick a portrait or **Surprise me** to add a friend. If all five spots are taken, pick who to swap. Select a checked portrait or a pet on the skyline to change it, add another of the same kind, edit its dialogue or send it home. Same-named pets are numbered, and one always stays. **Change everyone** lets you pick one look for the whole line-up. **Skins folder** and **Reload skins** are at the bottom.
 - **Games:** start, switch or stop games and see your scores and personal bests. After the fifth penalty, choose **Play again** for another round.
 - **Dialogue:** pick a character and a situation. Select a line to preview it, or type [one of your own](#your-own-lines).
 - **Preferences:** adjust the options below. **Reset preferences…** asks first, follows the system theme again and turns off startup at sign-in. It keeps your line-up, custom lines and personal bests.
@@ -142,7 +136,7 @@ If Settings keeps waiting for the pets and the tray controls stay greyed out, ch
   <img src="docs/images/skins-lineup.png" width="1200" alt="The original 17 characters, idle and then with a headache: Ice Pack, Fluff, Pixel, Mallard, Rubber Duck, Capybara, Tree Frog, Night Owl, Shy Hedgehog, Penguin, Peacock, Baby Elephant, Cat, Corgi Pup, Axolotl, Red Panda and Gel Blob">
 </p>
 
-The picture shows the original 17. All 21 are available in **Settings → Characters → Built-in** without installing a separate pack. You can also pick one from the tray's **Add** menu, turn everyone into one with **Change everyone to**, or right-click a character and pick another under **Change to**.
+The picture shows the original 17. All 21 are available in **Settings → Characters → Built-in** without installing a separate pack. To swap just one, you can also right-click it and pick another under **Change to**.
 
 - **Ice Pack** (default): a round duck with a permanent ice pack.
 - **Fluff**: a fuzzy duckling whose eyes spin into dizzy spirals.
@@ -178,9 +172,9 @@ For more than new lines (a new look, chats or a personality), make a [custom ski
 
 Want a different duck, or not a duck at all? A skin is a folder with a `skin.json` file and some images (SVG, PNG, WebP or GIF). Only the idle pose is required: Ponkotsu adds the walking bob, sweat drops and "?" and "Zzz" bubbles itself, so even a one-image skin can do everything.
 
-1. Choose **Skins folder** in **Settings → Characters**, or **Open skins folder** from the tray menu.
+1. Choose **Skins folder** in **Settings → Characters**.
 2. Copy your skin's folder into it. Not sure where to start? Copy one of the bundled skins from [`skins/`](skins) and edit it.
-3. Choose **Reload skins** in **Characters**. The tray's **Change everyone to → Reload skins** also works.
+3. Choose **Reload skins** in **Characters**. If a skin was skipped, expand the list below your line-up to see why.
 
 Your skins appear under **Yours** by default. A [local pack](docs/skins.md#where-skins-live) can appear under **Built-in** without being part of the installer. Search under **All** to find either kind.
 

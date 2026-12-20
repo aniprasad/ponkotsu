@@ -28,41 +28,15 @@ export interface SkinFolder {
 
 /** A tray menu click, delivered as the `tray-action` event (see `tray.rs`). */
 export type TrayAction =
-  /** `skinId: null` means "Surprise me": preferably a skin that isn't out yet. */
-  | { type: "add-duck"; skinId: string | null }
-  | { type: "remove-duck"; duckId: number }
-  | { type: "set-all-skins"; skinId: string }
   | { type: "set-paused"; paused: boolean }
-  | { type: "toggle-game"; game: GameId }
-  | { type: "reload-skins" };
+  | { type: "end-game"; game: GameId };
 
-/** What the tray menu shows; sent with `set_tray_state` after every change. */
+/** What the tray menu shows; sent with `set_tray_state` when any of these fields changes. */
 export interface TrayState {
-  /** The characters that are out, in order (the "Remove" submenu and the tooltip). */
-  ducks: TrayDuck[];
-  /** Shows "Resume" instead of "Pause". */
+  duckCount: number;
   paused: boolean;
-  /** The active game's menu item becomes "End …". */
+  /** End Game appears only while a game is on the desktop. */
   game: GameId | null;
-  /** Enables the "Add" submenu. */
-  canAdd: boolean;
-  /** Enables the "Remove" submenu. */
-  canRemove: boolean;
-  /** "Add" lists the skins without an `error`; "Change everyone to" lists them all, invalid ones greyed out. */
-  skins: TraySkin[];
-}
-
-/** A character that is out (the engine's `DuckInfo`). */
-export interface TrayDuck {
-  id: number;
-  skinId: string;
-  name: string;
-}
-
-export interface TraySkin {
-  id: string;
-  name: string;
-  error?: string;
 }
 
 /** Event name of tray menu clicks. */
@@ -232,13 +206,17 @@ export const SETTINGS_EVENTS = {
 } as const;
 
 export type CharacterChange =
-  | Extract<TrayAction, { type: "add-duck" | "remove-duck" | "set-all-skins" }>
+  /** `skinId: null` means "Surprise me": preferably a skin that isn't out yet. */
+  | { type: "add-duck"; skinId: string | null }
+  | { type: "remove-duck"; duckId: number }
+  | { type: "set-all-skins"; skinId: string }
   | { type: "change-duck"; duckId: number; skinId: string };
 
 /** A change asked for by the settings window. */
 export type SettingsChange =
   | CharacterChange
-  | Extract<TrayAction, { type: "set-paused" | "reload-skins" }>
+  | Extract<TrayAction, { type: "set-paused" }>
+  | { type: "reload-skins" }
   | { type: "set-game"; game: GameId | null }
   | { type: "theme"; theme: Theme }
   /** Some options; the others keep their value. */

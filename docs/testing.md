@@ -148,7 +148,8 @@ Things that make app tests reliable and keep them out of the way:
 
 - **Dev hot reload:** with both pages open, save `settings.html` alone.
   Settings should reconnect without the pets dropping in again. Check that
-  **Add** in the tray still adds a pet and updates the line-up in Settings.
+  **Pause** in the tray still updates Settings and **Resume** in Settings
+  updates the tray.
   A change to `src/skins/loader.ts` should reload the overlay without
   restarting Vite. Edits to images under the top-level `skins/` should not.
 - **Drive the engine, not the mouse.** Use the debug hooks rather than OS input
@@ -182,13 +183,16 @@ the draft release, on Windows 10 and Windows 11:
 
 - the SmartScreen prompt and installing, starting from the Start menu, and
   uninstalling (nothing left running, no `Run` registry value left);
-- the tray menu: add five characters (and **Surprise me**), remove, change
-  everyone, pause, reload skins, open the skins folder, quit;
+- the tray menu: **Settings…**, **Pause / Resume**, a separator and
+  **Quit Ponkotsu**. Start a game in **Settings → Games** and check a single
+  **End Game** appears above the separator. Switch games, pause and end the
+  game from the tray: **End Game** should disappear and **Resume** should stay;
 - **Invite a friend** from a character on a second screen; check the guest
   arrives on that screen. Add, change and remove one of two identical
-  characters in **Settings → Characters**. Try **Change everyone** with a
-  full line-up: cancelling should keep the old looks and choosing a portrait
-  should change all five without adding or removing anyone;
+  characters in **Settings → Characters**. Try **Surprise me**, then
+  **Change everyone** with a full line-up: cancelling should keep the old
+  looks and choosing a portrait should change all five without adding or
+  removing anyone;
 - **Taskbar Toss**: pull back, aim, release, clear a stack, then end the
   game. The cups and guide should let clicks through. Normal dragging,
   throwing and sitting on windows should be back;
@@ -206,12 +210,13 @@ the draft release, on Windows 10 and Windows 11:
   onto a window, then dragging that window around;
 - in Settings, try the four tabs at the minimum width and in both themes.
   On a clean profile, check **Built-in** lists all 21 characters, including
-  the four PNG skins. Reload with a local copy of one of them and check
-  that it replaces the bundled version without adding a duplicate. Check
-  a new custom skin appears under **Yours**. Preview a line with a
+  the four PNG skins. Use **Skins folder** and **Reload skins** to check a
+  local copy replaces a bundled skin without adding a duplicate. Check
+  a new custom skin appears under **Yours** and a broken one is listed
+  below the line-up with the reason it was skipped. Preview a line with a
   placeholder in **Dialogue** and add and delete it;
-- check that the tray and **Games** agree when starting, switching, pausing,
-  stopping and replaying games. Try every switch in **Preferences**, then
+- check **End Game** stays available at full time and after **Play again**,
+  and disappears when you choose **Stop**. Try every switch in **Preferences**, then
   **Reset preferences**. A restart should preserve the line-up, personal
   bests and saved dialogue but not restart a game;
 - "Start Ponkotsu when I sign in": on, then sign out and in; off again, also

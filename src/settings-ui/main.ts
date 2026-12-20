@@ -131,6 +131,7 @@ async function main(): Promise<void> {
       content.hidden = false;
     }
     if (previous?.theme !== next.theme) showTheme();
+    pause.disabled = next.ducks.length === 0;
     if (previous?.paused !== next.paused) {
       content.classList.toggle("paused", next.paused);
       pause.classList.toggle("primary", next.paused);
@@ -152,7 +153,7 @@ async function main(): Promise<void> {
     if (state) return;
     if (++attempts === 6) {
       connecting.textContent =
-        "The desktop pets haven’t replied. Retrying… If the tray controls stay greyed out, choose Quit Ponkotsu in the tray and start it again.";
+        "The desktop pets haven’t replied. Retrying… If this continues, choose Quit Ponkotsu in the tray and start it again.";
     }
     settingsBus.requestState().catch((err) => console.error("[settings] could not ask for the settings", err));
     window.setTimeout(ask, RETRY_MS);

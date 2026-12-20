@@ -4,7 +4,7 @@ A quick orientation for coding agents and new contributors. It's a map, not the 
 
 ## What this is
 
-Ponkotsu is a desktop pet for Windows 10 and 11. Up to five cartoon characters, each with a permanent headache, live along the top of the taskbar. Choose from 21 bundled skins or add your own. They wander, nap, make friends, sit on windows and react to pokes. The tray and **Settings → Games** offer three games on the same desktop overlay: Taskbar Toss, Crown Tag and Penalty Shootout.
+Ponkotsu is a desktop pet for Windows 10 and 11. Up to five cartoon characters, each with a permanent headache, live along the top of the taskbar. Choose from 21 bundled skins or add your own. They wander, nap, make friends, sit on windows and react to pokes. **Settings → Games** offers three games on the same desktop overlay: Taskbar Toss, Crown Tag and Penalty Shootout. The tray can pause or end a game without reopening Settings.
 
 It's a [Tauri 2](https://tauri.app) app. The Rust side owns the native parts (the transparent overlay window, tray, settings window, CPU and idle-time sampling, skin discovery), and a vanilla TypeScript frontend built with Vite (no framework) draws and animates the characters. The macOS and Linux code is kept but pending: there are no builds for them yet ([docs/ROADMAP.md](docs/ROADMAP.md#macos-and-linux-pending)).
 

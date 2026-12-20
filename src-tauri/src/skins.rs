@@ -42,7 +42,7 @@ pub struct SkinFolder {
 }
 
 /// `<app data dir>/skins`, where users put their own skins.
-pub fn user_skins_dir<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<PathBuf> {
+fn user_skins_dir<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<PathBuf> {
     Ok(app.path().app_data_dir()?.join("skins"))
 }
 
@@ -107,18 +107,13 @@ pub async fn list_skins(app: AppHandle) -> Vec<SkinFolder> {
     folders
 }
 
-/// Creates the user skins folder if needed and opens it in the file manager.
-pub fn open_user_skins_folder<R: Runtime>(app: &AppHandle<R>) -> Result<PathBuf, String> {
-    let dir = user_skins_dir(app).map_err(|e| e.to_string())?;
+/// Creates the user skins folder if needed, opens it and returns its path.
+#[tauri::command]
+pub async fn open_skins_folder(app: AppHandle) -> Result<String, String> {
+    let dir = user_skins_dir(&app).map_err(|e| e.to_string())?;
     fs::create_dir_all(&dir).map_err(|e| format!("cannot create {}: {e}", dir.display()))?;
     app.opener()
         .open_path(dir.to_string_lossy(), None::<&str>)
         .map_err(|e| format!("cannot open {}: {e}", dir.display()))?;
-    Ok(dir)
-}
-
-/// Opens the user skins folder; returns its path.
-#[tauri::command]
-pub async fn open_skins_folder(app: AppHandle) -> Result<String, String> {
-    open_user_skins_folder(&app).map(|dir| dir.to_string_lossy().into_owned())
+    Ok(dir.to_string_lossy().into_owned())
 }

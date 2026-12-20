@@ -196,7 +196,7 @@ export interface ChatScript {
 
 /** The contents of `skin.json`. */
 export interface SkinManifest {
-  /** Display name (tray menu). Defaults to the folder name. */
+  /** Display name in Settings and the character menu. Defaults to the folder name. */
   name?: string;
   author?: string;
   /** Optional grouping in the character library. Does not change the skin's source. */
