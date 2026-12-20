@@ -26,7 +26,7 @@ Ponkotsu is a free, open-source desktop pet for Windows 10 and 11: up to five of
 | `design/installer/` | Generates the installer's images into `src-tauri/installer/`. |
 | `tools/` | `sim/` (the headless engine simulator), `cdp.mjs` (drives the running app), `check-lockfile.mjs`. |
 | `docs/` | Architecture, skins, testing and roadmap docs, and the README's images. |
-| `.github/workflows/` | `ci.yml` (checks on every push to `main` and every pull request) and `release.yml` (installers). |
+| `.github/workflows/` | `ci.yml` (checks on every push to `main` and every pull request) and `release.yml` (the installers: rebuilds the draft release on every push to `main`). |
 
 ## Commands
 
@@ -103,7 +103,7 @@ The Ice Pack build also writes the icon SVGs in `design/icon/` (and with `--rend
   - never simulate mouse or keyboard input, from the OS or over CDP;
   - restore whatever a test changes (`ponkotsu.settings`, autostart, `custom-lines.json`) and quit the app afterwards: dev and installed copies share their settings and data;
   - Windows PowerShell 5.1 strips quotes from arguments to `node`, so use PowerShell 7 or another shell for `eval` expressions with quotes.
-- **Releases.** Only installers built by the Release workflow are shared: a local `npm run tauri build` embeds the build machine's file paths (the user name, for example). To release, bump the version in all the places it lives (`src-tauri/tauri.conf.json`, `package.json` and `src-tauri/Cargo.toml`, with their lockfiles; the steps are in the README) and commit, tag that commit `v<version>` and push the tag, then try the installers in the draft release and publish it ([README](README.md#making-a-release)).
+- **Releases.** Every push to `main` rebuilds the draft release for the current version (`release.yml`), so its installers are always the latest `main`; a published version is never rebuilt. Only installers built by that workflow are shared: a local `npm run tauri build` embeds the build machine's file paths (the user name, for example). For a new version, bump it in all the places it lives (`src-tauri/tauri.conf.json`, `package.json` and `src-tauri/Cargo.toml`, with their lockfiles; the steps are in the README) and push, then try the draft's installers and publish it ([README](README.md#making-a-release)).
 - **Platforms.** Windows is the only platform that's built and tested, and CI compiles only the Windows code. Keep the macOS and Linux branches (`#[cfg(...)]`) intact; [docs/ROADMAP.md](docs/ROADMAP.md#macos-and-linux-pending) lists what turning them back on needs.
 
 ## Docs map

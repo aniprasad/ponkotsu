@@ -1,13 +1,16 @@
 # Builds Ponkotsu for Windows and attaches the installers to a draft GitHub Release.
 # (macOS and Linux builds are pending; docs/ROADMAP.md lists what turning them back on needs.)
 #
-# To release: bump `version` in src-tauri/tauri.conf.json, commit, then push a matching tag
-# (`git tag v1.2.3 && git push origin v1.2.3`). When the builds finish, check the draft and publish it.
-# Running this workflow manually builds the version on the selected branch or tag into a draft release.
+# Every push to main rebuilds the draft release for the app's current version, so the draft always has the
+# installers of the latest main. A published version is never rebuilt: bump the version (see "Making a
+# release" in the README) and the next push starts its draft. To release, try the draft's installers, then
+# publish it, which creates the tag. Pushing a version tag, or running this workflow by hand, builds that tag
+# or branch into the draft the same way.
 name: Release
 
 on:
   push:
+    branches: [main]
     tags: ['v*']
   workflow_dispatch:
 
@@ -75,20 +78,18 @@ jobs:
             const matching = releases.filter((r) => r.tag_name === tag);
             const published = matching.find((r) => !r.draft);
             if (published) {
-              // Publishing a draft made by a manual run creates the tag, which triggers this workflow again.
-              core.notice(`${tag} is already published, so there's nothing to build: ${published.html_url}`);
+              // Publishing a draft creates its tag, which triggers this workflow again; and pushes to main
+              // leave a published version alone.
+              core.notice(`${tag} is already published, so there's nothing to build. Bump the version for the next draft: ${published.html_url}`);
               return;
             }
             if (matching.length > 1) {
               core.setFailed(`There are ${matching.length} draft releases for ${tag}. Delete the extra drafts and run this workflow again.`);
               return;
             }
+            // A version has one draft, rebuilt by every run: the builds below replace its installers, and the
+            // last job points it at this commit once they're all uploaded.
             let release = matching[0];
-            // Re-runs reuse their draft; a draft from another commit would mix old and new installers.
-            if (release && release.target_commitish !== context.sha) {
-              core.setFailed(`The draft release for ${tag} was made from ${release.target_commitish}, not ${context.sha}. Delete that draft (or bump the version) and run this workflow again.`);
-              return;
-            }
             release ??= (await github.rest.repos.createRelease({
               owner,
               repo,
@@ -144,7 +145,8 @@ jobs:
       - name: Install frontend dependencies
         run: npm ci
 
-      # Runs `npm run tauri build` (which builds the frontend first) and uploads the installers.
+      # Runs `npm run tauri build` (which builds the frontend first) and uploads the installers, replacing
+      # the draft's older ones of the same name.
       - name: Build and upload installers
         uses: tauri-apps/tauri-action@v1
         env:
@@ -154,3 +156,28 @@ jobs:
           tagName: ${{ needs.draft-release.outputs.tag }}
           releaseDraft: true
           args: ${{ matrix.args }}
+
+  point-draft:
+    name: Point the draft at this commit
+    needs: [draft-release, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # update the draft release
+    steps:
+      # Only after every build has uploaded its installers, so a failed build leaves the draft pointing at
+      # the commit its installers came from.
+      - name: Point the draft release at this commit
+        uses: actions/github-script@v9
+        env:
+          RELEASE_ID: ${{ needs.draft-release.outputs.release-id }}
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const { data: release } = await github.rest.repos.updateRelease({
+              owner,
+              repo,
+              release_id: Number(process.env.RELEASE_ID),
+              target_commitish: context.sha,
+            });
+            core.notice(`The draft release now has the installers of ${context.sha.slice(0, 7)}: ${release.html_url}`);

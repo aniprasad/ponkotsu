@@ -185,9 +185,12 @@ cargo test --locked
 
 ### Making a release
 
-1. Bump the version everywhere it lives: run `npm version 1.2.3 --no-git-tag-version` (updates `package.json` and `package-lock.json`), set the same number in `src-tauri/tauri.conf.json` (the one the app and the installers use) and `src-tauri/Cargo.toml`, then run `cargo check` in `src-tauri` so `Cargo.lock` follows. Commit.
-2. Tag that commit with the same version and push the tag: `git tag v1.2.3 && git push origin v1.2.3`.
-3. The [Release workflow](.github/workflows/release.yml) builds the Windows installers (`.exe` and `.msi`) into a **draft** release. Try them out, then publish the draft. You can also run the workflow by hand from the **Actions** tab to build a draft from a branch; publishing that draft creates the tag.
+Every push to `main` runs the [Release workflow](.github/workflows/release.yml), which rebuilds the Windows installers (`.exe` and `.msi`) into a **draft** release for the current version, so the draft always has the latest `main` (about five minutes after the push). A published version is never rebuilt.
+
+1. For a new version, bump it everywhere it lives: run `npm version 1.2.3 --no-git-tag-version` (updates `package.json` and `package-lock.json`), set the same number in `src-tauri/tauri.conf.json` (the one the app and the installers use) and `src-tauri/Cargo.toml`, then run `cargo check` in `src-tauri` so `Cargo.lock` follows. Commit and push: that push starts the new version's draft.
+2. Try the draft's installers, then publish the draft. Publishing creates the version's tag (`v1.2.3`).
+
+You can also run the workflow by hand from the **Actions** tab to build another branch into the draft, or push a version tag yourself.
 
 Only share installers built by the Release workflow. A local `npm run tauri build` is fine for trying things out, but the app it makes contains your computer's file paths (your user name, for example), as Rust programs keep them for their error messages.
 
