@@ -145,6 +145,8 @@ Things that make app tests reliable and keep them out of the way:
 - **Dev hot reload:** with both pages open, save `settings.html` alone.
   Settings should reconnect without the pets dropping in again. Check that
   **Add** in the tray still adds a pet and updates the line-up in Settings.
+  A change to `src/skins/loader.ts` should reload the overlay without
+  restarting Vite. Edits to images under the top-level `skins/` should not.
 - **Drive the engine, not the mouse.** Use the debug hooks rather than OS input
   or CDP mouse events, and `qa.testWindow` windows rather than your own: the
   test then never takes the keyboard focus or moves anything of yours.

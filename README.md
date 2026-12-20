@@ -106,6 +106,8 @@ You get five attempts. The keeper borrows a pet’s look, not its place in your 
 
 Choose **Settings…** in the tray menu or a character's right-click menu. Changes apply straight away. Closing Settings leaves your pets and any game running. The moon or sun in the header switches the window between light and dark.
 
+If Settings keeps waiting for the pets and the tray controls stay greyed out, choose **Quit Ponkotsu** in the tray and start it again. Your saved line-up and settings stay put.
+
 - **Characters:** hover over a portrait to see a walk, or choose it to add a friend. Select a pet on the skyline to change it, add another of the same kind, edit its dialogue or send it home. If all five spots are taken, choose who to swap. **Skins folder** and **Reload skins** are at the bottom.
 - **Games:** start, switch or stop games and see your scores and personal bests. After the fifth penalty, choose **Play again** for another round.
 - **Dialogue:** pick a character and a situation. Select a line to preview it, or type [one of your own](#your-own-lines).

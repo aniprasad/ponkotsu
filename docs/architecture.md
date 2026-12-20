@@ -857,7 +857,9 @@ click-through window gets no mouse events, so:
   are forwarded to the terminal. Vite serves both pages: the overlay at `/`
   and the settings window at `/settings.html`. Vite announces HTML reloads
   to both pages. A settings-only reload must leave the overlay's engine and
-  tray and settings listeners running.
+  tray and settings listeners running. The watcher skips the top-level
+  `skins/` artwork, not `src/skins/`: a stale loader export can stop the
+  overlay before it connects the tray or answers Settings.
 - In dev builds, `window.ponkotsu` (overlay, settings, engine, catalog, the
   loaded `skins` and the user's `customLines`) is available in the overlay's
   dev tools console: **Shift+right-click** a character, then Inspect (a plain

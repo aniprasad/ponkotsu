@@ -1,4 +1,4 @@
-import { defineConfig } from "vite";
+import { defineConfig, normalizePath } from "vite";
 // @ts-expect-error type error without @types/node package
 import process from "node:process";
 const host = process.env.TAURI_DEV_HOST;
@@ -23,9 +23,8 @@ export default defineConfig(() => ({
         }
       : undefined,
     watch: {
-      // 3. tell Vite to ignore watching `src-tauri` and folders the webview
-      //    doesn't load through Vite (skins are read via the asset protocol)
-      ignored: ["**/src-tauri/**", "**/design/**", "**/docs/**", "**/skins/**"],
+      // Ignore top-level assets, not the TypeScript loader in src/skins.
+      ignored: ["src-tauri", "design", "docs", "skins"].map((dir) => `${normalizePath(process.cwd())}/${dir}/**`),
     },
   },
   // Two pages: the overlay (index.html) and the settings window

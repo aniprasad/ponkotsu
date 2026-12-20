@@ -145,9 +145,15 @@ async function main(): Promise<void> {
   });
   await settingsBus.onGame(games.scores);
 
-  // The overlay page answers at once, unless it's still starting.
+  // Keep retrying during a slow start, but don't leave a failed overlay looking like a busy one.
+  const connecting = byId("connecting");
+  let attempts = 0;
   const ask = (): void => {
     if (state) return;
+    if (++attempts === 6) {
+      connecting.textContent =
+        "The desktop pets haven’t replied. Retrying… If the tray controls stay greyed out, choose Quit Ponkotsu in the tray and start it again.";
+    }
     settingsBus.requestState().catch((err) => console.error("[settings] could not ask for the settings", err));
     window.setTimeout(ask, RETRY_MS);
   };
